@@ -49,7 +49,7 @@ claude mcp add --transport http figma https://mcp.figma.com/mcp
 claude mcp add --transport stdio playwright -- npx @playwright/mcp@latest
 ```
 
-In [!cursor] the same thing is done with a `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (all projects) file:[^3]
+In Grok Build ([!cursor]) the same thing is done with a `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (all projects) file:[^3]
 
 ```json
 {
@@ -61,13 +61,13 @@ In [!cursor] the same thing is done with a `.cursor/mcp.json` (project) or `~/.c
 ```
 
 - **Share it with the team:** in [!claudeCode], a server added with `--scope project` writes `.mcp.json` into the project root; commit it. [!claudeCode] asks you to approve servers that come from the project before it uses them.[^2]
-- **Manage them:** in [!claudeCode], `/mcp` shows the servers' status, and OAuth sign-in happens there too.[^2] In [!cursor] you turn a server on and off from the Customize page, and you look at *"MCP Logs"* to debug it.[^3]
+- **Manage them:** in [!claudeCode], `/mcp` shows the servers' status, and OAuth sign-in happens there too.[^2] In Grok Build you turn a server on and off from the Customize page, and you look at *"MCP Logs"* to debug it.[^3]
 
 ## Three frontend servers
 
 ### Figma
 
-The route Figma recommends is the remote server.[^4] The easiest setup is the plugin, which brings the MCP settings and ready-made skills together: `claude plugin install figma@claude-plugins-official` in [!claudeCode], `/add-plugin figma` in [!cursor]. The first time you use it, you sign in with OAuth.[^4] Only clients in Figma's MCP catalogue can connect to the Figma MCP ([!claudeCode], [!cursor] and [!vscode] are on the list).[^4]
+The route Figma recommends is the remote server.[^4] The easiest setup is the plugin, which brings the MCP settings and ready-made skills together: `claude plugin install figma@claude-plugins-official` in [!claudeCode], `/add-plugin figma` in Grok Build. The first time you use it, you sign in with OAuth.[^4] Only clients in Figma's MCP catalogue can connect to the Figma MCP ([!claudeCode], Grok Build and [!vscode] are on the list).[^4]
 
 - On the remote server the design is passed as a **link**: copy the frame's or layer's link in Figma and paste it to the agent. Working from the current selection exists only on the desktop server.[^4][^5]
 - The output comes as React and Tailwind by default. You can change that with a prompt: *"Build this frame with the components in `src/components/ui`, use Tailwind."*[^5]
@@ -111,14 +111,14 @@ In Next.js 16 and later, the dev server opens its own MCP endpoint at `/_next/mc
 
 - Letting [!playwright] browse arbitrary sites with a signed-in persistent profile comes close to that trifecta. Keep the browsing to `localhost`, and use `--isolated` where you need to. The README says `--allowed-origins` is not a security boundary.[^6]
 - Install only from sources you trust. Give a server the narrowest permission possible. The [!claudeCode] docs give the example of handing a database server a read-only user.[^2][^3]
-- Don't approve tools by reflex. [!cursor] asks for approval for every MCP tool by default.[^3]
+- Don't approve tools by reflex. Grok Build asks for approval for every MCP tool by default.[^3]
 - Turn off a server you don't use: every connected server adds tools.[^2][^3]
 
 ## Try it yourself
 
 1. Connect `next-devtools-mcp` in your Next.js project, run the dev server and add a deliberate hydration error to a page. Tell the agent *"fix the errors on the page"*.
 2. Install the Figma plugin, give it the link to a component frame and say *"build it with the components in `src/components/ui`"*. Then ask for the same job without the link, describing it instead, and compare the difference.
-3. Have the [!playwright] server open your application on a narrow screen and fill in the form. Then look at which servers you actually use through `/mcp` ([!claudeCode]) or Customize ([!cursor]) and turn off the ones you don't.
+3. Have the [!playwright] server open your application on a narrow screen and fill in the form. Then look at which servers you actually use through `/mcp` ([!claudeCode]) or Customize (Grok Build) and turn off the ones you don't.
 
 ## Going deeper
 

@@ -140,9 +140,9 @@ Model her oturuma projeniz hakkında hiçbir şey bilmeden başlar: hangi paket 
 
 | Araç | Dosya | Not |
 | --- | --- | --- |
-| [!codex] [!cursor] [!vscode] [!windsurf] [!zed] ve diğerleri | `AGENTS.md` | Monorepo'da her pakete ayrı dosya koyabilirsiniz, en yakın olan geçerli olur. [!geminiCli] ve Aider için dosya adını ayardan göstermek gerekir.[^7] |
+| [!codex] Grok Build ([!cursor]) [!vscode] [!windsurf] [!zed] ve diğerleri | `AGENTS.md` | Monorepo'da her pakete ayrı dosya koyabilirsiniz, en yakın olan geçerli olur. [!geminiCli] ve Aider için dosya adını ayardan göstermek gerekir.[^7] |
 | [!claudeCode] | `CLAUDE.md` | Dizinde `CLAUDE.md` yoksa `AGENTS.md`'yi de okur *(v2.1.277+)*. İkisi varsa yalnızca `CLAUDE.md` okunur. İkisini birleştirmek için `CLAUDE.md` içine `@AGENTS.md` yazın.[^5] |
-| [!cursor] | `.cursor/rules/*.mdc` veya `AGENTS.md` | `.mdc` dosyası ne zaman yükleneceğini belirler. Düz `.md` dosyası yok sayılır.[^8] |
+| Grok Build ([!cursor]) | `.cursor/rules/*.mdc` veya `AGENTS.md` | `.mdc` dosyası ne zaman yükleneceğini belirler. Düz `.md` dosyası yok sayılır.[^8] |
 
 > [!WARNING]
 >
@@ -152,7 +152,7 @@ Next.js'e özel kurulum *(paketle gelen doküman, `AGENTS.md` içeriği)* [AI ag
 
 ### İyi bir kural dosyası nasıl yazılır?
 
-- **Kısa tutun.** [!claudeCode] 200, [!cursor] 500 satırın altını öneriyor.[^5][^8] Her satır, ilgisi olsun olmasın her işte modelin dikkatinden bir parça alır.[^3]
+- **Kısa tutun.** [!claudeCode] 200, Grok Build 500 satırın altını öneriyor.[^5][^8] Her satır, ilgisi olsun olmasın her işte modelin dikkatinden bir parça alır.[^3]
 - **Yalnızca koddan anlaşılmayanı yazın.** Yazmadan önce iki soru sorun: Model bunu kodu okuyarak bulabilir mi? Gidip bakar mı? İkisi de evetse yazmayın.[^3] Klasör yapısını ve teknoloji listesini model kendi buluyor. ETH Zürih'in çalışmasında repo özetleri başarıyı artırmadı.[^9] Ama "paket yöneticisi `uv`" gibi bir bilgiyi kendi bulamaz. `uv`, Python için bir paket yöneticisi. Çalışma Python projeleriyle yapıldı. Frontend'deki karşılığı `pnpm`, `npm`, `yarn` ya da `bun`. Aynı çalışmada kural dosyasında `uv` geçince agent onu görev başına ortalama 1,6 kez kullandı, geçmeyince neredeyse hiç.[^10]
 - **Şunlar kalsın:** tam doğrulama komutları, koddaki yanıltıcı yerler *(her yerde olan ama kopyalanmaması gereken eski bir kalıp)*, repoda olmayan kararlar ve iki kez düzelttiğiniz şeyler.[^3]
 - **Agent'ın tahmin edemeyeceği komutları yazın.** `git` ve `npm` gibi bildiği araçları anlatmayın.[^8]
@@ -186,7 +186,7 @@ Next.js'e özel kurulum *(paketle gelen doküman, `AGENTS.md` içeriği)* [AI ag
 
 > [!TIP]
 >
-> Bir kuralı yalnızca ilgili dosyalarda yükleyebilirsiniz: [!cursor]'da `globs: src/components/**/*.tsx`, [!claudeCode]'da `.claude/rules/` içinde `paths:`.[^5][^8]
+> Bir kuralı yalnızca ilgili dosyalarda yükleyebilirsiniz: Grok Build'de `globs: src/components/**/*.tsx`, [!claudeCode]'da `.claude/rules/` içinde `paths:`.[^5][^8]
 
 <details>
 <summary>Kural dosyası gerçekten işe yarıyor mu?</summary>

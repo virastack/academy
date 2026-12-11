@@ -1,17 +1,17 @@
 ---
 title: "Agentic kodlama"
-description: "Claude Code ve Cursor gibi araçlarla planla, kodla, test et döngüsü ve subagent'lar."
+description: "Claude Code ve Grok Build (Cursor) gibi araçlarla planla, kodla, test et döngüsü ve subagent'lar."
 lastVerified: "2026-12-11"
 translationKey: "ai/agentic-coding"
 quiz:
-  - question: "Agent'ın planla uyguladığı sonuç beklediğiniz gibi çıkmadı. Cursor ekibinin önerisi nedir?"
+  - question: "Agent'ın planla uyguladığı sonuç beklediğiniz gibi çıkmadı. Grok Build (Cursor) ekibinin önerisi nedir?"
     options:
       - "Değişiklikleri geri alıp planı daha net yazmak ve yeniden çalıştırmak"
       - "Takip mesajlarıyla adım adım düzeltmek"
       - "Testleri silip yeniden yazdırmak"
       - "Aynı konuşmada daha büyük bir modele geçmek"
     answer: 0
-    explanation: "Cursor bunun çoğu zaman daha hızlı ve daha temiz sonuç verdiğini söylüyor. Agent istemediğiniz soyutlama eklerse sınır koyun: \"Yalnızca istenen değişikliği yap.\""
+    explanation: "Grok Build (Cursor) ekibi bunun çoğu zaman daha hızlı ve daha temiz sonuç verdiğini söylüyor. Agent istemediğiniz soyutlama eklerse sınır koyun: \"Yalnızca istenen değişikliği yap.\""
   - question: "Claude Code'un `/rewind` checkpoint'leri neden git'in yerini tutmaz?"
     options:
       - "Commit mesajı yazmaz"
@@ -40,7 +40,7 @@ Agent'la çalışmak, sohbetteki *"soruyu sor, cevabı kopyala"* düzenine benze
 
 ## Planla, uygula, test et, commit et
 
-[!cursor] ekibi işe şuradan başlıyor: yapabileceğiniz en etkili değişiklik, kodlamadan önce planlamak.[^2]
+Grok Build ([!cursor]) ekibi işe şuradan başlıyor: yapabileceğiniz en etkili değişiklik, kodlamadan önce planlamak.[^2]
 
 ### 1. planla
 
@@ -56,13 +56,13 @@ Her iş için plan gerekmez. Plan modu, değişikliği diske yazılmadan önce g
 
 ### 2. uygula
 
-Planı onaylayıp agent'a planı izleyerek kodlatın. Sonuç beklediğiniz gibi çıkmadıysa takip mesajlarıyla düzeltmeye çalışmayın: değişiklikleri geri alın, planı daha net yazın ve yeniden çalıştırın. [!cursor] bunun çoğu zaman daha hızlı ve daha temiz sonuç verdiğini söylüyor.[^2]
+Planı onaylayıp agent'a planı izleyerek kodlatın. Sonuç beklediğiniz gibi çıkmadıysa takip mesajlarıyla düzeltmeye çalışmayın: değişiklikleri geri alın, planı daha net yazın ve yeniden çalıştırın. Grok Build bunun çoğu zaman daha hızlı ve daha temiz sonuç verdiğini söylüyor.[^2]
 
 Agent bazen istemediğiniz dosya, soyutlama veya esneklik ekler. Bunu görürseniz sınır koyun: *"Yalnızca istenen değişikliği yap. Başka özellik, refactor veya soyutlama ekleme."*[^4]
 
 ### 3. test et
 
-Agent "bitti" dediğinde kanıt isteyin: test çıktısı, çalıştırdığı komut, ekran görüntüsü. Kanıtı okumak, doğrulamayı baştan yapmaktan hızlıdır.[^5] Testleri önce yazdırmak da iyi çalışıyor ([!cursor]'ın TDD akışı):[^2]
+Agent "bitti" dediğinde kanıt isteyin: test çıktısı, çalıştırdığı komut, ekran görüntüsü. Kanıtı okumak, doğrulamayı baştan yapmaktan hızlıdır.[^5] Testleri önce yazdırmak da iyi çalışıyor (Grok Build'in TDD akışı):[^2]
 
 1. Agent'a beklenen girdi-çıktı çiftlerine göre test yazdırın. Henüz olmayan kod için sahte uygulama yazmamasını söyleyin.
 2. Testleri çalıştırıp başarısız olduklarını görün. Bu aşamada uygulama kodu yazmasın.
@@ -100,9 +100,9 @@ Subagent aynı işte daha iyi cevap vermez, aynı model ya da daha küçüğü �
 | Birbirinden bağımsız araştırmalar (auth, API, veri katmanı) | Planlama, uygulama ve testin aynı bağlamı paylaştığı işler |
 | Yapılan işi bağımsız biriyle doğrulatmak | Hızlı, küçük değişiklikler |
 
-**Hazır olanlar:** [!claudeCode]'da salt okunur ve hızlı arama yapan **Explore** ile plan modunda araştırma yapan **Plan** kendiliğinden devreye girer. [!cursor]'da **Explore** ve tarayıcıyı kontrol edip gürültülü DOM çıktısını özetleyen **Browser** var.[^7][^8] Bunları ayarlamanız gerekmez.
+**Hazır olanlar:** [!claudeCode]'da salt okunur ve hızlı arama yapan **Explore** ile plan modunda araştırma yapan **Plan** kendiliğinden devreye girer. Grok Build'de **Explore** ve tarayıcıyı kontrol edip gürültülü DOM çıktısını özetleyen **Browser** var.[^7][^8] Bunları ayarlamanız gerekmez.
 
-**Kendi subagent'ınızı yazmak:** Aynı işi aynı talimatla tekrar tekrar veriyorsanız subagent'ı bir Markdown dosyasına yazın. [!claudeCode]'da `.claude/agents/`, [!cursor]'da `.cursor/agents/` klasörüne konur ([!cursor] `.claude/agents/` klasörünü de okur).[^7][^8] En önemli alan `description`: agent ne zaman devredeceğine bunu okuyarak karar verir.[^7][^8]
+**Kendi subagent'ınızı yazmak:** Aynı işi aynı talimatla tekrar tekrar veriyorsanız subagent'ı bir Markdown dosyasına yazın. [!claudeCode]'da `.claude/agents/`, Grok Build'de `.cursor/agents/` klasörüne konur (Grok Build `.claude/agents/` klasörünü de okur).[^7][^8] En önemli alan `description`: agent ne zaman devredeceğine bunu okuyarak karar verir.[^7][^8]
 
 ```markdown
 ---
@@ -117,11 +117,11 @@ olmayan görseller, klavyeyle erişilemeyen etkileşimler, yetersiz kontrast.
 Dosyalara yazma, bulduklarını dosya ve satır numarasıyla raporla.
 ```
 
-[!claudeCode]'da `tools` ile araçları kısıtlarsınız. [!cursor]'da karşılığı `readonly: true`.[^7][^8]
+[!claudeCode]'da `tools` ile araçları kısıtlarsınız. Grok Build'de karşılığı `readonly: true`.[^7][^8]
 
 > [!TIP]
 >
-> **Yazan ile kontrol eden ayrı olsun.** Bir oturum kodu yazar, başka bir oturum ya da subagent temiz bağlamda inceler. Temiz bağlam, az önce yazılan koda yatkın olmaz.[^5] Terminalde `/code-review` diff'i konuşmayı görmemiş yeni bir subagent'la inceler.[^5] Ekibinizin inceleme kurallarını repo kökündeki `REVIEW.md` dosyasına yazıp varsayılan dala gönderirseniz `/code-review` onlara da uyar.[^9] [!cursor]'ın `verifier` örneği de aynı fikir: agent "bitti" dediği işi şüpheyle test eder, iddiayı olduğu gibi kabul etmez.[^8]
+> **Yazan ile kontrol eden ayrı olsun.** Bir oturum kodu yazar, başka bir oturum ya da subagent temiz bağlamda inceler. Temiz bağlam, az önce yazılan koda yatkın olmaz.[^5] Terminalde `/code-review` diff'i konuşmayı görmemiş yeni bir subagent'la inceler.[^5] Ekibinizin inceleme kurallarını repo kökündeki `REVIEW.md` dosyasına yazıp varsayılan dala gönderirseniz `/code-review` onlara da uyar.[^9] Grok Build'in `verifier` örneği de aynı fikir: agent "bitti" dediği işi şüpheyle test eder, iddiayı olduğu gibi kabul etmez.[^8]
 
 > [!WARNING]
 >
@@ -130,10 +130,10 @@ Dosyalara yazma, bulduklarını dosya ve satır numarasıyla raporla.
 Birden çok agent'ı aynı anda çalıştırmak [Paralel agent'lar](/academy/ai/parallel-agents), spec, kod ve test rollerini bir hatta bağlamak [Agent takımı kurmak](/academy/ai/agent-teams) dersinde. Her subagent kendi token'ını harcar. İki-üç odaklı subagent'la başlayın, *"yardımcı"* diye onlarca genel subagent açmayın.[^8]
 
 <details>
-<summary>Hata ayıklama modu ([!cursor])</summary>
+<summary>Hata ayıklama modu (Grok Build)</summary>
 
 <ul>
-<li>[!cursor]'ın Debug Mode'u tahminle düzeltme yapmaz. Önce birkaç hipotez üretir, koda log ekler, sizden hatayı yeniden üretmenizi ister, çalışma anı verisine bakarak kök nedeni bulur ve ona göre düzeltir. Yarış durumları, performans sorunları ve *"eskiden çalışıyordu"* türü hatalarda işe yarıyor.[^2]</li>
+<li>Grok Build'in Debug Mode'u tahminle düzeltme yapmaz. Önce birkaç hipotez üretir, koda log ekler, sizden hatayı yeniden üretmenizi ister, çalışma anı verisine bakarak kök nedeni bulur ve ona göre düzeltir. Yarış durumları, performans sorunları ve *"eskiden çalışıyordu"* türü hatalarda işe yarıyor.[^2]</li>
 </ul>
 
 </details>

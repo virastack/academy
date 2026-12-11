@@ -127,7 +127,7 @@ Büyüyen projelerde `app/` klasörünü yalnızca routing için tutup kodu `fea
 
 > [!TIP]
 >
-> Editörünüzde sekmeler `page.tsx`, `page.tsx`, `page.tsx` diye dolacak. Next.js dokümanı VS Code ve Cursor için `workbench.editor.customLabels.patterns` ayarıyla sekmeye klasör adını yazdırmayı önerir *(ör. `products/[slug] - page.tsx`)*.[^5]
+> Editörünüzde sekmeler `page.tsx`, `page.tsx`, `page.tsx` diye dolacak. Next.js dokümanı VS Code ve Grok Build (Cursor) için `workbench.editor.customLabels.patterns` ayarıyla sekmeye klasör adını yazdırmayı önerir *(ör. `products/[slug] - page.tsx`)*.[^5]
 
 ## Güncel kalmak
 

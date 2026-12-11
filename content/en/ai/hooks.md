@@ -52,13 +52,13 @@ You wrote *"run the tests after every change"* in `CLAUDE.md`, and the agent sti
 
 The three moments that help most in frontend work:
 
-| Moment | [!claudeCode] | [!cursor] | Example |
+| Moment | [!claudeCode] | Grok Build ([!cursor]) | Example |
 | :-- | :-- | :-- | :-- |
 | **Before a tool runs** | `PreToolUse` | `preToolUse`, `beforeShellExecution` | Block writing to `.env` |
 | **After a file is edited** | `PostToolUse` | `afterFileEdit` | Format with Prettier |
 | **When the agent finishes** | `Stop` | `stop` | Don't let it finish until the tests pass |
 
-In both tools the hooks are written into the project folder and can be committed to the repository: `.claude/settings.json` in [!claudeCode] and `.cursor/hooks.json` in [!cursor].[^2][^3] That way everyone on the team runs their agent under the same rules.
+In both tools the hooks are written into the project folder and can be committed to the repository: `.claude/settings.json` in [!claudeCode] and `.cursor/hooks.json` in Grok Build.[^2][^3] That way everyone on the team runs their agent under the same rules.
 
 ## Format after every edit
 
@@ -185,7 +185,7 @@ If the agent keeps ignoring a line in your rule file and that line really is a r
 ## Going deeper
 
 - **Official docs:** [!claudeCode] "Automate actions with hooks"; all the events, matchers, prompt-based hooks and common mistakes.[^2]
-- **Official docs:** [!cursor] "Agents Window hooks"; the event list, the `permission` output and team hooks.[^3]
+- **Official docs:** Grok Build "Agents Window hooks"; the event list, the `permission` output and team hooks.[^3]
 - **Official docs:** [!claudeCode] "Permission modes"; the detail of each mode and how auto mode decides.[^4]
 
 ## Sources

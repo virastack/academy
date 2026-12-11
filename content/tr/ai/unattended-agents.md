@@ -60,7 +60,7 @@ Sanal makine repoyu GitHub'dan klonlar, yerel klasörünüzü değil. Yerel comm
 
 **PR'ı takip ettirmek:** Auto-fix açık olduğunda agent PR'daki CI hatalarını ve inceleme yorumlarını izler. Düzeltme netse kendisi push eder, yorum belirsizse size sorar.[^1]
 
-[!cursor]'da karşılığı Cloud Agents. Web'den, mobilden, Slack'ten ya da bir PR'a `@cursor` yazarak başlatılır. Agent ayrı bir branch'te çalışır ve ekran görüntüleriyle birlikte PR açar.[^2]
+Grok Build'de ([!cursor]) karşılığı Cloud Agents.[^2] Web'den, mobilden, Slack'ten ya da bir PR'a `@Build` yazarak başlatılır; 7 Aralık 2026'dan önce bu etiket `@cursor` idi.[^3] Agent ayrı bir branch'te çalışır ve ekran görüntüleriyle birlikte PR açar.[^2]
 
 > [!NOTE]
 >
@@ -68,13 +68,13 @@ Sanal makine repoyu GitHub'dan klonlar, yerel klasörünüzü değil. Yerel comm
 
 ## GitHub'da agent
 
-[!claudeCode] GitHub Actions ile agent'ı reponuzun içine koyarsınız. En kolay kurulum, [!claudeCode]'da `/install-github-app` komutudur. GitHub App'i kurar, anahtarı repo secret'ı olarak ekler ve workflow dosyası için bir PR hazırlar.[^3] Sonra herhangi bir issue veya PR yorumunda agent'a iş verebilirsiniz:[^3]
+[!claudeCode] GitHub Actions ile agent'ı reponuzun içine koyarsınız. En kolay kurulum, [!claudeCode]'da `/install-github-app` komutudur. GitHub App'i kurar, anahtarı repo secret'ı olarak ekler ve workflow dosyası için bir PR hazırlar.[^4] Sonra herhangi bir issue veya PR yorumunda agent'a iş verebilirsiniz:[^4]
 
 ```text
 @claude CartSummary'deki TypeError'ı düzelt ve bir test ekle
 ```
 
-Agent'ı her PR'da kendiliğinden çalıştırmak için workflow'a bir `prompt` verirsiniz. Bu durumda agent bahsedilmeyi beklemez.[^3] Her PR'da otomatik inceleme yapan workflow:[^3]
+Agent'ı her PR'da kendiliğinden çalıştırmak için workflow'a bir `prompt` verirsiniz. Bu durumda agent bahsedilmeyi beklemez.[^4] Her PR'da otomatik inceleme yapan workflow:[^4]
 
 ```yaml
 # .github/workflows/code-review.yml
@@ -103,17 +103,17 @@ jobs:
           claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
 ```
 
-`--comment` bulguları PR'a satır yorumu olarak yazdırır. Taslak PR'lar atlanır.[^3] Agent projenin `CLAUDE.md`'sini okuyarak inceler. İnceleme ölçütlerinizi oraya yazın.[^3]
+`--comment` bulguları PR'a satır yorumu olarak yazdırır. Taslak PR'lar atlanır.[^4] Agent projenin `CLAUDE.md`'sini okuyarak inceler. İnceleme ölçütlerinizi oraya yazın.[^4]
 
-Maliyet iki kalemden oluşur: GitHub Actions dakikaları ve token. `claude_args` içinde `--max-turns` ile tur sayısını, workflow'a `timeout-minutes` ekleyerek süreyi sınırlayın.[^3]
+Maliyet iki kalemden oluşur: GitHub Actions dakikaları ve token. `claude_args` içinde `--max-turns` ile tur sayısını, workflow'a `timeout-minutes` ekleyerek süreyi sınırlayın.[^4]
 
 > [!CAUTION]
 >
-> API anahtarını asla workflow dosyasına yazmayın. Repo secret'ı olarak saklayın ve workflow'a yalnızca ihtiyaç duyduğu izinleri verin.[^3]
+> API anahtarını asla workflow dosyasına yazmayın. Repo secret'ı olarak saklayın ve workflow'a yalnızca ihtiyaç duyduğu izinleri verin.[^4]
 
 ## Headless
 
-`claude -p` agent'ı sohbet açmadan tek bir komutla çalıştırır. Bir script'in, pre-commit hook'unun ya da CI adımının parçası olur:[^4]
+`claude -p` agent'ı sohbet açmadan tek bir komutla çalıştırır. Bir script'in, pre-commit hook'unun ya da CI adımının parçası olur:[^5]
 
 ```bash
 claude -p "Fix the lint errors in the changed files" \
@@ -122,17 +122,17 @@ claude -p "Fix the lint errors in the changed files" \
   --max-turns 20
 ```
 
-`--output-format json` sonucu bir script'in okuyabileceği biçimde verir. `--allowedTools` listedeki araçlara önceden izin verir, `--permission-mode dontAsk` soru gerektirecek diğer her şeyi reddeder. `--max-turns` tur sayısını sınırlar.[^4] Toplu bir işi önce üç dosyada deneyin, prompt'u düzeltin, sonra kalanını çalıştırın.[^4]
+`--output-format json` sonucu bir script'in okuyabileceği biçimde verir. `--allowedTools` listedeki araçlara önceden izin verir, `--permission-mode dontAsk` soru gerektirecek diğer her şeyi reddeder. `--max-turns` tur sayısını sınırlar.[^5] Toplu bir işi önce üç dosyada deneyin, prompt'u düzeltin, sonra kalanını çalıştırın.[^5]
 
 ## Sonucu doğrulamak
 
-Agent ne kadar uzun gözetimsiz çalışırsa, işi bitti saymadan önceki bağımsız kontrol o kadar önemli olur.[^4] Üç kural:
+Agent ne kadar uzun gözetimsiz çalışırsa, işi bitti saymadan önceki bağımsız kontrol o kadar önemli olur.[^5] Üç kural:
 
-1. **Kontrol edilebilir bir hedef verin.** Agent çalıştırabileceği bir kontrol olmadan "bitti gibi görünüyor" noktasında durur.[^4] Test komutunu prompt'a yazın ya da [Hooks ve izin modları](/academy/ai/hooks) dersindeki `Stop` hook'unu kullanın.
-2. **Kanıt isteyin.** Test çıktısı, çalıştırılan komut, ekran görüntüsü. Kanıtı okumak, doğrulamayı baştan yapmaktan hızlıdır.[^4]
-3. **Riskli işi izole edin.** [Simon Willison](https://simonwillison.net) riskli işleri yerel terminal yerine bulutta, asenkron çalışan agent'lara veriyor.[^5] Agent sizin makinenize ve anahtarlarınıza dokunamaz.
+1. **Kontrol edilebilir bir hedef verin.** Agent çalıştırabileceği bir kontrol olmadan "bitti gibi görünüyor" noktasında durur.[^5] Test komutunu prompt'a yazın ya da [Hooks ve izin modları](/academy/ai/hooks) dersindeki `Stop` hook'unu kullanın.
+2. **Kanıt isteyin.** Test çıktısı, çalıştırılan komut, ekran görüntüsü. Kanıtı okumak, doğrulamayı baştan yapmaktan hızlıdır.[^5]
+3. **Riskli işi izole edin.** [Simon Willison](https://simonwillison.net) riskli işleri yerel terminal yerine bulutta, asenkron çalışan agent'lara veriyor.[^6] Agent sizin makinenize ve anahtarlarınıza dokunamaz.
 
-İşi bırakmadan önce şu beş soruyu o işe göre cevaplayın:[^4]
+İşi bırakmadan önce şu beş soruyu o işe göre cevaplayın:[^5]
 
 | Soru | Olası cevaplar |
 | :-- | :-- |
@@ -142,7 +142,7 @@ Agent ne kadar uzun gözetimsiz çalışırsa, işi bitti saymadan önceki bağ�
 | **Onu ne durdurur?** | `--max-turns`, `--max-budget-usd`, harcama limiti |
 | **Sonuç nereye gider, kim onaylar?** | PR veya yorum, merge'ü onaylayan bir kişi |
 
-`/goal` ile verdiğiniz koşulu ayrı bir model her turdan sonra kontrol eder, agent koşul sağlanana kadar devam eder. Bu, agent'ın işi bitirmeden özet yazıp durduğu uzun işlerde işe yarar.[^4]
+`/goal` ile verdiğiniz koşulu ayrı bir model her turdan sonra kontrol eder, agent koşul sağlanana kadar devam eder. Bu, agent'ın işi bitirmeden özet yazıp durduğu uzun işlerde işe yarar.[^5]
 
 > [!WARNING]
 >
@@ -158,13 +158,14 @@ Agent ne kadar uzun gözetimsiz çalışırsa, işi bitti saymadan önceki bağ�
 ## Detaylı öğrenmek için
 
 - **Resmi doküman:** [!claudeCode] "Use Claude Code in the cloud"; bulut ortamları, `--teleport`, auto-fix ve güvenlik.[^1]
-- **Resmi doküman:** [!claudeCode] "GitHub Actions"; kurulum, örnek workflow'lar ve maliyet kontrolü.[^3]
-- **Yazı:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; yerel ve bulut agent'ları hangi işlere verdiği.[^5]
+- **Resmi doküman:** [!claudeCode] "GitHub Actions"; kurulum, örnek workflow'lar ve maliyet kontrolü.[^4]
+- **Yazı:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; yerel ve bulut agent'ları hangi işlere verdiği.[^6]
 
 ## Kaynaklar
 
 1. [Claude Code: Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) *(doc)* — Bulut oturumu, `--cloud`, `--teleport`, auto-fix, limitler ve güvenlik.
 2. [Grok Build (Cursor): Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) *(doc)* — Bulutta çalışan agent'lar, başlatma yolları ve PR olarak teslim.
-3. [Claude Code: GitHub Actions](https://code.claude.com/docs/en/github-actions) *(doc)* — `/install-github-app`, `@claude`, otomatik inceleme workflow'u, secret'lar ve maliyet.
-4. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Headless mod, `--allowedTools`, `dontAsk`, gözetimsiz çalışmadan önceki beş soru, `/goal` ve doğrulama.
-5. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — 5 Ekim 2025. Riskli işler için asenkron bulut agent'ları.
+3. [Grok: Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build) *(article)* — 30 Kasım 2026. Cursor'ın Grok Build masaüstü uygulaması olması ve 7 Aralık'tan itibaren `@Cursor` yerine `@Build`.
+4. [Claude Code: GitHub Actions](https://code.claude.com/docs/en/github-actions) *(doc)* — `/install-github-app`, `@claude`, otomatik inceleme workflow'u, secret'lar ve maliyet.
+5. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Headless mod, `--allowedTools`, `dontAsk`, gözetimsiz çalışmadan önceki beş soru, `/goal` ve doğrulama.
+6. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — 5 Ekim 2025. Riskli işler için asenkron bulut agent'ları.

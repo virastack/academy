@@ -52,13 +52,13 @@ quiz:
 
 Frontend'de en çok işe yarayan üç an:
 
-| An | [!claudeCode] | [!cursor] | Örnek |
+| An | [!claudeCode] | Grok Build ([!cursor]) | Örnek |
 | :-- | :-- | :-- | :-- |
 | **Araç çalışmadan önce** | `PreToolUse` | `preToolUse`, `beforeShellExecution` | `.env`'e yazmayı engelle |
 | **Dosya düzenlendikten sonra** | `PostToolUse` | `afterFileEdit` | Prettier ile formatla |
 | **Agent bitirdiğinde** | `Stop` | `stop` | Testler geçmeden bitirtme |
 
-İki araçta da hook'lar proje klasörüne yazılır ve repoya commit edilebilir: [!claudeCode]'da `.claude/settings.json`, [!cursor]'da `.cursor/hooks.json`.[^2][^3] Böylece takımdaki herkesin agent'ı aynı kurallarla çalışır.
+İki araçta da hook'lar proje klasörüne yazılır ve repoya commit edilebilir: [!claudeCode]'da `.claude/settings.json`, Grok Build'de `.cursor/hooks.json`.[^2][^3] Böylece takımdaki herkesin agent'ı aynı kurallarla çalışır.
 
 ## Her düzenlemeden sonra formatla
 
@@ -185,7 +185,7 @@ Kural dosyanızdaki bir satıra agent sürekli uymuyorsa ve satır gerçekten ş
 ## Detaylı öğrenmek için
 
 - **Resmi doküman:** [!claudeCode] "Automate actions with hooks"; tüm olaylar, matcher'lar, prompt tabanlı hook'lar ve sık hatalar.[^2]
-- **Resmi doküman:** [!cursor] "Agents Window hooks"; olay listesi, `permission` çıktısı ve takım hook'ları.[^3]
+- **Resmi doküman:** Grok Build "Agents Window hooks"; olay listesi, `permission` çıktısı ve takım hook'ları.[^3]
 - **Resmi doküman:** [!claudeCode] "Permission modes"; her modun ayrıntısı ve auto modun nasıl karar verdiği.[^4]
 
 ## Kaynaklar

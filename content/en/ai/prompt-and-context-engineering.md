@@ -140,9 +140,9 @@ The model starts every session knowing nothing about your project: not which pac
 
 | Tool | File | Note |
 | --- | --- | --- |
-| [!codex] [!cursor] [!vscode] [!windsurf] [!zed] and others | `AGENTS.md` | In a monorepo you can put a separate file in each package, and the nearest one wins. For [!geminiCli] and Aider you have to point at the file name in the settings.[^7] |
+| [!codex] Grok Build ([!cursor]) [!vscode] [!windsurf] [!zed] and others | `AGENTS.md` | In a monorepo you can put a separate file in each package, and the nearest one wins. For [!geminiCli] and Aider you have to point at the file name in the settings.[^7] |
 | [!claudeCode] | `CLAUDE.md` | If a directory has no `CLAUDE.md` it reads `AGENTS.md` too *(v2.1.277+)*. When both exist, only `CLAUDE.md` is read. To combine them, write `@AGENTS.md` inside `CLAUDE.md`.[^5] |
-| [!cursor] | `.cursor/rules/*.mdc` or `AGENTS.md` | The `.mdc` file decides when it is loaded. A plain `.md` file is ignored.[^8] |
+| Grok Build ([!cursor]) | `.cursor/rules/*.mdc` or `AGENTS.md` | The `.mdc` file decides when it is loaded. A plain `.md` file is ignored.[^8] |
 
 > [!WARNING]
 >
@@ -152,7 +152,7 @@ The Next.js-specific setup *(the docs that ship with the package, the `AGENTS.md
 
 ### How to write a good rule file
 
-- **Keep it short.** [!claudeCode] suggests staying under 200 lines and [!cursor] under 500.[^5][^8] Every line takes a little of the model's attention on every task, relevant or not.[^3]
+- **Keep it short.** [!claudeCode] suggests staying under 200 lines and Grok Build under 500.[^5][^8] Every line takes a little of the model's attention on every task, relevant or not.[^3]
 - **Only write down what the code doesn't say.** Ask two questions first: could the model find this by reading the code, and would it actually go and look? If both answers are yes, leave it out.[^3] The model works out the folder structure and the tech stack by itself, and in ETH Zurich's study repository summaries did not improve success.[^9] It can't work out something like "the package manager is `uv`", though. (`uv` is a Python package manager, and the study used Python projects. The frontend equivalents are `pnpm`, `npm`, `yarn` and `bun`.) When `uv` appeared in the rule file, the agent used it an average of 1.6 times per task, and almost never otherwise.[^10]
 - **What earns a place:** the exact check commands, the places where the code misleads *(an old pattern that's everywhere but shouldn't be copied)*, decisions that live outside the repo, and anything you've had to correct twice.[^3]
 - **Write down the commands the agent cannot guess.** Don't explain tools it knows, like `git` and `npm`.[^8]
@@ -186,7 +186,7 @@ Don't ban reading `.env` in this file. For a hard ban, use a `deny` rule *(see [
 
 > [!TIP]
 >
-> You can load a rule only for the files it concerns: `globs: src/components/**/*.tsx` in [!cursor], and `paths:` inside `.claude/rules/` in [!claudeCode].[^5][^8]
+> You can load a rule only for the files it concerns: `globs: src/components/**/*.tsx` in Grok Build, and `paths:` inside `.claude/rules/` in [!claudeCode].[^5][^8]
 
 <details>
 <summary>Does a rule file actually help?</summary>

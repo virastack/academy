@@ -60,7 +60,7 @@ The flow the [!claudeCode] docs suggest: work the plan out together locally in p
 
 **Having the PR watched:** with Auto-fix on, the agent watches the CI failures and review comments on the PR. When the fix is clear it pushes it itself, and when a comment is ambiguous it asks you.[^1]
 
-The equivalent in [!cursor] is Cloud Agents. You start one from the web, from mobile, from Slack, or by writing `@cursor` in a PR. The agent works on a separate branch and opens a PR with screenshots.[^2]
+The equivalent in Grok Build ([!cursor]) is Cloud Agents.[^2] You start one from the web, from mobile, from Slack, or by writing `@Build` in a PR; before December 7, 2026 the tag was `@cursor`.[^3] The agent works on a separate branch and opens a PR with screenshots.[^2]
 
 > [!NOTE]
 >
@@ -68,13 +68,13 @@ The equivalent in [!cursor] is Cloud Agents. You start one from the web, from mo
 
 ## An agent on GitHub
 
-With [!claudeCode] GitHub Actions you put the agent inside your repository. The easiest setup is the `/install-github-app` command in [!claudeCode]. It installs the GitHub App, adds the key as a repository secret and prepares a PR for the workflow file.[^3] After that you can assign the agent work in any issue or PR comment:[^3]
+With [!claudeCode] GitHub Actions you put the agent inside your repository. The easiest setup is the `/install-github-app` command in [!claudeCode]. It installs the GitHub App, adds the key as a repository secret and prepares a PR for the workflow file.[^4] After that you can assign the agent work in any issue or PR comment:[^4]
 
 ```text
 @claude fix the TypeError in CartSummary and add a test
 ```
 
-To run the agent on every PR by itself, you give the workflow a `prompt`. In that case the agent does not wait to be mentioned.[^3] A workflow that reviews every PR automatically:[^3]
+To run the agent on every PR by itself, you give the workflow a `prompt`. In that case the agent does not wait to be mentioned.[^4] A workflow that reviews every PR automatically:[^4]
 
 ```yaml
 # .github/workflows/code-review.yml
@@ -103,17 +103,17 @@ jobs:
           claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
 ```
 
-`--comment` has the findings written to the PR as line comments. Draft PRs are skipped.[^3] The agent reviews by reading the project's `CLAUDE.md`. Write your review criteria there.[^3]
+`--comment` has the findings written to the PR as line comments. Draft PRs are skipped.[^4] The agent reviews by reading the project's `CLAUDE.md`. Write your review criteria there.[^4]
 
-The cost has two parts: GitHub Actions minutes and tokens. Limit the number of rounds with `--max-turns` inside `claude_args`, and the duration by adding `timeout-minutes` to the workflow.[^3]
+The cost has two parts: GitHub Actions minutes and tokens. Limit the number of rounds with `--max-turns` inside `claude_args`, and the duration by adding `timeout-minutes` to the workflow.[^4]
 
 > [!CAUTION]
 >
-> Never write the API key into the workflow file. Store it as a repository secret and give the workflow only the permissions it needs.[^3]
+> Never write the API key into the workflow file. Store it as a repository secret and give the workflow only the permissions it needs.[^4]
 
 ## Headless
 
-`claude -p` runs the agent with a single command, without opening a chat. It becomes part of a script, a pre-commit hook or a CI step:[^4]
+`claude -p` runs the agent with a single command, without opening a chat. It becomes part of a script, a pre-commit hook or a CI step:[^5]
 
 ```bash
 claude -p "Fix the lint errors in the changed files" \
@@ -122,17 +122,17 @@ claude -p "Fix the lint errors in the changed files" \
   --max-turns 20
 ```
 
-`--output-format json` gives the result in a form a script can read. `--allowedTools` pre-approves the listed tools, `--permission-mode dontAsk` refuses anything else that would have prompted, and `--max-turns` caps the rounds.[^4] For a batch job, try three files first, fix the prompt, then run the rest.[^4]
+`--output-format json` gives the result in a form a script can read. `--allowedTools` pre-approves the listed tools, `--permission-mode dontAsk` refuses anything else that would have prompted, and `--max-turns` caps the rounds.[^5] For a batch job, try three files first, fix the prompt, then run the rest.[^5]
 
 ## Verifying the result
 
-The longer the agent runs unattended, the more the independent check before you call the work done matters.[^4] Three rules:
+The longer the agent runs unattended, the more the independent check before you call the work done matters.[^5] Three rules:
 
-1. **Give it a goal that can be checked.** Without a check it can run, the agent stops at "this looks done".[^4] Put the test command in the prompt, or use the `Stop` hook from the [Hooks and permission modes](/academy/ai/hooks) lesson.
-2. **Ask for proof.** The test output, the command that was run, a screenshot. Reading the proof is faster than verifying everything from scratch.[^4]
-3. **Isolate risky work.** [Simon Willison](https://simonwillison.net) hands risky work to agents running asynchronously in the cloud instead of in a local terminal.[^5] There the agent cannot touch your machine or your keys.
+1. **Give it a goal that can be checked.** Without a check it can run, the agent stops at "this looks done".[^5] Put the test command in the prompt, or use the `Stop` hook from the [Hooks and permission modes](/academy/ai/hooks) lesson.
+2. **Ask for proof.** The test output, the command that was run, a screenshot. Reading the proof is faster than verifying everything from scratch.[^5]
+3. **Isolate risky work.** [Simon Willison](https://simonwillison.net) hands risky work to agents running asynchronously in the cloud instead of in a local terminal.[^6] There the agent cannot touch your machine or your keys.
 
-Before you walk away, answer these five questions for that specific job:[^4]
+Before you walk away, answer these five questions for that specific job:[^5]
 
 | Question | Possible answers |
 | :-- | :-- |
@@ -142,7 +142,7 @@ Before you walk away, answer these five questions for that specific job:[^4]
 | **What stops it?** | `--max-turns`, `--max-budget-usd`, a spend limit |
 | **Where does the result go, and who signs off?** | A PR or a comment, and a person who approves the merge |
 
-With `/goal`, a separate model checks your condition after every turn and the agent keeps going until it's met. That helps on long runs, where an agent can stop at a progress summary with work still open.[^4]
+With `/goal`, a separate model checks your condition after every turn and the agent keeps going until it's met. That helps on long runs, where an agent can stop at a progress summary with work still open.[^5]
 
 > [!WARNING]
 >
@@ -158,13 +158,14 @@ With `/goal`, a separate model checks your condition after every turn and the ag
 ## Going deeper
 
 - **Official docs:** [!claudeCode] "Use Claude Code in the cloud"; the cloud environments, `--teleport`, Auto-fix and security.[^1]
-- **Official docs:** [!claudeCode] "GitHub Actions"; the setup, example workflows and keeping the cost down.[^3]
-- **Article:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; which work he gives to local and to cloud agents.[^5]
+- **Official docs:** [!claudeCode] "GitHub Actions"; the setup, example workflows and keeping the cost down.[^4]
+- **Article:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; which work he gives to local and to cloud agents.[^6]
 
 ## Sources
 
 1. [Claude Code: Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) *(doc)* — The cloud session, `--cloud`, `--teleport`, Auto-fix, limits and security.
 2. [Grok Build (Cursor): Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) *(doc)* — Agents running in the cloud, the ways to start them and delivery as a PR.
-3. [Claude Code: GitHub Actions](https://code.claude.com/docs/en/github-actions) *(doc)* — `/install-github-app`, `@claude`, the automatic review workflow, secrets and cost.
-4. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Headless mode, `--allowedTools`, `dontAsk`, the five questions before an unattended run, `/goal` and verification.
-5. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — October 5, 2025. Asynchronous cloud agents for risky work.
+3. [Grok: Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build) *(article)* — November 30, 2026. Cursor becoming the Grok Build desktop app, and `@Build` replacing `@Cursor` from December 7.
+4. [Claude Code: GitHub Actions](https://code.claude.com/docs/en/github-actions) *(doc)* — `/install-github-app`, `@claude`, the automatic review workflow, secrets and cost.
+5. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Headless mode, `--allowedTools`, `dontAsk`, the five questions before an unattended run, `/goal` and verification.
+6. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — October 5, 2025. Asynchronous cloud agents for risky work.

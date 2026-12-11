@@ -226,7 +226,7 @@ cn("px-2 py-1", isLarge && "px-4"); // "py-1 px-4" when isLarge is true
 
 ## Tools
 
-- **Tailwind CSS IntelliSense:** an extension for VS Code and Cursor; it completes class names, flags invalid ones and shows the generated CSS on hover.[^22]
+- **Tailwind CSS IntelliSense:** an extension for VS Code and Grok Build (Cursor); it completes class names, flags invalid ones and shows the generated CSS on hover.[^22]
 - **The Prettier plugin:** it puts classes in the same order in every file, which makes long lists easier to read.[^22]
 
 ## Criticism

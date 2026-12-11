@@ -1275,7 +1275,7 @@
                 {
                   "slug": "agentic-coding",
                   "title": "Agentic kodlama",
-                  "description": "Claude Code ve Cursor gibi araçlarla planla, kodla, test et döngüsü ve subagent'lar.",
+                  "description": "Claude Code ve Grok Build (Cursor) gibi araçlarla planla, kodla, test et döngüsü ve subagent'lar.",
                   "status": "published",
                   "kind": "lesson"
                 },

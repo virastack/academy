@@ -127,7 +127,7 @@ In growing projects it is a common choice to keep the `app/` folder for routing 
 
 > [!TIP]
 >
-> Your editor's tabs will fill up with `page.tsx`, `page.tsx`, `page.tsx`. The Next.js documentation suggests putting the folder name in the tab with the `workbench.editor.customLabels.patterns` setting in VS Code and Cursor *(e.g. `products/[slug] - page.tsx`)*.[^5]
+> Your editor's tabs will fill up with `page.tsx`, `page.tsx`, `page.tsx`. The Next.js documentation suggests putting the folder name in the tab with the `workbench.editor.customLabels.patterns` setting in VS Code and Grok Build (Cursor) *(e.g. `products/[slug] - page.tsx`)*.[^5]
 
 ## Keeping up to date
 

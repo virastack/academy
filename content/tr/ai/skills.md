@@ -92,9 +92,9 @@ description: Projeye yeni React bileşeni ekler. Kullanıcı "new component" vey
 | Araç | Proje | Kişisel |
 | --- | --- | --- |
 | [!claudeCode] | `.claude/skills/<ad>/SKILL.md` | `~/.claude/skills/<ad>/SKILL.md` |
-| [!cursor] | `.cursor/skills/` veya `.agents/skills/` | `~/.cursor/skills/` veya `~/.agents/skills/` |
+| Grok Build ([!cursor]) | `.cursor/skills/` veya `.agents/skills/` | `~/.cursor/skills/` veya `~/.agents/skills/` |
 
-[!cursor] `.claude/skills/` klasörünü de okur, yani iki aracı birlikte kullanıyorsanız skill'i `.claude/skills/` altına koymak yeter.[^4] Proje skill'ini commit edin, ekip de kullanır.[^1] [!cursor]'da `name` alanı klasör adıyla aynı olmalı (küçük harf, rakam, tire).[^4] Eskiden `.claude/commands/` içine yazdığınız özel komutlar da artık skill ile aynı şeydir.[^1] İskeleti elle kurmak zorunda değilsiniz: [!cursor]'da `/create-skill`, [!claudeCode]'da `skill-creator` eklentisi var.[^1][^4]
+Grok Build `.claude/skills/` klasörünü de okur, yani iki aracı birlikte kullanıyorsanız skill'i `.claude/skills/` altına koymak yeter.[^4] Proje skill'ini commit edin, ekip de kullanır.[^1] Grok Build'de `name` alanı klasör adıyla aynı olmalı (küçük harf, rakam, tire).[^4] Eskiden `.claude/commands/` içine yazdığınız özel komutlar da artık skill ile aynı şeydir.[^1] İskeleti elle kurmak zorunda değilsiniz: Grok Build'de `/create-skill`, [!claudeCode]'da `skill-creator` eklentisi var.[^1][^4]
 
 > [!WARNING]
 >
@@ -114,7 +114,7 @@ Neden gerekli? Anthropic'in frontend yazısı sorunu adlandırıyor: talimat ver
 | [**vercel-labs/agent-skills**](https://github.com/vercel-labs/agent-skills) | `react-best-practices`: React ve Next.js performansı için 40'tan fazla kural, etkisine göre sıralı (önce asenkron waterfall'lar ve bundle boyutu, en sonda mikro iyileştirmeler). Her kuralda yanlış ve doğru kod örneği var.[^9] Aynı repoda `web-design-guidelines` ile 100'den fazla erişilebilirlik, performans ve UX kuralıyla [arayüz denetleyebilirsiniz](https://github.com/vercel-labs/agent-skills). |
 | [**mattpocock/skills**](https://github.com/mattpocock/skills) | Dört agent hatasının etrafında kurulu: istenmeyeni yapmak, gereksiz uzun konuşmak, çalışmayan kod, dağılan mimari. `grill-me` planın her dalı netleşene kadar sizi sorguya çeker, `tdd` kırmızı-yeşil-refactor döngüsüyle ilerler, `code-review` farkı hem proje standartlarına hem spec'e göre ayrı agent'larla inceler.[^10] |
 
-`npx skills add` komutu [!claudeCode], [!cursor] ve diğer araçlara kurulum yapar.[^9] [Matt Pocock](https://www.mattpocock.com) skill'lerin küçük, uyarlanabilir ve birleştirilebilir olmasını savunuyor, yani süreci sahiplenen büyük çerçeveler yerine kendi hâlinize getirmenizi istiyor.[^10]
+`npx skills add` komutu [!claudeCode], Grok Build ve diğer araçlara kurulum yapar.[^9] [Matt Pocock](https://www.mattpocock.com) skill'lerin küçük, uyarlanabilir ve birleştirilebilir olmasını savunuyor, yani süreci sahiplenen büyük çerçeveler yerine kendi hâlinize getirmenizi istiyor.[^10]
 
 > [!TIP]
 >

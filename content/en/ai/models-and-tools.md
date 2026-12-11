@@ -33,11 +33,11 @@ quiz:
 In frontend development, AI has two layers:
 
 - **The model:** the AI that produces the code *(e.g. the [!claude], [!gpt], [!gemini] versions)*.
-- **The tool:** the interface that reads files, understands the project and runs commands *(e.g. [!cursor], [!claudeCode])*.
+- **The tool:** the interface that reads files, understands the project and runs commands *(e.g. Grok Build ([!cursor]), [!claudeCode])*.
 
 The model you pick decides most of the quality of the code you get. The tool matters too: the same model can give different results in different tools, because each one sends the model a different context. You will see this in the [Prompt and context engineering](/academy/ai/prompt-and-context-engineering) guide.
 
-On the tool side, the real split is between chat and agent. If you have a chat tool write a `useCart` hook, you copy the code into the project yourself. An agent *([!claudeCode], or [!cursor]'s agent mode)* writes the same hook straight into the file, runs the test and fixes it itself when something breaks[^1].
+On the tool side, the real split is between chat and agent. If you have a chat tool write a `useCart` hook, you copy the code into the project yourself. An agent *([!claudeCode], or Grok Build's agent mode)* writes the same hook straight into the file, runs the test and fixes it itself when something breaks[^1].
 
 ## AI companies and the model leaderboard
 
@@ -116,7 +116,7 @@ Tools are usually grouped by where they run. The lines are blurring: alongside t
 | Tool type | How it works | Example | When |
 | --- | --- | --- | --- |
 | Chat | You talk in a browser or an app and copy the code yourself | [!claude][!chatGpt][!gemini] | Getting ideas, learning a concept, a short snippet |
-| Editor | Runs inside your code editor, with completion, chat and an agent mode | [!cursor][!copilot] | Daily coding, seeing a change as a diff and approving it |
+| Editor | Runs inside your code editor, with completion, chat and an agent mode | Grok Build ([!cursor]) [!copilot] | Daily coding, seeing a change as a diff and approving it |
 | Terminal | Reads the project, edits files, runs commands and tests | [!claudeCode][!codex][!geminiCli] | Multi-file work, writing and running tests, the debugging loop |
 
 > [!WARNING]
@@ -130,7 +130,7 @@ Here is how you can apply this tier logic and these model choices while building
 | Task | Tier and tool | Why |
 | --- | --- | --- |
 | Designing the cart and checkout architecture | The strongest tier ([!claude] **Opus**, **Fable** if that falls short) + terminal *(CLI)* or chat | Getting stock consistency, state management and the security steps right needs deep reasoning. |
-| Writing the `CartItem` component and the `useCart` hook | The balanced tier ([!claude] **Sonnet**) + editor *([!cursor] or [!copilot])* | In daily interface work, what matters is high code quality at a reasonable speed and cost. |
+| Writing the `CartItem` component and the `useCart` hook | The balanced tier ([!claude] **Sonnet**) + editor *(Grok Build ([!cursor]) or [!copilot])* | In daily interface work, what matters is high code quality at a reasonable speed and cost. |
 | Updating import paths across 30 files | The fast, cheap tier ([!claude] **Haiku**) + terminal *(CLI)* or editor | Mechanical updates that carry no logical risk should not go to an expensive model. |
 
 ## The model's limits

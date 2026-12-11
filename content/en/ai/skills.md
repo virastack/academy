@@ -92,9 +92,9 @@ Five rules for a good skill:
 | Tool | Project | Personal |
 | --- | --- | --- |
 | [!claudeCode] | `.claude/skills/<name>/SKILL.md` | `~/.claude/skills/<name>/SKILL.md` |
-| [!cursor] | `.cursor/skills/` or `.agents/skills/` | `~/.cursor/skills/` or `~/.agents/skills/` |
+| Grok Build ([!cursor]) | `.cursor/skills/` or `.agents/skills/` | `~/.cursor/skills/` or `~/.agents/skills/` |
 
-[!cursor] reads the `.claude/skills/` folder too, so if you use both tools, putting the skill under `.claude/skills/` is enough.[^4] Commit a project skill and the team gets it too.[^1] In [!cursor], the `name` field has to match the folder name (lowercase, digits, hyphens).[^4] The custom commands you used to write into `.claude/commands/` are now the same thing as a skill.[^1] You don't have to build the skeleton by hand: [!cursor] has `/create-skill` and [!claudeCode] has the `skill-creator` plugin.[^1][^4]
+Grok Build reads the `.claude/skills/` folder too, so if you use both tools, putting the skill under `.claude/skills/` is enough.[^4] Commit a project skill and the team gets it too.[^1] In Grok Build, the `name` field has to match the folder name (lowercase, digits, hyphens).[^4] The custom commands you used to write into `.claude/commands/` are now the same thing as a skill.[^1] You don't have to build the skeleton by hand: Grok Build has `/create-skill` and [!claudeCode] has the `skill-creator` plugin.[^1][^4]
 
 > [!WARNING]
 >
@@ -114,7 +114,7 @@ Why would you need one? Anthropic's frontend post names the problem: without ins
 | [**vercel-labs/agent-skills**](https://github.com/vercel-labs/agent-skills) | `react-best-practices`: more than 40 rules for React and Next.js performance, ordered by impact (async waterfalls and bundle size first, micro-optimizations last). Every rule has a wrong and a right code example.[^9] The same repository's `web-design-guidelines` lets you [audit an interface](https://github.com/vercel-labs/agent-skills) against more than 100 accessibility, performance and UX rules. |
 | [**mattpocock/skills**](https://github.com/mattpocock/skills) | Built around four agent failures: doing what you did not ask for, talking at needless length, code that does not work, and architecture that falls apart. `grill-me` interrogates you until every branch of the plan is clear, `tdd` moves through the red-green-refactor cycle, and `code-review` reviews the diff against both the project standards and the spec with separate agents.[^10] |
 
-The `npx skills add` command installs into [!claudeCode], [!cursor] and other tools.[^9] [Matt Pocock](https://www.mattpocock.com) argues that skills should be small, adaptable and composable — that is, he wants you to make them your own rather than adopt large frameworks that take over the process.[^10]
+The `npx skills add` command installs into [!claudeCode], Grok Build and other tools.[^9] [Matt Pocock](https://www.mattpocock.com) argues that skills should be small, adaptable and composable — that is, he wants you to make them your own rather than adopt large frameworks that take over the process.[^10]
 
 > [!TIP]
 >

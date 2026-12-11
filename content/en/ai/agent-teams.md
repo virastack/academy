@@ -148,7 +148,7 @@ In [!anthropic]'s measurements, agents spend about 4 times the tokens of a chat,
 | Work where the writer and the checker have to be separate | A quick bug fix |
 | A parallel review from different angles | Design work that needs constant back and forth |
 
-The same line can be set up in [!cursor]. The subagents go under `.cursor/agents/`, and [!cursor] reads the `.claude/agents/` folder too.[^6]
+The same line can be set up in Grok Build ([!cursor]). The subagents go under `.cursor/agents/`, and Grok Build reads the `.claude/agents/` folder too.[^6]
 
 ## Try it yourself
 

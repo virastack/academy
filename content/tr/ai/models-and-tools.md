@@ -33,11 +33,11 @@ quiz:
 Frontend geliştirmesinde yapay zekâ iki katmandan oluşur:
 
 - **Model:** Kodu üreten yapay zekâdır *(örn: [!claude], [!gpt], [!gemini] sürümleri)*.
-- **Araç:** Dosyaları okuyan, projeyi anlayan ve komut çalıştıran arayüzdür *(örn: [!cursor], [!claudeCode])*.
+- **Araç:** Dosyaları okuyan, projeyi anlayan ve komut çalıştıran arayüzdür *(örn: Grok Build ([!cursor]), [!claudeCode])*.
 
 Yazılan kodun kalitesini büyük ölçüde seçilen model belirler. Araç da fark yaratır: aynı model farklı araçlarda farklı sonuç verebilir, çünkü her araç modele farklı bağlam gönderir. Bunu [Prompt ve Context Engineering](/academy/ai/prompt-and-context-engineering) rehberinde göreceksiniz.
 
-Araç tarafındaki asıl ayrım sohbet ile agent arasındadır. `useCart` hook'unu bir sohbet aracına yazdırırsanız kodu kendiniz kopyalayıp projeye eklersiniz. Bir agent *([!claudeCode], [!cursor]'ın agent modu)* aynı hook'u doğrudan dosyaya yazar, testi çalıştırır ve hata çıkarsa kendisi düzeltir[^1].
+Araç tarafındaki asıl ayrım sohbet ile agent arasındadır. `useCart` hook'unu bir sohbet aracına yazdırırsanız kodu kendiniz kopyalayıp projeye eklersiniz. Bir agent *([!claudeCode], Grok Build'in agent modu)* aynı hook'u doğrudan dosyaya yazar, testi çalıştırır ve hata çıkarsa kendisi düzeltir[^1].
 
 ## Yapay zekâ şirketleri ve model sıralaması
 
@@ -116,7 +116,7 @@ Araçlar genelde çalıştıkları yere göre üçe ayrılır. Sınırlar bulan�
 | Araç türü | Nasıl çalışır | Örnek | Ne zaman |
 | --- | --- | --- | --- |
 | Sohbet | Tarayıcıda veya uygulamada konuşursunuz, kodu kendiniz kopyalarsınız | [!claude][!chatGpt][!gemini] | Fikir almak, kavram öğrenmek, kısa kod parçası |
-| Editör | Kod editörünün içinde çalışır, öneri, sohbet ve agent modu sunar | [!cursor][!copilot] | Günlük kodlama, değişikliği diff olarak görüp onaylamak |
+| Editör | Kod editörünün içinde çalışır, öneri, sohbet ve agent modu sunar | Grok Build ([!cursor]) [!copilot] | Günlük kodlama, değişikliği diff olarak görüp onaylamak |
 | Terminal | Projeyi okur, dosyaları düzenler, komut ve test çalıştırır | [!claudeCode][!codex][!geminiCli] | Çok dosyalı işler, test yazıp çalıştırmak, hata ayıklama döngüsü |
 
 > [!WARNING]
@@ -130,7 +130,7 @@ Bu katman mantığını ve model tercihlerini, bir e-ticaret sitesinin sepet ve 
 | İş | Katman ve araç | Neden |
 | --- | --- | --- |
 | Sepet ve ödeme mimarisini tasarlamak | En güçlü katman ([!claude] **Opus**, yetmezse **Fable**) + terminal *(CLI)* veya sohbet | Stok tutarlılığı, state yönetimi ve güvenlik adımlarını doğru kurgulamak derin akıl yürütme gerektirir. |
-| `CartItem` bileşenini ve `useCart` hook'unu yazmak | Dengeli katman ([!claude] **Sonnet**) + editör *([!cursor] veya [!copilot])* | Günlük arayüz geliştirmede yüksek kod kalitesini hızlı ve makul maliyetle almak esastır. |
+| `CartItem` bileşenini ve `useCart` hook'unu yazmak | Dengeli katman ([!claude] **Sonnet**) + editör *(Grok Build ([!cursor]) veya [!copilot])* | Günlük arayüz geliştirmede yüksek kod kalitesini hızlı ve makul maliyetle almak esastır. |
 | 30 dosyada import yollarını güncellemek | Hızlı ve ucuz katman ([!claude] **Haiku**) + terminal *(CLI)* veya editör | Mantıksal risk taşımayan mekanik güncellemeleri pahalı modellere bırakmamak gerekir. |
 
 ## Modelin sınırları

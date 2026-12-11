@@ -49,7 +49,7 @@ claude mcp add --transport http figma https://mcp.figma.com/mcp
 claude mcp add --transport stdio playwright -- npx @playwright/mcp@latest
 ```
 
-[!cursor]'da aynı iş `.cursor/mcp.json` (proje) veya `~/.cursor/mcp.json` (tüm projeler) dosyasıyla yapılır:[^3]
+Grok Build'de ([!cursor]) aynı iş `.cursor/mcp.json` (proje) veya `~/.cursor/mcp.json` (tüm projeler) dosyasıyla yapılır:[^3]
 
 ```json
 {
@@ -61,13 +61,13 @@ claude mcp add --transport stdio playwright -- npx @playwright/mcp@latest
 ```
 
 - **Ekiple paylaşın:** [!claudeCode]'da `--scope project` ile eklenen sunucu proje köküne `.mcp.json` yazar, commit edin. [!claudeCode] projeden gelen sunucuları kullanmadan önce sizden onay ister.[^2]
-- **Yönetin:** [!claudeCode]'da `/mcp` sunucuların durumunu gösterir, OAuth girişi de buradan yapılır.[^2] [!cursor]'da sunucuyu Customize sayfasından açıp kapatırsınız, hata ayıklamak için *"MCP Logs"a* bakın.[^3]
+- **Yönetin:** [!claudeCode]'da `/mcp` sunucuların durumunu gösterir, OAuth girişi de buradan yapılır.[^2] Grok Build'de sunucuyu Customize sayfasından açıp kapatırsınız, hata ayıklamak için *"MCP Logs"a* bakın.[^3]
 
 ## Üç frontend sunucusu
 
 ### Figma
 
-Figma'nın önerdiği yol uzak sunucu.[^4] En kolay kurulum, MCP ayarını ve hazır skill'leri birlikte getiren eklenti: [!claudeCode]'da `claude plugin install figma@claude-plugins-official`, [!cursor]'da `/add-plugin figma`. İlk kullanımda OAuth ile giriş yaparsınız.[^4] Figma MCP'ye yalnızca Figma'nın MCP kataloğundaki client'lar bağlanabilir ([!claudeCode], [!cursor] ve [!vscode] listede).[^4]
+Figma'nın önerdiği yol uzak sunucu.[^4] En kolay kurulum, MCP ayarını ve hazır skill'leri birlikte getiren eklenti: [!claudeCode]'da `claude plugin install figma@claude-plugins-official`, Grok Build'de `/add-plugin figma`. İlk kullanımda OAuth ile giriş yaparsınız.[^4] Figma MCP'ye yalnızca Figma'nın MCP kataloğundaki client'lar bağlanabilir ([!claudeCode], Grok Build ve [!vscode] listede).[^4]
 
 - Uzak sunucuda tasarım **bağlantıyla** verilir: Figma'da çerçevenin veya katmanın bağlantısını kopyalayıp agent'a yapıştırın. Seçime göre çalışma yalnızca masaüstü sunucuda var.[^4], [^5]
 - Çıktı varsayılan olarak React ve Tailwind gelir. Promptla değiştirebilirsiniz: *"Bu çerçeveyi `src/components/ui` içindeki bileşenlerle uygula, Tailwind kullan."*[^5]
@@ -111,14 +111,14 @@ Next.js 16 ve sonrasında dev sunucusu `/_next/mcp` adresinde kendi MCP uç nokt
 
 - Oturum açılmış kalıcı profille [!playwright]'a rastgele siteler gezdirmek bu üçlüye yaklaşır. Gezintiyi `localhost`'la sınırlayın, gerekirse `--isolated` kullanın. README, `--allowed-origins`'in güvenlik sınırı olmadığını söylüyor.[^6]
 - Yalnızca güvendiğiniz kaynaklardan kurun. Sunucuya mümkün olan en dar yetkiyi verin. [!claudeCode] dokümanı örnek olarak veritabanı sunucusuna salt okunur kullanıcı vermeyi öneriyor.[^2], [^3]
-- Araç onaylarını ezbere vermeyin. [!cursor] varsayılan olarak her MCP aracı için onay ister.[^3]
+- Araç onaylarını ezbere vermeyin. Grok Build varsayılan olarak her MCP aracı için onay ister.[^3]
 - Kullanmadığınız sunucuyu kapatın: her sunucu bağlama araç ekler.[^2], [^3]
 
 ## Kendin dene
 
 1. Next.js projenizde `next-devtools-mcp`'yi bağlayın, dev sunucusunu çalıştırıp sayfaya kasıtlı bir hydration hatası ekleyin. Agent'a *"sayfadaki hataları düzelt"* deyin.
 2. Figma eklentisini kurun, bir bileşen çerçevesinin bağlantısını verip *"`src/components/ui` bileşenleriyle uygula"* deyin. Sonra aynı işi bağlantısız, açıklamayla isteyip farkı karşılaştırın.
-3. [!playwright] sunucusuyla uygulamanızı dar ekranda açtırıp formu doldurtun. Sonra `/mcp` ([!claudeCode]) veya Customize ([!cursor]) üzerinden hangi sunucuları gerçekten kullandığınıza bakıp kullanmadığınızı kapatın.
+3. [!playwright] sunucusuyla uygulamanızı dar ekranda açtırıp formu doldurtun. Sonra `/mcp` ([!claudeCode]) veya Customize (Grok Build) üzerinden hangi sunucuları gerçekten kullandığınıza bakıp kullanmadığınızı kapatın.
 
 ## Detaylı öğrenmek için
 

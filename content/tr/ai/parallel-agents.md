@@ -69,9 +69,9 @@ Worktree repo kökünde `.claude/worktrees/<isim>/` altına, `worktree-<isim>` a
 
 Subagent'lar da kendi worktree'lerinde çalışabilir. Subagent dosyasının frontmatter'ına `isolation: worktree` eklemeniz yeterli.[^1]
 
-## Cursor'da worktree
+## Grok Build'de worktree
 
-[!cursor]'da Agents penceresinden bir agent'ı worktree'de başlatırsınız. Editörde `/worktree` komutu aynı işi yapar, `/apply-worktree` değişiklikleri ana klasöre getirir.[^3] Kurulum adımlarını `.cursor/worktrees.json`'a yazarsınız:[^3]
+Grok Build'de ([!cursor]) Agents penceresinden bir agent'ı worktree'de başlatırsınız. Editörde `/worktree` komutu aynı işi yapar, `/apply-worktree` değişiklikleri ana klasöre getirir.[^3] Kurulum adımlarını `.cursor/worktrees.json`'a yazarsınız:[^3]
 
 ```json
 {
@@ -121,7 +121,7 @@ Aynı anda iki uygulamayı çalıştıracaksanız portları ayırın: biri `pnpm
 
 - **Resmi doküman:** [!claudeCode] "Run parallel sessions with worktrees"; `--worktree`, `.worktreeinclude`, temizlik ve subagent izolasyonu.[^1]
 - **Yazı:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; hangi işlerin paralel gittiği ve inceleme darboğazı.[^4]
-- **Resmi doküman:** [!cursor] "Agents Window worktrees"; kurulum script'i, `/best-of-n` ve worktree limiti.[^3]
+- **Resmi doküman:** Grok Build "Agents Window worktrees"; kurulum script'i, `/best-of-n` ve worktree limiti.[^3]
 
 ## Kaynaklar
 

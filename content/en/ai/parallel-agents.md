@@ -69,9 +69,9 @@ Two settings make life easier:[^1]
 
 Subagents can work in their own worktrees too. Adding `isolation: worktree` to the subagent file's frontmatter is enough.[^1]
 
-## Worktrees in Cursor
+## Worktrees in Grok Build
 
-In [!cursor] you start an agent in a worktree from the Agents panel. In the editor the `/worktree` command does the same thing, and `/apply-worktree` brings the changes back into the main folder.[^3] You write the setup steps into `.cursor/worktrees.json`:[^3]
+In Grok Build ([!cursor]) you start an agent in a worktree from the Agents panel. In the editor the `/worktree` command does the same thing, and `/apply-worktree` brings the changes back into the main folder.[^3] You write the setup steps into `.cursor/worktrees.json`:[^3]
 
 ```json
 {
@@ -121,7 +121,7 @@ If you are going to run two instances of the application at once, give them sepa
 
 - **Official docs:** [!claudeCode] "Run parallel sessions with worktrees"; `--worktree`, `.worktreeinclude`, cleanup and subagent isolation.[^1]
 - **Article:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; which jobs go well in parallel, and the review bottleneck.[^4]
-- **Official docs:** [!cursor] "Agents Window worktrees"; the setup script, `/best-of-n` and the worktree limit.[^3]
+- **Official docs:** Grok Build "Agents Window worktrees"; the setup script, `/best-of-n` and the worktree limit.[^3]
 
 ## Sources
 

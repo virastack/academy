@@ -1275,7 +1275,7 @@
                 {
                   "slug": "agentic-coding",
                   "title": "Agentic coding",
-                  "description": "The plan, code, test loop and subagents in tools like Claude Code and Cursor.",
+                  "description": "The plan, code, test loop and subagents in tools like Claude Code and Grok Build (Cursor).",
                   "status": "published",
                   "kind": "lesson"
                 },

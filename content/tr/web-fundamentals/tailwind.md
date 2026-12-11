@@ -226,7 +226,7 @@ cn("px-2 py-1", isLarge && "px-4"); // isLarge true ise "py-1 px-4"
 
 ## Araçlar
 
-- **Tailwind CSS IntelliSense:** VS Code ve Cursor için eklenti; sınıf adlarını tamamlar, hatalı sınıfı işaretler, üzerine gelince üretilen CSS'i gösterir.[^22]
+- **Tailwind CSS IntelliSense:** VS Code ve Grok Build (Cursor) için eklenti; sınıf adlarını tamamlar, hatalı sınıfı işaretler, üzerine gelince üretilen CSS'i gösterir.[^22]
 - **Prettier eklentisi:** Sınıfları her dosyada aynı sıraya dizer, böylece uzun listeler daha kolay okunur.[^22]
 
 ## Eleştiriler

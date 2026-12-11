@@ -147,7 +147,7 @@ Bulgularını birbirine sorgulatıp bana tek liste ver.
 | Yazan ile kontrol edenin ayrı olması gereken iş | Hızlı bir hata düzeltmesi |
 | Farklı açılardan paralel inceleme | Sürekli ileri geri konuşma gerektiren tasarım işi |
 
-[!cursor]'da da aynı hat kurulabilir. Subagent'lar `.cursor/agents/` altına yazılır ve [!cursor] `.claude/agents/` klasörünü de okur.[^6]
+Grok Build'de ([!cursor]) de aynı hat kurulabilir. Subagent'lar `.cursor/agents/` altına yazılır ve Grok Build `.claude/agents/` klasörünü de okur.[^6]
 
 ## Kendin dene
 
