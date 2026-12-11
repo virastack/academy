@@ -11,7 +11,7 @@ quiz:
       - "A new component that renders `Button` with `variant=\"danger\"` (composition)"
       - "Adding a mixin to `Button`"
     answer: 2
-    explanation: "The React team recommends composition for sharing code; across thousands of components they found no case that needed an inheritance hierarchy. This pattern is called specialization."
+    explanation: "The React team recommends composition for sharing code; across thousands of components they found no case where they would recommend an inheritance hierarchy. This pattern is called specialization."
   - question: "What is wrong with this use of a HOC?"
     lang: tsx
     code: |-
@@ -47,7 +47,7 @@ If you have done object-oriented programming in another language, you may be use
 
 **Inheritance** is a class deriving from another class and taking over its behaviour. **Composition** is a component building itself by using other components.
 
-The React team's official position is clear: composition is recommended for sharing code. According to the documentation, React was used in thousands of components at Facebook and no case was found that required a component inheritance hierarchy. Props and composition give enough flexibility to customise a component's look and behaviour explicitly and safely.[^1]
+The React team's official position is clear: composition is recommended for sharing code. According to the documentation, React was used in thousands of components at Facebook and no case was found where they would recommend a component inheritance hierarchy. Props and composition give enough flexibility to customise a component's look and behaviour explicitly and safely.[^1]
 
 ```tsx
 // ❌ Customising with inheritance
@@ -135,7 +135,7 @@ Two components such as `StatusBar` and `SaveButton` make the same `useOnlineStat
 
 ## Sources
 
-1. [React: Composition vs Inheritance](https://legacy.reactjs.org/docs/composition-vs-inheritance.html) *(doc)* — Containment (`children`, a named prop), specialization, and the finding that no case required inheritance. The legacy version of the documentation, under legacy.reactjs.org.
+1. [React: Composition vs Inheritance](https://legacy.reactjs.org/docs/composition-vs-inheritance.html) *(doc)* — Containment (`children`, a named prop), specialization, and the finding that no case called for recommending an inheritance hierarchy. The legacy version of the documentation, under legacy.reactjs.org.
 2. [Dan Abramov: Mixins Considered Harmful](https://legacy.reactjs.org/blog/2016/07/13/mixins-considered-harmful.html) *(article)* — On the React team's blog. The implicit coupling, name clashes and growing complexity of mixins. July 13, 2016.
 3. [React: Higher-Order Components](https://legacy.reactjs.org/docs/higher-order-components.html) *(doc)* — The definition of a HOC, not changing the original, and the warning about applying one inside a render. The page notes that HOCs are not common in modern React code and points to react.dev.
 4. [React: Introducing Hooks](https://legacy.reactjs.org/docs/hooks-intro.html) *(doc)* — The motivation for hooks: the "wrapper hell" caused by render props and HOCs, and sharing logic without changing the hierarchy. The legacy version of the documentation, under legacy.reactjs.org.

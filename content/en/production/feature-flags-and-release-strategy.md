@@ -208,7 +208,7 @@ webServer: {
 },
 ```
 
-The Flags SDK also supports an encrypted override cookie for setting a value per test. That needs `FLAGS_SECRET`; the same secret also lets you change a flag in your own session with the Vercel Toolbar's Flags Explorer. Since `flags` 4.5.0, Flags Explorer works on Vercel without this secret, and tests on Vercel can use overrides that Vercel signs instead of a shared secret.[^8]
+The Flags SDK also supports an encrypted override cookie for setting a value per test. That needs `FLAGS_SECRET`; the same secret also lets you change a flag in your own session with the Vercel Toolbar's Flags Explorer. Since `flags` 4.5.0, Flags Explorer works on Vercel without this secret, and tests can also use overrides signed by Vercel instead of the secret.[^8]
 
 ## Try it yourself
 

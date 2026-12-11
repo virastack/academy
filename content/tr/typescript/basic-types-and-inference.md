@@ -215,7 +215,7 @@ fromUnknown.price;
 
 Literal tipleri `|` ile birleştirerek bir değişkenin alabileceği değerleri sınırlayabilirsiniz: `let size: "S" | "M" | "L"` değişkenine `"XL"` atanamaz.[^1] Bunu bir sonraki derste ayrıntılı göreceksiniz.
 
-Object içindeki özellikler değişebileceği için genel tipi alır. Sonuna `as const` eklemek tüm değerleri literal ve `readonly` yapar.[^1]
+Object içindeki özellikler değişebileceği için genel tipi alır. Sonuna `as const` eklemek tüm değerleri literal ve `readonly` yapar.[^1][^12]
 
 ```ts
 const config = { currency: "TRY", taxRate: 0.2 };
@@ -254,10 +254,10 @@ TypeScript Playground'u açın ve:
 ## Detaylı öğrenmek için
 
 - **Resmi doküman:** TypeScript Handbook'un Everyday Types sayfası; bu dersteki tüm konuların kaynağı.[^1]
-- **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un çevrimiçi okunabilen *Total TypeScript Essentials* kitabının "Essential Types and Annotations" bölümü.[^12]
+- **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un çevrimiçi okunabilen *Total TypeScript Essentials* kitabının "Essential Types and Annotations" bölümü.[^13]
 - **Yazı:** [Dan Vanderkam](https://danvk.org/)'ın *Effective TypeScript* kitabından "Avoid Cluttering Your Code with Inferable Types" maddesi.[^3]
-- **Konuşma:** [Stefan Baumgartner](https://oida.dev/)'ın `any`, `unknown` ve tip kontrolünün kaçırdığı yerleri anlattığı "The Lies We Tell Ourselves Using TypeScript" konuşması *(TypeScript Congress 2023, 28 dk)*.[^13]
-- **Alıştırma:** Matt Pocock'un ücretsiz, etkileşimli Beginner's TypeScript eğitimi *(18 ders)*.[^14]
+- **Konuşma:** [Stefan Baumgartner](https://oida.dev/)'ın `any`, `unknown` ve tip kontrolünün kaçırdığı yerleri anlattığı "The Lies We Tell Ourselves Using TypeScript" konuşması *(TypeScript Congress 2023, 28 dk)*.[^14]
+- **Alıştırma:** Matt Pocock'un ücretsiz, etkileşimli Beginner's TypeScript eğitimi *(18 ders)*.[^15]
 
 ## Kaynaklar
 
@@ -272,6 +272,7 @@ TypeScript Playground'u açın ve:
 9. [TSConfig Reference: noImplicitAny](https://www.typescriptlang.org/tsconfig/#noImplicitAny) *(doc)* — Çıkarılamayan tipin `any`'ye düşmesini hataya çevirmek.
 10. [TypeScript 3.0 Release Notes: The unknown type](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html) *(doc)* — `unknown`'ın `any`'nin tip güvenli karşılığı olarak eklenmesi.
 11. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Unions, Literals, and Narrowing](https://www.totaltypescript.com/books/total-typescript-essentials/unions-literals-and-narrowing) *(article)* — `unknown` ve `any` farkı, `never`, literal tipler.
-12. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Essential Types and Annotations](https://www.totaltypescript.com/books/total-typescript-essentials/essential-types-and-annotations) *(article)* — Annotation, çıkarım, array, tuple ve fonksiyon tipleri; alıştırmalarıyla.
-13. [Stefan Baumgartner](https://oida.dev/): [The Lies We Tell Ourselves Using TypeScript](https://gitnation.com/contents/the-lies-we-tell-ourselves-using-typescript) *(video)* — 28 dakika. `any`, `unknown`, `as` ve tip sisteminin kör noktaları.
-14. [Matt Pocock](https://www.mattpocock.com/): [Beginner's TypeScript](https://totaltypescript.com/tutorials/beginners-typescript) *(video)* — Ücretsiz, 18 derslik etkileşimli eğitim; değişken, fonksiyon ve hata tipleri.
+12. [TypeScript 3.4 Release Notes: const assertions](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html) *(doc)* — `as const` ile literal tiplerin genişletilmemesi ve object özelliklerinin `readonly` olması.
+13. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Essential Types and Annotations](https://www.totaltypescript.com/books/total-typescript-essentials/essential-types-and-annotations) *(article)* — Annotation, çıkarım, array, tuple ve fonksiyon tipleri; alıştırmalarıyla.
+14. [Stefan Baumgartner](https://oida.dev/): [The Lies We Tell Ourselves Using TypeScript](https://gitnation.com/contents/the-lies-we-tell-ourselves-using-typescript) *(video)* — 28 dakika. `any`, `unknown`, `as` ve tip sisteminin kör noktaları.
+15. [Matt Pocock](https://www.mattpocock.com/): [Beginner's TypeScript](https://totaltypescript.com/tutorials/beginners-typescript) *(video)* — Ücretsiz, 18 derslik etkileşimli eğitim; değişken, fonksiyon ve hata tipleri.

@@ -83,7 +83,7 @@ firstProduct?.nmae;
 // Hata: Property 'nmae' does not exist on type 'Product'.
 ```
 
-`getFirst<Product>(products)` yazmanıza gerek yok: TypeScript argümana bakar ve `T`'nin `Product` olduğunu kendisi çıkarır *(type argument inference)*.[^1] [Matt Pocock](https://www.mattpocock.com/)'un benzetmesiyle generic fonksiyon, sıradan bir fonksiyonun üstüne oturtulmuş bir "tip fonksiyonu"dur: çalışma zamanındaki argüman `items`, tip seviyesindeki `T`'ye eşlenir.[^2]
+`getFirst<Product>(products)` yazmanıza gerek yok: TypeScript argümana bakar ve `T`'nin `Product` olduğunu kendisi çıkarır *(type argument inference)*.[^1] [Matt Pocock](https://www.mattpocock.com/)'un benzetmesiyle generic fonksiyon, sıradan bir fonksiyonun üstüne oturtulmuş bir "tip yardımcısı"dır *(type helper)*: çalışma zamanındaki argüman `items`, tip seviyesindeki `T`'ye eşlenir.[^2]
 
 ### Tipi elle vermek
 
@@ -272,14 +272,14 @@ function printName(item: { name: string }): void {
 
 - **Resmi doküman:** TypeScript Handbook'un Generics sayfası; constraint, `keyof` ile constraint ve varsayılan tip parametreleri.[^1]
 - **Resmi doküman:** Handbook'taki "Guidelines for Writing Good Generic Functions" bölümü; üç kısa kural.[^3]
-- **Yazı:** [Matt Pocock](https://www.mattpocock.com/)'un generic'leri fonksiyon üstüne oturtulmuş tip fonksiyonu olarak anlattığı "Building the Mental Model for Generics".[^2]
+- **Yazı:** [Matt Pocock](https://www.mattpocock.com/)'un generic'leri fonksiyon üstüne oturtulmuş tip yardımcısı olarak anlattığı "Building the Mental Model for Generics".[^2]
 - **Yazı:** [Dan Vanderkam](https://danvk.org/)'ın "The Golden Rule of Generics" yazısı; kötü ve iyi generic örnekleri.[^5]
 - **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un Total TypeScript Essentials kitabının "Designing Your Types" bölümü; generic tipler, çoklu parametre ve varsayılanlar.[^4]
 
 ## Kaynaklar
 
 1. [TypeScript Handbook: Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html) *(doc)* — `any` ile bilgi kaybı, tip argümanı çıkarımı, constraint, `keyof` ile constraint ve varsayılan tip parametreleri.
-2. [Matt Pocock](https://www.mattpocock.com/): [Building the Mental Model for Generics](https://www.totaltypescript.com/mental-model-for-typescript-generics) *(article)* — Generic fonksiyonu sıradan fonksiyonun üstündeki tip fonksiyonu olarak düşünmek.
+2. [Matt Pocock](https://www.mattpocock.com/): [Building the Mental Model for Generics](https://www.totaltypescript.com/mental-model-for-typescript-generics) *(article)* — Generic fonksiyonu sıradan fonksiyonun üstündeki tip yardımcısı *(type helper)* olarak düşünmek.
 3. [TypeScript Handbook: More on Functions](https://www.typescriptlang.org/docs/handbook/2/functions.html) *(doc)* — Tip argümanını elle verme ve iyi generic fonksiyon yazmanın üç kuralı.
 4. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Designing Your Types](https://www.totaltypescript.com/books/total-typescript-essentials/designing-your-types-in-typescript) *(article)* — Generic tip alias'ları, birden fazla tip parametresi, varsayılan değer ve constraint.
 5. [Dan Vanderkam](https://danvk.org/): [The Golden Rule of Generics](https://effectivetypescript.com/2020/08/12/generics-golden-rule/) *(article)* — 12 Ağustos 2020. Tek yerde geçen tip parametreleri ve `any` gibi davranan return-only generic'ler.

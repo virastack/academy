@@ -225,7 +225,7 @@ test("the status message disappears once loading finishes", async () => {
 | 1 | Sorgu ailesi ve `findAllByRole`[^3] |
 | 2 | Asenkron hata durumu |
 | 3 | `userEvent.type`, boş durum |
-| 4 | `within`, `toBeDisabled`[^4] |
+| 4 | `within`[^4], `toBeDisabled` |
 | 5 | `waitFor` ile kaybolan eleman[^5] |
 
 > [!TIP]

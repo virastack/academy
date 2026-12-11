@@ -215,7 +215,7 @@ Before using an `unknown` value you confirm its type with checks such as `typeof
 
 Combining literal types with `|` limits the values a variable can take: `let size: "S" | "M" | "L"` cannot be given `"XL"`.[^1] The next lesson covers this in detail.
 
-The properties of an object can change, so they get the general type. Adding `as const` makes every value literal and `readonly`.[^1]
+The properties of an object can change, so they get the general type. Adding `as const` makes every value literal and `readonly`.[^1][^12]
 
 ```ts
 const config = { currency: "EUR", taxRate: 0.2 };
@@ -254,10 +254,10 @@ Open the TypeScript Playground and:
 ## Going deeper
 
 - **Official docs:** the Everyday Types page of the TypeScript Handbook; the source for everything in this lesson.[^1]
-- **Book:** the "Essential Types and Annotations" chapter of [Matt Pocock](https://www.mattpocock.com/)'s *Total TypeScript Essentials*, readable online.[^12]
+- **Book:** the "Essential Types and Annotations" chapter of [Matt Pocock](https://www.mattpocock.com/)'s *Total TypeScript Essentials*, readable online.[^13]
 - **Article:** the item "Avoid Cluttering Your Code with Inferable Types" from [Dan Vanderkam](https://danvk.org/)'s *Effective TypeScript*.[^3]
-- **Talk:** [Stefan Baumgartner](https://oida.dev/)'s "The Lies We Tell Ourselves Using TypeScript", on `any`, `unknown` and what the type check misses *(TypeScript Congress 2023, 28 min)*.[^13]
-- **Practice:** Matt Pocock's free, interactive Beginner's TypeScript tutorial *(18 lessons)*.[^14]
+- **Talk:** [Stefan Baumgartner](https://oida.dev/)'s "The Lies We Tell Ourselves Using TypeScript", on `any`, `unknown` and what the type check misses *(TypeScript Congress 2023, 28 min)*.[^14]
+- **Practice:** Matt Pocock's free, interactive Beginner's TypeScript tutorial *(18 lessons)*.[^15]
 
 ## Sources
 
@@ -272,6 +272,7 @@ Open the TypeScript Playground and:
 9. [TSConfig Reference: noImplicitAny](https://www.typescriptlang.org/tsconfig/#noImplicitAny) *(doc)* — Turning a fall back to `any` into an error.
 10. [TypeScript 3.0 Release Notes: The unknown type](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html) *(doc)* — `unknown` arriving as the type-safe counterpart of `any`.
 11. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Unions, Literals, and Narrowing](https://www.totaltypescript.com/books/total-typescript-essentials/unions-literals-and-narrowing) *(article)* — The difference between `unknown` and `any`, `never`, and literal types.
-12. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Essential Types and Annotations](https://www.totaltypescript.com/books/total-typescript-essentials/essential-types-and-annotations) *(article)* — Annotations, inference, arrays, tuples and function types, with exercises.
-13. [Stefan Baumgartner](https://oida.dev/): [The Lies We Tell Ourselves Using TypeScript](https://gitnation.com/contents/the-lies-we-tell-ourselves-using-typescript) *(video)* — 28 minutes. `any`, `unknown`, `as` and the blind spots of the type system.
-14. [Matt Pocock](https://www.mattpocock.com/): [Beginner's TypeScript](https://totaltypescript.com/tutorials/beginners-typescript) *(video)* — A free, interactive 18-lesson tutorial; variable, function and error types.
+12. [TypeScript 3.4 Release Notes: const assertions](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html) *(doc)* — `as const` keeping literal types from widening and giving object literals `readonly` properties.
+13. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Essential Types and Annotations](https://www.totaltypescript.com/books/total-typescript-essentials/essential-types-and-annotations) *(article)* — Annotations, inference, arrays, tuples and function types, with exercises.
+14. [Stefan Baumgartner](https://oida.dev/): [The Lies We Tell Ourselves Using TypeScript](https://gitnation.com/contents/the-lies-we-tell-ourselves-using-typescript) *(video)* — 28 minutes. `any`, `unknown`, `as` and the blind spots of the type system.
+15. [Matt Pocock](https://www.mattpocock.com/): [Beginner's TypeScript](https://totaltypescript.com/tutorials/beginners-typescript) *(video)* — A free, interactive 18-lesson tutorial; variable, function and error types.

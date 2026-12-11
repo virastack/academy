@@ -13,9 +13,9 @@ Sağlıklı bir review kültüründe PR'lar küçük tutulur, çünkü büyük b
 
 ## Tech Debt (Teknik Borç)
 
-**Tech debt**, bugün işi hızlı bitirmek için seçilen kısa yolların ileride ek iş çıkarması durumudur. Eski bir kütüphaneyi güncellememek, testsiz kod yazmak ya da geçici bir çözümü kalıcı bırakmak buna örnektir. Finansal borca benzer: ödemezseniz faizi büyür, yani sonraki her değişiklik daha yavaş ve riskli hâle gelir.[^5]
+**Tech debt**, bugün işi hızlı bitirmek için seçilen kısa yolların ileride ek iş çıkarması durumudur. Eski bir kütüphaneyi güncellememek, testsiz kod yazmak ya da geçici bir çözümü kalıcı bırakmak buna örnektir. Finansal borca benzer: borcu ödemedikçe faiz ödersiniz, yani o koda dokunan her yeni değişiklik daha fazla emek ister.[^5]
 
-Her teknik borç kötü değildir. Takımlar bilinçli olarak borç alabilir, önemli olan **bunu görünür kılmaktır**.[^5] Genellikle borç için ticket açılır ve sprint içinde belirli bir pay ayrılarak ödenir.
+Her teknik borç kötü değildir. Takımlar acil bir ihtiyaç için bilinçli olarak borç alabilir, ama bunun bedeli çoğu zaman aylar değil haftalar içinde ödenmeye başlar.[^5] Borç genellikle **küçük adımlarla** ödenir: her yeni özellikte, özellikle sık değişen kodda, biraz temizlik yapılır.[^5]
 
 ## Release (Sürüm Çıkarma)
 
@@ -23,7 +23,7 @@ Her teknik borç kötü değildir. Takımlar bilinçli olarak borç alabilir, ö
 
 ## Versiyonlama
 
-Versiyonlama, her release'e bir numara vermektir. En yaygın yöntem **Semantic Versioning**'dir (Anlamsal Versiyonlama) ve numara `MAJOR.MINOR.PATCH` biçimindedir.
+Versiyonlama, her release'e bir numara vermektir. Yaygın kullanılan yöntem **Semantic Versioning**'dir (Anlamsal Versiyonlama) ve numara `MAJOR.MINOR.PATCH` biçimindedir.
 
 `MAJOR` sürüm, eski kullanımı bozan uyumsuz bir değişiklik yapıldığında artar. `MINOR` sürüm, geriye dönük uyumlu yeni bir özellik eklendiğinde, `PATCH` sürüm ise geriye dönük uyumlu bir hata düzeltmesi yapıldığında artar.[^7]
 

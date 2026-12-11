@@ -257,7 +257,7 @@ test("the Remove button takes the product out of the cart", async () => {
 
 ## Hook testi
 
-Hook'u bir component üzerinden test etmek en iyisidir.[^2] Bu yaklaşım kullanıcının gördüğü davranışı doğrular. Hook'u component'ten bağımsız test etmek istiyorsanız `renderHook` kullanın. State değiştiren çağrıları `act` ile sarın.[^3]
+Hook'u bir component üzerinden test etmek en iyisidir.[^2] Bu yaklaşım kullanıcının gördüğü davranışı doğrular. Hook'u component'ten bağımsız test etmek istiyorsanız `renderHook` kullanın. State değiştiren çağrıları `act` ile sarın.[^2][^3]
 
 ```tsx
 import { act, renderHook } from "@testing-library/react";
@@ -311,7 +311,7 @@ test("throws when used outside the provider", () => {
 ## Kaynaklar
 
 1. [React Testing Library: Kurulum (wrapper)](https://testing-library.com/docs/react-testing-library/setup) *(doc)* — Provider'ları `wrapper` ile saran özel `render` fonksiyonu.
-2. [Kent C. Dodds: How to test custom React hooks](https://kentcdodds.com/blog/how-to-test-custom-react-hooks) *(article)* — Hook'u örnek bir component üzerinden test etme önerisi ve `renderHook` için uygun durumlar.
+2. [Kent C. Dodds: How to test custom React hooks](https://kentcdodds.com/blog/how-to-test-custom-react-hooks) *(article)* — Hook'u örnek bir component üzerinden test etme önerisi, `renderHook` için uygun durumlar ve state güncellemelerini `act` ile sarmak.
 3. [React Testing Library: API](https://testing-library.com/docs/react-testing-library/api) *(doc)* — `renderHook`, `wrapper` seçeneği, `result.current` ve `act`.
 4. [React Router: Testing](https://reactrouter.com/start/framework/testing) *(doc)* — Router bağlamı gerektiren component'leri `createRoutesStub` ile test etme.
 5. [TkDodo: Testing React Query](https://tkdodo.eu/blog/testing-react-query) *(article)* — Her test için yeni `QueryClient` ve `retry: false` ayarı.

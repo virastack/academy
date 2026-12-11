@@ -158,15 +158,15 @@ test("shows the old price for a discounted product", () => {
 | Step | The topic practised |
 | --- | --- |
 | 1 | `render`, `screen`, `getByRole`, `toBeInTheDocument`[^3] |
-| 2 | `userEvent`, `vi.fn`, `toHaveBeenCalledWith`[^2] |
-| 3 | `toBeVisible`, `toBeDisabled`, `not.toHaveBeenCalled`[^4] |
+| 2 | `userEvent`[^2], `vi.fn`[^4], `toHaveBeenCalledWith`[^5] |
+| 3 | `toBeVisible`, `toBeDisabled`[^6], `not.toHaveBeenCalled`[^5] |
 | 4 | `getByText` and shared test data |
 
 <details>
 <summary>Why is the price text hard-coded?</summary>
 
 - Do not produce the price text with `formatPrice`. Write fixed text such as `"€1,299.00"` in the test. If the format breaks, the test fails and shows you the error.
-- The price format depends on the ICU data `Intl` uses. That data can differ between Node.js builds and systems. If your team uses different environments, verify it by running once in CI.[^5]
+- The price format depends on the ICU data `Intl` uses. That data can differ between Node.js builds and systems. If your team uses different environments, verify it by running once in CI.[^7]
 
 </details>
 
@@ -184,5 +184,7 @@ Write the test first, then change the component (TDD). A percentage is going to 
 1. [WAI-ARIA 1.2: Roles](https://www.w3.org/TR/wai-aria-1.2/#article) *(doc)* — The `article` role's name comes from the author, not from the content, which is why `aria-labelledby` is needed.
 2. [user-event: Introduction](https://testing-library.com/docs/user-event/intro) *(doc)* — `userEvent` does not perform an interaction the browser would not allow, such as one on a disabled field.
 3. [React Testing Library: Example](https://testing-library.com/docs/react-testing-library/example-intro) *(doc)* — An example test with `render`, `screen` and role queries.
-4. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — The rules of the `toBeVisible` and `toBeDisabled` matchers.
-5. [Node.js: Internationalization support](https://nodejs.org/api/intl.html) *(doc)* — `Intl` output depending on the ICU data and the Node.js build.
+4. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — Creating a mock function with `vi.fn`.
+5. [Vitest: expect](https://vitest.dev/api/expect) *(doc)* — The `toHaveBeenCalled` and `toHaveBeenCalledWith` assertions.
+6. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — The rules of the `toBeVisible` and `toBeDisabled` matchers.
+7. [Node.js: Internationalization support](https://nodejs.org/api/intl.html) *(doc)* — `Intl` output depending on the ICU data and the Node.js build.

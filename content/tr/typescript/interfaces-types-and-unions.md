@@ -160,7 +160,7 @@ updateStatus("ORD-1001", "cancelled");
 
 ### enum yerine literal union
 
-TypeScript'in bir de `enum` yapısı vardır. Ancak `enum` tip bilgisi olmanın ötesinde çalışma anında kod üretir.[^1] Handbook da modern TypeScript'te çoğu zaman `as const` bir object'in yeterli olduğunu söyler.[^4]
+TypeScript'in bir de `enum` yapısı vardır. Ancak `enum` tip bilgisi olmanın ötesinde çalışma anında kod üretir.[^1][^4] Handbook da modern TypeScript'te çoğu zaman `as const` bir object'in yeterli olduğunu söyler.[^4]
 
 ```ts
 enum OrderStatus {
@@ -239,7 +239,7 @@ const product: Product = {
 
 ## Tipleri dosyalar arasında paylaşmak
 
-Tipler değerler gibi `export` ve `import` edilir. Yalnızca tip içeren import'ları `import type` ile, karışık olanlarda tipin önüne `type` yazarak işaretleyin. Böylece Vite gibi araçlar bu import'ları güvenle silebilir.[^11]
+Tipler değerler gibi `export` ve `import` edilir. Yalnızca tip içeren import'ları `import type` ile, karışık olanlarda tipin önüne `type` yazarak işaretleyin. Böylece Babel, swc ya da esbuild gibi TypeScript dışı derleyiciler bu import'ları güvenle silebilir.[^11]
 
 ```ts
 // types.ts
@@ -280,7 +280,7 @@ TypeScript Playground'da:
 1. [TypeScript Handbook: Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) *(doc)* — Type alias, interface, aralarındaki farklar ve union tipler; "`type`'ın özelliklerine ihtiyaç duyana kadar `interface`" önerisi.
 2. [TypeScript Handbook: Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html) *(doc)* — Opsiyonel ve `readonly` özellikler, excess property check, `extends`, intersection ve çakışmaların farkı.
 3. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Unions, Literals, and Narrowing](https://www.totaltypescript.com/books/total-typescript-essentials/unions-literals-and-narrowing) *(article)* — Union ve literal tipler, otomatik tamamlama.
-4. [TypeScript Handbook: Enums](https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums) *(doc)* — "Objects vs Enums": modern TypeScript'te `as const` object'in çoğu zaman yeterli olması.
+4. [TypeScript Handbook: Enums](https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums) *(doc)* — "Objects vs Enums": modern TypeScript'te `as const` object'in çoğu zaman yeterli olması; enum'ların çalışma anında var olan gerçek object'ler olması.
 5. [TypeScript 5.8 Release Notes: --erasableSyntaxOnly](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html) *(doc)* — `enum`, namespace ve parameter property'leri hata yapan ayar ve Node.js type stripping gerekçesi.
 6. [create-vite: template-react-ts/tsconfig.app.json](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/tsconfig.app.json) *(repo)* — Vite React şablonunda `erasableSyntaxOnly` ve `verbatimModuleSyntax`'ın açık olması.
 7. [Matt Pocock](https://www.mattpocock.com/): [Why I Don't Like Enums](https://www.totaltypescript.com/why-i-dont-like-typescript-enums) *(article)* — Sayısal enum'ların tuhaflıkları ve "yeni bir projeye enum eklemem" görüşü.

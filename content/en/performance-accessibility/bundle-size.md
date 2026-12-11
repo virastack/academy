@@ -258,7 +258,7 @@ Libraries used in a Server Component are not sent to the client; only the produc
 10. [Next.js: Lazy Loading](https://nextjs.org/docs/app/guides/lazy-loading) *(doc)* — `next/dynamic`, `ssr: false`, named exports and loading a library with `import()`.
 11. [React: lazy](https://react.dev/reference/react/lazy) *(doc)* — The `lazy` signature, the default export requirement, `Suspense` and defining it at the top level.
 12. [Next.js 16.1](https://nextjs.org/blog/next-16-1) *(doc)* — The announcement of the experimental Bundle Analyzer and its features.
-13. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — 2 December 2026. Generating the bundle report during the production build with `next build --analyze`.
+13. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — December 2, 2026. Generating the bundle report during the production build with `next build --analyze`.
 14. [rollup-plugin-visualizer](https://unpkg.com/rollup-plugin-visualizer@7.1.1/README.md) *(repo)* — The Vite setup, the report templates and the gzip/Brotli options.
 15. [vite-bundle-visualizer](https://github.com/KusStar/vite-bundle-visualizer) *(repo)* — A bundle report for a Vite project in a single command.
 16. [Bundlephobia](https://bundlephobia.com/package/pino-http) *(doc)* — A tool that analyses npm packages' size, composition and exports.

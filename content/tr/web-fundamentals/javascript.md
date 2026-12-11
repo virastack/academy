@@ -86,7 +86,7 @@ Dil gerektiğinde tipleri kendiliğinden dönüştürür. Bu yüzden karşılaş
 
 > [!NOTE]
 >
-> Tip hatalarını kod çalışmadan yakalamak için JavaScript projelerinin çoğu artık TypeScript kullanıyor. State of JS 2025'te katılımcıların %40'ı yalnızca TypeScript yazdığını söyledi.[^5] TypeScript'i bu yol haritasının sonraki bölümünde ayrıca ele alıyoruz.
+> Tip hatalarını kod çalışmadan yakalamak için JavaScript geliştiricilerinin çoğu artık TypeScript kullanıyor. State of JS 2025'te katılımcıların %40'ı yalnızca TypeScript yazdığını söyledi.[^5] TypeScript'i bu yol haritasının sonraki bölümünde ayrıca ele alıyoruz.
 
 ## Fonksiyonlar
 
@@ -252,7 +252,7 @@ Süslü parantezli olanlar **named export**'tur ve istenildiği kadar olabilir. 
 2. [MDN: Storing the information you need — Variables](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Variables) *(doc)* — `var`, `let` ve `const` farkı; "Use `const` when you can, and use `let` when you have to."
 3. [MDN: JavaScript data types and data structures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures) *(doc)* — Primitive tipler, dinamik ve zayıf tip sistemi.
 4. [MDN: Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness) *(doc)* — Neredeyse her zaman `===` kullanmak ve `==`'den kaçınmak.
-5. [InfoQ: State of JavaScript 2025](https://www.infoq.com/news/2026/03/state-of-js-survey-2025) *(research)* — Yalnızca TypeScript yazanların oranı ve en büyük dil sıkıntısı olarak statik tip eksikliği.
+5. [State of JavaScript 2025: Usage](https://2025.stateofjs.com/en-US/usage/) *(research)* — JavaScript ve TypeScript'e ayrılan zaman; soruyu yanıtlayan 10.934 kişiden 4.367'si yalnızca TypeScript yazıyor.
 6. [MDN: Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) *(doc)* — Declaration, expression, arrow function, varsayılan parametre ve closure.
 7. [javascript.info: Variable scope, closure](https://javascript.info/closure) *(article)* — Closure'ın diyagramlarla adım adım anlatımı.
 8. [MDN: Destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring) *(doc)* — Object ve array destructuring, varsayılan değer ve rest.

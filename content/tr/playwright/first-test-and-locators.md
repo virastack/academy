@@ -104,11 +104,11 @@ page.getByRole("checkbox", { name: "Remember me" });
 page.getByRole("table", { name: "Order list" }); // <caption> adı verir
 ```
 
-`name` varsayılan olarak **büyük küçük harf duyarsız ve parça eşleşmesi** yapar. `"Sign in"`, "Sign in" butonunu da bulur. Tam eşleşme için `exact: true` verin ya da düzenli ifade kullanın:[^5]
+`name` varsayılan olarak **büyük küçük harf duyarsız ve parça eşleşmesi** yapar. `"sign"`, "Sign in" butonunu da bulur. Tam eşleşme için `exact: true` verin ya da düzenli ifade kullanın:[^5]
 
 ```ts
 page.getByRole("button", { name: "Sign in", exact: true });
-page.getByRole("button", { name: /^giriş yap$/i });
+page.getByRole("button", { name: /^sign in$/i });
 ```
 
 > [!DONT]
@@ -221,7 +221,7 @@ npx playwright codegen localhost:3000
 
 - [Kurulum](/academy/playwright/setup) dersindeki projede bir giriş formu için test yazın. Locator'ları önce `codegen` ile bulun, sonra elle sadeleştirin.
 - Bir butonu `getByRole` ile bulamıyorsanız nedenini araştırın: buton bir `<div>` mi, adı ikon mu?
-- `name: "Gir"` ve `name: "Gir", exact: true` ile aynı butonu aramayı deneyin. Hangisi buluyor?
+- `name: "Sign"` ve `name: "Sign", exact: true` ile aynı butonu aramayı deneyin. Hangisi buluyor?
 - Bir tabloda iki satırda aynı butonu bırakın ve `click()` çağırın. Strict mod hatasını okuyun, sonra `filter` ile düzeltin.
 
 ## Detaylı öğrenmek için

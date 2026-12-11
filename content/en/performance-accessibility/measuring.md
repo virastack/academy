@@ -200,7 +200,7 @@ The metric object carries fields such as `name`, `value`, `rating` (`good`, `nee
 3. [Chrome DevTools: Lighthouse](https://developer.chrome.com/docs/devtools/lighthouse) *(doc)* — Running the Lighthouse panel, the Navigation/Timespan/Snapshot modes and the settings.
 4. [Chrome for Developers: Lighthouse Agentic Browsing](https://developer.chrome.com/docs/lighthouse/agentic-browsing) *(doc)* — The experimental Agentic Browsing category and its fractional result instead of a 0-100 score.
 5. [Chrome for Developers: Lighthouse 13](https://developer.chrome.com/blog/lighthouse-13-0) *(doc)* — Barry Pollard and Connor Clark; the move to the Insights audits, and the scoring staying the same.
-6. [GitHub: Lighthouse v13.8.0](https://github.com/GoogleChrome/lighthouse/releases/tag/v13.8.0) *(repo)* — The 9 December 2026 release notes; expected to reach DevTools with Chrome 161.
+6. [GitHub: Lighthouse v13.8.0](https://github.com/GoogleChrome/lighthouse/releases/tag/v13.8.0) *(repo)* — The December 9, 2026 release notes; expected to reach DevTools with Chrome 161.
 7. [Chrome for Developers: How Lighthouse calculates your overall Performance score](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring) *(doc)* — The metric weights, the log-normal score curve, the colour ranges and the desktop scoring.
 8. [Chrome for Developers: Overview of CrUX](https://developer.chrome.com/docs/crux) *(doc)* — What CrUX is, the eligibility conditions, the ways to access it and its use in Search.
 9. [Lighthouse: Score Variability](https://github.com/GoogleChrome/lighthouse/blob/master/docs/variability.md) *(repo)* — The sources of score variability, using the median, and the test environment recommendations.

@@ -925,7 +925,7 @@ test("an admin cannot cancel a shipped order", async ({ page, loginPage }) => {
 
 ## Step 8: The mocking tests
 
-Because the order list is loaded in the browser, it can be intercepted with `page.route`. The pattern is `"**/api/orders?*"`; `"**/api/orders"` does not match, because the query string is part of the URL.[^11]
+Because the order list is loaded in the browser, it can be intercepted with `page.route`. The pattern is `"**/api/orders?*"`; `"**/api/orders"` does not match, because the query string is part of the URL.[^11][^12]
 
 ```ts
 // tests/mocking.spec.ts
@@ -983,7 +983,7 @@ test("the loading state is visible", async ({ page, ordersPage }) => {
 
 ## Step 9: The accessibility and visual tests
 
-The axe scan runs once the page is ready. The keyboard test confirms that the form can be filled in and submitted with the keyboard alone.[^12]
+The axe scan runs once the page is ready. The keyboard test confirms that the form can be filled in and submitted with the keyboard alone.[^13]
 
 ```ts
 // tests/accessibility.spec.ts
@@ -1022,7 +1022,7 @@ test("no accessibility violations on the orders page", async ({ page, ordersPage
 });
 ```
 
-The visual test is in the `visual` project and does not run with `npm test`.[^6][^13]
+The visual test is in the `visual` project and does not run with `npm test`.[^6][^14]
 
 ```ts
 // tests/orders.visual.ts
@@ -1064,7 +1064,7 @@ npx playwright test --shuffle --repeat-each=5 --workers=4
 
 ## Step 11: CI
 
-Trim the workflow `npm init playwright` generated so it installs Chromium only and runs `npm test`:[^14]
+Trim the workflow `npm init playwright` generated so it installs Chromium only and runs `npm test`:[^15]
 
 ```yaml
 # .github/workflows/playwright.yml
@@ -1118,6 +1118,7 @@ jobs:
 9. [Playwright: Fixtures](https://playwright.dev/docs/test-fixtures) *(doc)* — Your own fixtures with `test.extend`.
 10. [Playwright: Snapshot testing](https://playwright.dev/docs/aria-snapshots) *(doc)* — `toMatchAriaSnapshot` and matching with a regular expression.
 11. [Playwright: Mock APIs](https://playwright.dev/docs/mock) *(doc)* — `route.fulfill`, `route.fetch` and `route.continue`.
-12. [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing) *(doc)* — Scanning a page with `AxeBuilder`.
-13. [Playwright: Visual comparisons](https://playwright.dev/docs/test-snapshots) *(doc)* — `toHaveScreenshot` and the per-platform reference images.
-14. [Playwright: Setting up CI](https://playwright.dev/docs/ci-intro) *(doc)* — The GitHub Actions workflow and uploading the report.
+12. [Playwright: Network](https://playwright.dev/docs/network#glob-url-patterns) *(doc)* — `*`, `**` and `?`, which matches only a question mark, in `page.route` URL patterns.
+13. [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing) *(doc)* — Scanning a page with `AxeBuilder`.
+14. [Playwright: Visual comparisons](https://playwright.dev/docs/test-snapshots) *(doc)* — `toHaveScreenshot` and the per-platform reference images.
+15. [Playwright: Setting up CI](https://playwright.dev/docs/ci-intro) *(doc)* — The GitHub Actions workflow and uploading the report.

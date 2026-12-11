@@ -925,7 +925,7 @@ test("an admin cannot cancel a shipped order", async ({ page, loginPage }) => {
 
 ## Adım 8: Mock testleri
 
-Sipariş listesi tarayıcıda yüklendiği için `page.route` ile yakalanabilir. Kalıp `"**/api/orders?*"`'dir; sorgu dizesi URL'nin parçası olduğu için `"**/api/orders"` uymaz.[^11]
+Sipariş listesi tarayıcıda yüklendiği için `page.route` ile yakalanabilir. Kalıp `"**/api/orders?*"`'dir; sorgu dizesi URL'nin parçası olduğu için `"**/api/orders"` uymaz.[^11][^12]
 
 ```ts
 // tests/mocking.spec.ts
@@ -983,7 +983,7 @@ test("the loading state is visible", async ({ page, ordersPage }) => {
 
 ## Adım 9: Erişilebilirlik ve görsel test
 
-axe taraması sayfa hazır olunca yapılır. Klavye testi formun yalnızca klavyeyle doldurulup gönderilebildiğini doğrular.[^12]
+axe taraması sayfa hazır olunca yapılır. Klavye testi formun yalnızca klavyeyle doldurulup gönderilebildiğini doğrular.[^13]
 
 ```ts
 // tests/accessibility.spec.ts
@@ -1022,7 +1022,7 @@ test("no accessibility violations on the orders page", async ({ page, ordersPage
 });
 ```
 
-Görsel test `visual` projesindedir ve `npm test` ile çalışmaz.[^6][^13]
+Görsel test `visual` projesindedir ve `npm test` ile çalışmaz.[^6][^14]
 
 ```ts
 // tests/orders.visual.ts
@@ -1064,7 +1064,7 @@ npx playwright test --shuffle --repeat-each=5 --workers=4
 
 ## Adım 11: CI
 
-`npm init playwright`'ın oluşturduğu iş akışını yalnızca Chromium'u kuracak ve `npm test`'i çalıştıracak şekilde sadeleştirin:[^14]
+`npm init playwright`'ın oluşturduğu iş akışını yalnızca Chromium'u kuracak ve `npm test`'i çalıştıracak şekilde sadeleştirin:[^15]
 
 ```yaml
 # .github/workflows/playwright.yml
@@ -1118,6 +1118,7 @@ jobs:
 9. [Playwright: Fixtures](https://playwright.dev/docs/test-fixtures) *(doc)* — `test.extend` ile kendi fixture'larınız.
 10. [Playwright: Snapshot testing](https://playwright.dev/docs/aria-snapshots) *(doc)* — `toMatchAriaSnapshot` ve düzenli ifadeyle eşleştirme.
 11. [Playwright: Mock APIs](https://playwright.dev/docs/mock) *(doc)* — `route.fulfill`, `route.fetch` ve `route.continue`.
-12. [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing) *(doc)* — `AxeBuilder` ile sayfa taraması.
-13. [Playwright: Visual comparisons](https://playwright.dev/docs/test-snapshots) *(doc)* — `toHaveScreenshot` ve platforma göre referans görüntüler.
-14. [Playwright: Setting up CI](https://playwright.dev/docs/ci-intro) *(doc)* — GitHub Actions iş akışı ve raporu yüklemek.
+12. [Playwright: Network](https://playwright.dev/docs/network#glob-url-patterns) *(doc)* — `page.route` URL kalıplarında `*`, `**` ve yalnızca soru işaretiyle eşleşen `?`.
+13. [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing) *(doc)* — `AxeBuilder` ile sayfa taraması.
+14. [Playwright: Visual comparisons](https://playwright.dev/docs/test-snapshots) *(doc)* — `toHaveScreenshot` ve platforma göre referans görüntüler.
+15. [Playwright: Setting up CI](https://playwright.dev/docs/ci-intro) *(doc)* — GitHub Actions iş akışı ve raporu yüklemek.

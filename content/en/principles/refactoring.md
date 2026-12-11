@@ -96,7 +96,7 @@ function getPrice(product: Product) {
 
 ## Together with the tests
 
-During a refactoring, the tests are how you know the behaviour stayed the same. For [Kent C. Dodds](https://kentcdodds.com), you should very rarely have to change a test when you refactor the code. Tests that test a component's internal details break during a refactoring even when the code is healthy, and make the job harder.[^5] Write tests that look at what the user sees. How that is done is in the [Vitest](/academy/vitest/introduction) guide.
+During a refactoring, the tests are how you know the behaviour stayed the same. For [Kent C. Dodds](https://kentcdodds.com), you should very rarely have to change a test when you refactor the code. Testing internal details slows refactoring down.[^5] Such tests can break during a refactoring even when the code is healthy.[^6] Write tests that look at what the user sees. How that is done is in the [Vitest](/academy/vitest/introduction) guide.
 
 ## When you don't need it
 
@@ -115,3 +115,4 @@ During a refactoring, the tests are how you know the behaviour stayed the same. 
 3. [Martin Fowler: Code Smell](https://martinfowler.com/bliki/CodeSmell.html) *(article)* — A smell being a surface sign of a deeper problem, and not being bad on its own. February 9, 2006.
 4. [Martin Fowler: Preparatory Refactoring](https://martinfowler.com/articles/preparatory-refactoring-example.html) *(article)* — Preparing the structure before a new feature, and Kent Beck's "make the change easy" line. January 5, 2015.
 5. [Kent C. Dodds: Write tests. Not too many. Mostly integration.](https://kentcdodds.com/blog/write-tests) *(article)* — Testing internal details making refactoring harder, and the principle of rarely changing a test while refactoring. July 13, 2019.
+6. [Kent C. Dodds: Testing Implementation Details](https://kentcdodds.com/blog/testing-implementation-details) *(article)* — Tests of internal details giving a false negative during a refactoring. August 17, 2020.

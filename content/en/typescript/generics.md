@@ -83,7 +83,7 @@ firstProduct?.nmae;
 // Error: Property 'nmae' does not exist on type 'Product'.
 ```
 
-You do not have to write `getFirst<Product>(products)`: TypeScript looks at the argument and works out that `T` is `Product` *(type argument inference)*.[^1] In [Matt Pocock](https://www.mattpocock.com/)'s analogy, a generic function is a "type function" sitting on top of an ordinary one: the runtime argument `items` maps to `T` at the type level.[^2]
+You do not have to write `getFirst<Product>(products)`: TypeScript looks at the argument and works out that `T` is `Product` *(type argument inference)*.[^1] In [Matt Pocock](https://www.mattpocock.com/)'s analogy, a generic function is a "type helper" layered on top of an ordinary one: the runtime argument `items` maps to `T` at the type level.[^2]
 
 ### Passing the type by hand
 
@@ -272,14 +272,14 @@ function printName(item: { name: string }): void {
 
 - **Official docs:** the Generics page of the TypeScript Handbook; constraints, constraints with `keyof` and default type parameters.[^1]
 - **Official docs:** the "Guidelines for Writing Good Generic Functions" section of the Handbook; three short rules.[^3]
-- **Article:** [Matt Pocock](https://www.mattpocock.com/)'s "Building the Mental Model for Generics", where generics are a type function sitting on a function.[^2]
+- **Article:** [Matt Pocock](https://www.mattpocock.com/)'s "Building the Mental Model for Generics", where a generic function is a type helper layered on a function.[^2]
 - **Article:** [Dan Vanderkam](https://danvk.org/)'s "The Golden Rule of Generics"; bad and good generics, side by side.[^5]
 - **Book:** the "Designing Your Types" chapter of [Matt Pocock](https://www.mattpocock.com/)'s Total TypeScript Essentials; generic types, multiple parameters and defaults.[^4]
 
 ## Sources
 
 1. [TypeScript Handbook: Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html) *(doc)* — Losing information with `any`, type argument inference, constraints, constraints with `keyof` and default type parameters.
-2. [Matt Pocock](https://www.mattpocock.com/): [Building the Mental Model for Generics](https://www.totaltypescript.com/mental-model-for-typescript-generics) *(article)* — Thinking of a generic function as a type function on top of an ordinary one.
+2. [Matt Pocock](https://www.mattpocock.com/): [Building the Mental Model for Generics](https://www.totaltypescript.com/mental-model-for-typescript-generics) *(article)* — Thinking of a generic function as a type helper on top of an ordinary one.
 3. [TypeScript Handbook: More on Functions](https://www.typescriptlang.org/docs/handbook/2/functions.html) *(doc)* — Passing the type argument by hand, and the three rules for writing good generic functions.
 4. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Designing Your Types](https://www.totaltypescript.com/books/total-typescript-essentials/designing-your-types-in-typescript) *(article)* — Generic type aliases, several type parameters, default values and constraints.
 5. [Dan Vanderkam](https://danvk.org/): [The Golden Rule of Generics](https://effectivetypescript.com/2020/08/12/generics-golden-rule/) *(article)* — August 12, 2020. Type parameters that appear once, and return-only generics behaving like `any`.

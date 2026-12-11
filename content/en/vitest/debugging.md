@@ -225,7 +225,7 @@ test("adds the product to the cart", async () => {
 9. [user-event: Introduction](https://testing-library.com/docs/user-event/intro) *(doc)* — `userEvent.setup()` and `await user.click(...)`.
 10. [dom-testing-library #1218: useFakeTimers and findBy](https://github.com/testing-library/dom-testing-library/issues/1218) *(repo)* — `findBy` running into a timeout in Vitest.
 11. [Vitest: fakeTimers config](https://vitest.dev/config/faketimers) *(doc)* — The `shouldAdvanceTime` option.
-12. [The New Stack: When JSDOM and Fetch Collide](https://thenewstack.io/when-jsdom-and-fetch-collide-cross-environment-lessons/) *(article)* — Relative URLs being able to raise `Failed to parse URL` in a test environment.
+12. [MSW #1625: Node interceptors don't resolve relative URLs when "location" is present](https://github.com/mswjs/msw/issues/1625) *(repo)* — A relative `fetch` URL in a test failing with `Failed to parse URL`.
 13. [MSW #1999: resolve relative fetch URLs in jsdom](https://github.com/mswjs/msw/pull/1999) *(repo)* — Relative `fetch` URLs being resolved in jsdom, fixed in MSW 2.1.5.
 14. [Kent C. Dodds: Test Isolation with React](https://kentcdodds.com/blog/test-isolation-with-react) *(article)* — The problems with state shared between tests.
 15. [Vitest: Command Line Interface](https://vitest.dev/guide/cli) *(doc)* — `vitest run`, `-t` and watch mode.

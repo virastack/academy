@@ -81,7 +81,7 @@ Aynı elemente birden çok kural uyduğunda tarayıcı hangisinin uygulanacağı
 
 ### Cascade
 
-**Cascade**, çakışan kurallar arasında kazananı seçen algoritmadır.[^4] CSS spesifikasyonuna göre tarayıcı sırasıyla şunlara bakar: kuralın kaynağı ve `!important` olup olmadığı, `style` attribute ile yazılmış olup olmadığı, hangi cascade layer'da durduğu, seçicinin specificity'si ve son olarak kodda hangisinin sonra geldiği.[^5] Günlük işte çakışmaların çoğu son iki adımda çözülür: specificity eşitse sonra yazılan kural kazanır.[^4]
+**Cascade**, çakışan kurallar arasında kazananı seçen algoritmadır.[^4] CSS spesifikasyonuna göre tarayıcı sırasıyla şunlara bakar: kuralın kaynağı ve `!important` olup olmadığı, shadow DOM bağlamı, `style` attribute ile yazılmış olup olmadığı, hangi cascade layer'da durduğu, seçicinin specificity'si ve son olarak kodda hangisinin sonra geldiği.[^5] Günlük işte çakışmaların çoğu son iki adımda çözülür: specificity eşitse sonra yazılan kural kazanır.[^4]
 
 ### Specificity
 
@@ -266,4 +266,4 @@ Bu yaklaşıma **mobile-first** denir: önce dar ekran için tek sütun yazılı
 25. [MDN: CSS styling basics](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics) *(doc)* — Seçicilerden hata ayıklamaya alıştırmalı modül.
 26. [Ahmad Shadeed](https://ishadeed.com/): [Defensive CSS](https://defensivecss.dev/) *(article)* — Beklenmedik içerikte bozulmayan düzen için kısa ipuçları.
 27. [Miriam Suzanne](https://www.miriamsuzanne.com/): [Cascading Layers of !mportance (JSHeroes 2025)](https://www.youtube.com/watch?v=4PkhzoFLJ0Q) *(video)* — Cascade neden böyle çalışır ve cascade layers.
-28. [Jen Simmons](https://jensimmons.com/): [Everything You Know About Web Design Just Changed (View Source 2018)](https://talks.jensimmons.com/videos/h0XWcf) *(video)* — Web'de sayfa düzeni anlayışının değişimi.
+28. [Jen Simmons](https://jensimmons.com/): [Everything You Know About Web Design Just Changed (View Source 2018)](https://noti.st/jensimmons/videos/h0XWcf) *(video)* — Web'de sayfa düzeni anlayışının değişimi.

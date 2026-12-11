@@ -183,7 +183,7 @@ Konu: `server.use` ile tek test için farklı yanıt.[^6]
 | Yokluk | `queryBy` kullanın.[^3] |
 | Bekleme | `findBy` kullanın.[^3] |
 | Etkileşim | `userEvent.setup()` ve her çağrıda `await`. |
-| Mock | Yalnızca sınırları mock'layın: ağ, analitik, tarayıcı API'si.[^8] |
+| Mock | Yalnızca sınırları mock'layın: ağ, analitik, tarayıcı API'si. |
 | Provider | `renderWithProviders` yardımcı fonksiyonu yazın. |
 | Hata | Mesajı okuyun, `screen.debug()` kullanın. |
 

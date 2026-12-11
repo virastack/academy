@@ -57,7 +57,7 @@ The answer is to derive types from **a single source**. TypeScript offers operat
 
 ```ts
 const categories = ["electronics", "books", "home"] as const;
-type Category = (typeof categories)[number]; // "electronics" | "books" | "home"
+type Category = (typeof categories)[number]; // "books" | "electronics" | "home"
 
 type Product = {
   id: number;
@@ -163,7 +163,7 @@ type CartItem = Pick<Product, "id" | "name" | "price"> & { quantity: number };
 
 > [!WARNING]
 >
-> `Pick` checks that the key you give it really exists; `Omit` does not. `Omit<Product, "nmae">` returns a copy of `Product` without complaining. `Pick` and `Omit` are for object types, `Exclude` and `Extract` for unions; using one where the other belongs is a common mistake.[^2]
+> `Pick` checks that the key you give it really exists; `Omit` does not. `Omit<Product, "nmae">` returns a copy of `Product` without complaining.[^6] `Pick` and `Omit` are for object types, `Exclude` and `Extract` for unions; using one where the other belongs is a common mistake.[^2]
 
 ### Record, exclude and extract
 
@@ -180,7 +180,7 @@ const stock: Record<Category, number> = { electronics: 12, books: 40 };
 type OrderStatus = "pending" | "shipped" | "delivered" | "cancelled";
 
 type OpenStatus = Exclude<OrderStatus, "delivered" | "cancelled">; // "pending" | "shipped"
-type ClosedStatus = Extract<OrderStatus, "delivered" | "cancelled">; // "delivered" | "cancelled"
+type ClosedStatus = Extract<OrderStatus, "delivered" | "cancelled">; // "cancelled" | "delivered"
 ```
 
 ### ReturnType, parameters and awaited
@@ -203,7 +203,7 @@ The return type of an `async` function is wrapped in a `Promise`; `Awaited` unwr
 
 ## satisfies
 
-For the times when you want to check that an object matches a particular type and **keep its narrower type as well**, TypeScript 4.9 brought the `satisfies` operator.[^6]
+For the times when you want to check that an object matches a particular type and **keep its narrower type as well**, TypeScript 4.9 brought the `satisfies` operator.[^7]
 
 ```ts
 type Route = { path: string; title: string };
@@ -224,7 +224,7 @@ checkedRoutes.wishlist;
 // Error: Property 'wishlist' does not exist on type '{ home: { path: string; title: string; }; cart: { path: string; title: string; }; }'.
 ```
 
-In both cases every route's `path` and `title` are checked. The difference is the resulting type: with the annotation the type widens to `Record<string, Route>` and which keys exist is forgotten, while with `satisfies` `keyof typeof checkedRoutes` is still `"home" | "cart"`. As [Matt Pocock](https://www.mattpocock.com/) puts it: with a colon "the type beats the value", with `satisfies` "the value beats the type".[^7]
+In both cases every route's `path` and `title` are checked. The difference is the resulting type: with the annotation the type widens to `Record<string, Route>` and which keys exist is forgotten, while with `satisfies` `keyof typeof checkedRoutes` is still `"home" | "cart"`. As [Matt Pocock](https://www.mattpocock.com/) puts it: with a colon "the type beats the value", with `satisfies` "the value beats the type".[^8]
 
 Unlike `as`, `satisfies` does not force the type; it really checks. Misspell a category name and it catches you:
 
@@ -242,14 +242,14 @@ const categoryLabels = {
 
 Most of the utility types are written with two underlying features, and you can write your own with them too.
 
-A **mapped type** walks over a type's keys with `keyof` and produces a new field for each one. `?` and `readonly` can be added, or removed by putting `-` in front.[^8]
+A **mapped type** walks over a type's keys with `keyof` and produces a new field for each one. `?` and `readonly` can be added, or removed by putting `-` in front.[^9]
 
 ```ts
 type MyPartial<T> = { [K in keyof T]?: T[K] };
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 ```
 
-A **conditional type** is a ternary operator at the type level: `A extends B ? X : Y`. With `infer` you can pull a piece out of a type. Applied to a union, it is applied to each member separately.[^9]
+A **conditional type** is a ternary operator at the type level: `A extends B ? X : Y`. With `infer` you can pull a piece out of a type. Applied to a union, it is applied to each member separately.[^10]
 
 ```ts
 type MyNonNullable<T> = T extends null | undefined ? never : T;
@@ -273,8 +273,8 @@ You rarely need these in application code; they come in useful when writing a li
 
 - **Official docs:** the Utility Types page of the TypeScript Handbook; every type with its description, an example and the version it arrived in.[^1]
 - **Book:** the "Deriving Types" chapter of [Matt Pocock](https://www.mattpocock.com/)'s Total TypeScript Essentials; when to derive and when to write a separate type.[^2]
-- **Article:** [Matt Pocock](https://www.mattpocock.com/)'s "Clarifying the `satisfies` Operator"; annotations, `satisfies` and `as` compared.[^7]
-- **Talk:** [Luca Del Puppo](https://delpuppo.net/) rewriting types such as `Partial`, `Pick` and `Omit` with mapped and conditional types *(JSNation 2025, 23 min)*.[^10]
+- **Article:** [Matt Pocock](https://www.mattpocock.com/)'s "Clarifying the `satisfies` Operator"; annotations, `satisfies` and `as` compared.[^8]
+- **Talk:** [Luca Del Puppo](https://delpuppo.net/) rewriting types such as `Partial`, `Required` and `ReturnType` with mapped and conditional types *(JSNation 2025, 23 min)*.[^11]
 
 ## Sources
 
@@ -283,8 +283,9 @@ You rarely need these in application code; they come in useful when writing a li
 3. [TypeScript Handbook: Keyof Type Operator](https://www.typescriptlang.org/docs/handbook/2/keyof-types.html) *(doc)* — Producing a literal union from an object type's keys.
 4. [TypeScript Handbook: Typeof Type Operator](https://www.typescriptlang.org/docs/handbook/2/typeof-types.html) *(doc)* — `typeof` in a type position, `ReturnType<typeof f>` and its limits.
 5. [TypeScript Handbook: Indexed Access Types](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html) *(doc)* — `Type["key"]`, indexing with a union, and `typeof arr[number]`.
-6. [Announcing TypeScript 4.9](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9/) *(article)* — November 15, 2022. The `satisfies` operator, and checking a value without widening its type.
-7. [Matt Pocock](https://www.mattpocock.com/): [Clarifying the `satisfies` Operator](https://www.totaltypescript.com/clarifying-the-satisfies-operator) *(article)* — When to use an annotation, `satisfies`, `as` and inference.
-8. [TypeScript Handbook: Mapped Types](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html) *(doc)* — `[K in keyof T]`, the `readonly` and `?` modifiers, and renaming keys with `as`.
-9. [TypeScript Handbook: Conditional Types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html) *(doc)* — The `extends ? :` syntax, `infer`, and conditional types distributing over a union.
-10. [Luca Del Puppo](https://delpuppo.net/): [TypeScript Gymnastics: Why Are They So Powerful for You?](https://gitnation.com/contents/typescript-gymnastics-why-are-they-so-powerful-for-you) *(video)* — JSNation 2025, 23 minutes. Conditional and mapped types, `infer`, and writing the utility types from scratch.
+6. [TypeScript: lib.es5.d.ts](https://github.com/microsoft/typescript-go/blob/main/internal/bundled/libs/lib.es5.d.ts) *(repo)* — The definitions `Pick<T, K extends keyof T>` and `Omit<T, K extends keyof any>`; `Omit` not checking that the key exists.
+7. [Announcing TypeScript 4.9](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9/) *(article)* — November 15, 2022. The `satisfies` operator, and checking a value without widening its type.
+8. [Matt Pocock](https://www.mattpocock.com/): [Clarifying the `satisfies` Operator](https://www.totaltypescript.com/clarifying-the-satisfies-operator) *(article)* — When to use an annotation, `satisfies`, `as` and inference.
+9. [TypeScript Handbook: Mapped Types](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html) *(doc)* — `[K in keyof T]`, the `readonly` and `?` modifiers, and renaming keys with `as`.
+10. [TypeScript Handbook: Conditional Types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html) *(doc)* — The `extends ? :` syntax, `infer`, and conditional types distributing over a union.
+11. [Luca Del Puppo](https://delpuppo.net/): [TypeScript Gymnastics: Why Are They So Powerful for You?](https://gitnation.com/contents/typescript-gymnastics-why-are-they-so-powerful-for-you) *(video)* — JSNation 2025, 23 minutes. Conditional and mapped types, `infer`, and writing the utility types from scratch.

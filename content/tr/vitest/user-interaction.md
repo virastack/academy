@@ -65,7 +65,7 @@ Tüm `user.*` metotları Promise döndürür. Her çağrıya `await` yazın.[^3]
 
 | Metot | Ne yapar |
 | --- | --- |
-| `user.click(el)` | Elemana tıklar. Checkbox ve radio için de kullanılır.[^3] |
+| `user.click(el)` | Elemana tıklar. Checkbox işaretlemek için de kullanılır.[^3] |
 | `user.type(el, "metin")` | Elemana tıklar ve karakter karakter yazar.[^4] |
 | `user.clear(el)` | Alanın içeriğini siler.[^4] |
 | `user.selectOptions(el, "değer")` | `<select>` içinden seçenek seçer.[^4] |

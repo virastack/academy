@@ -13,7 +13,7 @@ In Scrum there are four meetings that repeat through a sprint. The Scrum Guide c
 
 ## Daily Scrum
 
-The **daily** is a **15-minute** meeting the development team holds at the same time every day.[^1] Its purpose is to review progress towards the Sprint Goal and update the day's plan where needed. In practice everyone says *what they did since yesterday, what they will do today, and whether anything is blocking them*. Technical discussions happen separately with the people involved once the daily is over.[^2]
+The **daily** is a **15-minute** meeting the Developers hold at the same time and place every working day.[^1] Its purpose is to review progress towards the Sprint Goal and update the day's plan where needed. In practice everyone says *what they did since yesterday, what they will do today, and whether anything is blocking them*. Technical discussions happen separately with the people involved once the daily is over.[^2]
 
 ## Sprint Review
 
@@ -37,7 +37,7 @@ The scenario below is an example. It is made up to show how a retro works.
 
 ## Backlog Refinement
 
-**Refinement** is not an official Scrum event, but most teams do it regularly. Items in the Product Backlog are clarified, split and sized before they reach sprint planning.[^1] The backlog is covered in [Work tracking](/academy/glossary/work-tracking).
+**Refinement** is not an official Scrum event; it is an ongoing activity that runs through the sprint. Items in the Product Backlog are clarified, split and sized before they reach sprint planning.[^1] The backlog is covered in [Work tracking](/academy/glossary/work-tracking).
 
 ## Sources
 

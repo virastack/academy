@@ -13,7 +13,7 @@ Scrum'da sprint boyunca tekrar eden dört toplantı vardır. Scrum Guide bunlar�
 
 ## Daily Scrum (Günlük Toplantı)
 
-**Daily**, geliştirme ekibinin her gün aynı saatte yaptığı **15 dakikalık** toplantıdır.[^1] Amacı sprint hedefine doğru ilerlemeyi gözden geçirmek ve gerekirse günün planını güncellemektir. Pratikte herkes *dünden bu yana ne yaptığını, bugün ne yapacağını ve önünde bir engel olup olmadığını* söyler. Teknik tartışmalar daily bitince ilgili kişilerle ayrıca yapılır.[^2]
+**Daily**, Developers'ın (Geliştiriciler) her iş günü aynı saatte ve aynı yerde yaptığı **15 dakikalık** toplantıdır.[^1] Amacı sprint hedefine doğru ilerlemeyi gözden geçirmek ve gerekirse günün planını güncellemektir. Pratikte herkes *dünden bu yana ne yaptığını, bugün ne yapacağını ve önünde bir engel olup olmadığını* söyler. Teknik tartışmalar daily bitince ilgili kişilerle ayrıca yapılır.[^2]
 
 ## Sprint Review (Sprint Gözden Geçirme)
 
@@ -37,7 +37,7 @@ Aşağıdaki senaryo örnek amaçlıdır. Retronun nasıl işlediğini gösterme
 
 ## Backlog Refinement (Backlog Düzenleme)
 
-**Refinement**, resmi bir Scrum olayı değildir ama çoğu takım düzenli olarak yapar. Product Backlog'daki işler, sprint planlamasına gelmeden önce netleştirilir, bölünür ve büyüklükleri tahmin edilir.[^1] Backlog'u [İş Takibi](/academy/glossary/work-tracking) dersinde anlatıyoruz.
+**Refinement**, resmi bir Scrum olayı değildir, sprint boyunca süren bir etkinliktir. Product Backlog'daki işler, sprint planlamasına gelmeden önce netleştirilir, bölünür ve büyüklükleri tahmin edilir.[^1] Backlog'u [İş Takibi](/academy/glossary/work-tracking) dersinde anlatıyoruz.
 
 ## Kaynaklar
 

@@ -104,7 +104,7 @@ page.getByRole("checkbox", { name: "Remember me" });
 page.getByRole("table", { name: "Order list" }); // the <caption> gives the name
 ```
 
-By default `name` is **case-insensitive and matches a substring**. `"Sign in"` also finds the "Sign in" button. For an exact match, pass `exact: true` or use a regular expression:[^5]
+By default `name` is **case-insensitive and matches a substring**. `"sign"` also finds the "Sign in" button. For an exact match, pass `exact: true` or use a regular expression:[^5]
 
 ```ts
 page.getByRole("button", { name: "Sign in", exact: true });

@@ -160,7 +160,7 @@ updateStatus("ORD-1001", "cancelled");
 
 ### Literal unions instead of enum
 
-TypeScript also has an `enum` construct. But an `enum` is more than type information: it produces code at runtime.[^1] The Handbook says that in modern TypeScript an object with `as const` is usually enough.[^4]
+TypeScript also has an `enum` construct. But an `enum` is more than type information: it produces code at runtime.[^1][^4] The Handbook says that in modern TypeScript an object with `as const` is usually enough.[^4]
 
 ```ts
 enum OrderStatus {
@@ -239,7 +239,7 @@ const product: Product = {
 
 ## Sharing types between files
 
-Types are exported and imported like values. Mark imports that only contain types with `import type`, and in mixed ones put `type` in front of the type. Tools such as Vite can then remove those imports safely.[^11]
+Types are exported and imported like values. Mark imports that only contain types with `import type`, and in mixed ones put `type` in front of the type. Non-TypeScript transpilers such as Babel, swc or esbuild can then remove those imports safely.[^11]
 
 ```ts
 // types.ts
@@ -280,7 +280,7 @@ In the TypeScript Playground:
 1. [TypeScript Handbook: Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) *(doc)* — Type aliases, interfaces, the differences between them and union types; the "`interface` until you need the features of `type`" advice.
 2. [TypeScript Handbook: Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html) *(doc)* — Optional and `readonly` properties, excess property checks, `extends`, intersections and how clashes differ.
 3. [Matt Pocock](https://www.mattpocock.com/): [Total TypeScript Essentials: Unions, Literals, and Narrowing](https://www.totaltypescript.com/books/total-typescript-essentials/unions-literals-and-narrowing) *(article)* — Union and literal types, and autocomplete.
-4. [TypeScript Handbook: Enums](https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums) *(doc)* — "Objects vs Enums": an `as const` object usually being enough in modern TypeScript.
+4. [TypeScript Handbook: Enums](https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums) *(doc)* — "Objects vs Enums": an `as const` object usually being enough in modern TypeScript; enums being real objects that exist at runtime.
 5. [TypeScript 5.8 Release Notes: --erasableSyntaxOnly](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html) *(doc)* — The setting that rejects `enum`, namespaces and parameter properties, and the Node.js type stripping behind it.
 6. [create-vite: template-react-ts/tsconfig.app.json](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/tsconfig.app.json) *(repo)* — `erasableSyntaxOnly` and `verbatimModuleSyntax` being on in Vite's React template.
 7. [Matt Pocock](https://www.mattpocock.com/): [Why I Don't Like Enums](https://www.totaltypescript.com/why-i-dont-like-typescript-enums) *(article)* — The oddities of numeric enums, and "I wouldn't add an enum to a new project".

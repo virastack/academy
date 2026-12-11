@@ -225,7 +225,7 @@ test("the status message disappears once loading finishes", async () => {
 | 1 | The query families and `findAllByRole`[^3] |
 | 2 | An asynchronous error state |
 | 3 | `userEvent.type`, the empty state |
-| 4 | `within`, `toBeDisabled`[^4] |
+| 4 | `within`[^4], `toBeDisabled` |
 | 5 | A disappearing element with `waitFor`[^5] |
 
 > [!TIP]

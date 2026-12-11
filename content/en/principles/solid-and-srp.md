@@ -50,7 +50,7 @@ SOLID is five principles coming from object-oriented design. As a frontend devel
 | **S** | Single Responsibility | A function, a class or a component should have only one responsibility, that is, only one reason to change[^2] |
 | **O** | Open-Closed | New behaviour should be addable without changing the existing code. For Martin, simple code is both open and closed[^3][^1] |
 | **L** | Liskov Substitution | A subtype should be usable in place of its supertype. An implementation that surprises the user of an interface multiplies `if`/`switch`[^1] |
-| **I** | Interface Segregation | A client should not depend on what it does not use. For Martin it matters most in compiled languages[^1] |
+| **I** | Interface Segregation | A client should not depend on what it does not use. For Martin the problem is sharpest in statically typed languages[^1] |
 | **D** | Dependency Inversion | High-level rules should not depend on low-level details[^1] |
 
 This guide opens SRP and DIP up. For the others the table is enough.

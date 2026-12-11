@@ -114,13 +114,13 @@ export default function ProductPage() {
 }
 ```
 
-Cache Components açık bir projede bu seçim isteğe bağlı değildir. Cache'lenmemiş bir veriyi `<Suspense>` dışında okursanız Next.js geliştirmede **blocking route** uyarısı verir ve iki çözüm önerir: `<Suspense>` ile sarmak ya da veriyi `"use cache"` ile cache'lemek.[^4]
+Cache Components açık bir projede bu seçim isteğe bağlı değildir. Cache'lenmemiş bir veriyi `<Suspense>` dışında okursanız Next.js geliştirmede **blocking route** uyarısı verir ve çözümler önerir: `<Suspense>` ile sarmak ya da veriyi `"use cache"` ile cache'lemek.[^4] Üçüncü yol, `export const instant = false` ile rotanın bloklamasına bilerek izin vermektir.[^5]
 
 Dokümanın önerisi `<Suspense>`'i veriye yakın koymaktır. `loading.tsx` yalnızca sayfayı sarar; aynı segmentin layout'unda okunan veri onu bekletmez, navigasyonu kilitler.[^1] Fallback'i de anlamlı tasarlayın: başlık, kapak görseli ya da sonraki ekranın iskeleti, dönen bir ikondan iyidir.[^1]
 
 > [!NOTE]
 >
-> JavaScript çalıştırmayan botlar metadata'yı ilk HTML'in `<head>`'inde görmek ister. Next.js bu botları user agent'tan tanır ve sayfayı akıtmadan önce `generateMetadata`'nın bitmesini bekler. JavaScript çalıştıran tarayıcılar ve botlar akışı normal alır.[^5]
+> JavaScript çalıştırmayan botlar metadata'yı ilk HTML'in `<head>`'inde görmek ister. Next.js bu botları user agent'tan tanır ve sayfayı akıtmadan önce `generateMetadata`'nın bitmesini bekler. JavaScript çalıştıran tarayıcılar ve botlar akışı normal alır.[^6]
 
 ## Şelaleyi önlemek
 
@@ -135,13 +135,13 @@ const reviews = await getReviews(slug);
 const [product, reviews] = await Promise.all([getProduct(slug), getReviews(slug)]);
 ```
 
-Daha iyi bir yol çoğu zaman veriyi **ayrı component'lere bölmektir**. `<ProductInfo>` ve `<Reviews>` kendi verisini okur, her biri kendi `<Suspense>`'iyle bağımsız akar. Kardeş Suspense sınırları paralel çalışır.[^5]
+Daha iyi bir yol çoğu zaman veriyi **ayrı component'lere bölmektir**. `<ProductInfo>` ve `<Reviews>` kendi verisini okur, her biri kendi `<Suspense>`'iyle bağımsız akar. Kardeş Suspense sınırları paralel çalışır.[^6]
 
 İkinci istek birincinin sonucuna bağlıysa *(önce sanatçı, sonra albümleri)* şelale kaçınılmazdır. Bu durumda ilk isteğin hızlı olduğundan emin olun ya da sonucunu cache'leyin.[^1]
 
 ## Promise'i client'a akıtmak
 
-Bir Client Component server verisine ihtiyaç duyuyorsa Promise'i `await` etmeden prop olarak verin; client'ta React'in `use`'uyla okuyun:[^1][^6]
+Bir Client Component server verisine ihtiyaç duyuyorsa Promise'i `await` etmeden prop olarak verin; client'ta React'in `use`'uyla okuyun:[^1][^7]
 
 ```tsx
 // app/products/[slug]/page.tsx
@@ -170,9 +170,9 @@ export function ReviewList({ reviews }: { reviews: Promise<Review[]> }) {
 
 ## Client'ta veri: Kütüphane ne zaman gerekir
 
-Çoğu sayfa için Server Component'ler yeter. Dokümana göre bir Client Component sunucu verisini bir kez okuyacaksa Promise + `use` yeterli; tarayıcıda paylaşılan bir cache gerektiğinde *(odaklanınca yenileme, polling, sonsuz liste, iyimser güncelleme)* SWR ya da [!tanstack-query] kullanılır.[^7]
+Çoğu sayfa için Server Component'ler yeter. Dokümana göre bir Client Component sunucu verisini bir kez okuyacaksa Promise + `use` yeterli; tarayıcıda paylaşılan bir cache gerektiğinde *(odaklanınca yenileme, polling, sonsuz liste, iyimser güncelleme)* SWR ya da [!tanstack-query] kullanılır.[^8]
 
-TanStack Query'nin maintainer'ı [Dominik Dorfmeister](https://tkdodo.eu/) da Server Component'lerle aynı sonuca varır: veri çoğunlukla server'da okunuyor ve etkileşim azsa kütüphaneye gerek kalmayabilir; ama client'ta sık değişen veri olan ekranlarda hâlâ değerlidir.[^8] Server'da sorguyu önceden doldurmak [TanStack Query](/academy/tanstack-query) rehberinde.
+TanStack Query'nin maintainer'ı [Dominik Dorfmeister](https://tkdodo.eu/) da Server Component'lerle aynı sonuca varır: veri çoğunlukla server'da okunuyor ve etkileşim azsa kütüphaneye gerek kalmayabilir; ama client'ta sık değişen veri olan ekranlarda hâlâ değerlidir.[^9] Server'da sorguyu önceden doldurmak [TanStack Query](/academy/tanstack-query) rehberinde.
 
 ## Kendin dene
 
@@ -183,10 +183,10 @@ TanStack Query'nin maintainer'ı [Dominik Dorfmeister](https://tkdodo.eu/) da Se
 
 ## Detaylı öğrenmek için
 
-- **Resmi doküman:** "Streaming" rehberi; HTML akışının nasıl çalıştığı, Core Web Vitals'a etkisi ve proxy, CDN gibi akışı bozan katmanlar.[^5]
+- **Resmi doküman:** "Streaming" rehberi; HTML akışının nasıl çalıştığı, Core Web Vitals'a etkisi ve proxy, CDN gibi akışı bozan katmanlar.[^6]
 - **Yazı:** [Lee Robinson](https://leerob.com/), "Common mistakes with the Next.js App Router"; Route Handler'ı gereksiz çağırmaktan Suspense'i yanlış yere koymaya kadar on hata.[^2]
-- **Yazı:** [Dominik Dorfmeister](https://tkdodo.eu/), "You Might Not Need React Query"; Server Component'lerin client veri kütüphanelerine etkisi.[^8]
-- **Resmi doküman:** "Client-side data fetching" rehberi; server'dan ilk veriyi verip client cache'iyle devam etmek.[^7]
+- **Yazı:** [Dominik Dorfmeister](https://tkdodo.eu/), "You Might Not Need React Query"; Server Component'lerin client veri kütüphanelerine etkisi.[^9]
+- **Resmi doküman:** "Client-side data fetching" rehberi; server'dan ilk veriyi verip client cache'iyle devam etmek.[^8]
 
 ## Kaynaklar
 
@@ -194,7 +194,8 @@ TanStack Query'nin maintainer'ı [Dominik Dorfmeister](https://tkdodo.eu/) da Se
 2. [Lee Robinson](https://leerob.com/): [Common mistakes with the Next.js App Router and how to fix them](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them) *(article)* — Vercel blogu. Server Component'ten Route Handler çağırmak ve diğer yaygın hatalar.
 3. [React: cache](https://react.dev/reference/react/cache) *(doc)* — İstek kapsamlı memoization ve sınırları.
 4. [Next.js: Caching](https://nextjs.org/docs/app/getting-started/caching) *(doc)* — Cache'lenmemiş verinin Suspense içinde akması ve blocking route uyarısındaki çözümler.
-5. [Next.js: Streaming](https://nextjs.org/docs/app/guides/streaming) *(doc)* — Kardeş ve iç içe Suspense sınırları, botlar, HTTP durum kodları ve Web Vitals.
-6. [React: use](https://react.dev/reference/react/use) *(doc)* — Promise'i client'ta okumak ve server'da mı client'ta mı çözüleceği.
-7. [Next.js: Client-side data fetching](https://nextjs.org/docs/app/guides/client-side-data-fetching) *(doc)* — Kütüphane ne zaman gerekir, sunucudan ilk veri ve cache katmanlarını koordine etmek.
-8. [Dominik Dorfmeister](https://tkdodo.eu/): [You Might Not Need React Query](https://tkdodo.eu/blog/you-might-not-need-react-query) *(article)* — 2023. Server Component'ler ve React Query'nin yeri.
+5. [Next.js: Blocking prerender](https://nextjs.org/docs/messages/blocking-prerender-dynamic) *(doc)* — Blocking route uyarısındaki çözümler ve `export const instant = false`.
+6. [Next.js: Streaming](https://nextjs.org/docs/app/guides/streaming) *(doc)* — Kardeş ve iç içe Suspense sınırları, botlar, HTTP durum kodları ve Web Vitals.
+7. [React: use](https://react.dev/reference/react/use) *(doc)* — Promise'i client'ta okumak ve server'da mı client'ta mı çözüleceği.
+8. [Next.js: Client-side data fetching](https://nextjs.org/docs/app/guides/client-side-data-fetching) *(doc)* — Kütüphane ne zaman gerekir, sunucudan ilk veri ve cache katmanlarını koordine etmek.
+9. [Dominik Dorfmeister](https://tkdodo.eu/): [You Might Not Need React Query](https://tkdodo.eu/blog/you-might-not-need-react-query) *(article)* — 2023. Server Component'ler ve React Query'nin yeri.

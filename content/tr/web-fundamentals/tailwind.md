@@ -186,7 +186,7 @@ Artık `bg-brand-500`, `text-brand-500` ve `font-display` sınıfları kullanıl
 
 ### Tekrarı component ile çözün
 
-Aynı uzun sınıf listesini birçok yerde yazıyorsanız çözüm genellikle yeni bir CSS sınıfı değil, bir **component**'tir: stil tek yerde durur, her yerde aynı kalır.[^17] Liste döngüyle üretiliyorsa sınıf zaten bir kez yazılmıştır.[^17] `@apply` ile sınıfları CSS'e taşımak mümkündür ama öncelikli yol değildir.[^18]
+Aynı uzun sınıf listesini birçok yerde yazıyorsanız çözüm genellikle yeni bir CSS sınıfı değil, bir **component**'tir: stil tek yerde durur, her yerde aynı kalır.[^17] Liste döngüyle üretiliyorsa sınıf zaten bir kez yazılmıştır.[^17] `@apply` ile sınıfları kendi CSS'inize taşımak da mümkündür; doküman bunu örneğin bir üçüncü parti kütüphanenin stillerini ezerken kullanmayı önerir.[^18]
 
 ### Sınıf adını parça parça üretmeyin
 

@@ -158,15 +158,15 @@ test("shows the old price for a discounted product", () => {
 | Adım | Tekrar edilen konu |
 | --- | --- |
 | 1 | `render`, `screen`, `getByRole`, `toBeInTheDocument`[^3] |
-| 2 | `userEvent`, `vi.fn`, `toHaveBeenCalledWith`[^2] |
-| 3 | `toBeVisible`, `toBeDisabled`, `not.toHaveBeenCalled`[^4] |
+| 2 | `userEvent`[^2], `vi.fn`[^4], `toHaveBeenCalledWith`[^5] |
+| 3 | `toBeVisible`, `toBeDisabled`[^6], `not.toHaveBeenCalled`[^5] |
 | 4 | `getByText` ve ortak test verisi |
 
 <details>
 <summary>Fiyat metni neden sabit yazılır?</summary>
 
 - Fiyat metnini `formatPrice` ile üretmeyin. Testte `"€1,299.00"` gibi sabit metin yazın. Biçim bozulursa test başarısız olur ve hatayı gösterir.
-- Fiyat biçimi `Intl` için kullanılan ICU verisine bağlıdır. Bu veri Node.js derlemesine ve sisteme göre değişebilir. Takımınız farklı ortamlar kullanıyorsa CI ortamında bir kez çalıştırarak doğrulayın.[^5]
+- Fiyat biçimi `Intl` için kullanılan ICU verisine bağlıdır. Bu veri Node.js derlemesine ve sisteme göre değişebilir. Takımınız farklı ortamlar kullanıyorsa CI ortamında bir kez çalıştırarak doğrulayın.[^7]
 
 </details>
 
@@ -184,5 +184,7 @@ test("shows the old price for a discounted product", () => {
 1. [WAI-ARIA 1.2: Roles](https://www.w3.org/TR/wai-aria-1.2/#article) *(doc)* — `article` rolünün adı içerikten değil yazardan gelir, bu yüzden `aria-labelledby` gerekir.
 2. [user-event: Giriş](https://testing-library.com/docs/user-event/intro) *(doc)* — `userEvent` tarayıcının izin vermediği etkileşimi, örneğin devre dışı alanı, yapmaz.
 3. [React Testing Library: Örnek](https://testing-library.com/docs/react-testing-library/example-intro) *(doc)* — `render`, `screen` ve rol sorgularıyla örnek test.
-4. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — `toBeVisible` ve `toBeDisabled` matcher'larının kuralları.
-5. [Node.js: Internationalization support](https://nodejs.org/api/intl.html) *(doc)* — `Intl` çıktısının ICU verisine ve Node.js derlemesine bağlılığı.
+4. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — `vi.fn` ile sahte fonksiyon oluşturma.
+5. [Vitest: expect](https://vitest.dev/api/expect) *(doc)* — `toHaveBeenCalled` ve `toHaveBeenCalledWith` assertion'ları.
+6. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — `toBeVisible` ve `toBeDisabled` matcher'larının kuralları.
+7. [Node.js: Internationalization support](https://nodejs.org/api/intl.html) *(doc)* — `Intl` çıktısının ICU verisine ve Node.js derlemesine bağlılığı.

@@ -186,7 +186,7 @@ The classes `bg-brand-500`, `text-brand-500` and `font-display` are now availabl
 
 ### Solve repetition with a component
 
-When you find yourself writing the same long list of classes in many places, the answer is usually not a new CSS class but a **component**: the styling lives in one place and stays the same everywhere.[^17] If the list is rendered in a loop, the classes are already written once.[^17] Moving classes into CSS with `@apply` is possible, but it is not the first thing to reach for.[^18]
+When you find yourself writing the same long list of classes in many places, the answer is usually not a new CSS class but a **component**: the styling lives in one place and stays the same everywhere.[^17] If the list is rendered in a loop, the classes are already written once.[^17] Moving classes into your own CSS with `@apply` is possible too; the docs suggest it for cases such as overriding a third-party library's styles.[^18]
 
 ### Don't build class names piece by piece
 

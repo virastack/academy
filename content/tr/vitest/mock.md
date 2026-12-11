@@ -143,21 +143,21 @@ test("adds the product and sends the analytics event", async () => {
 });
 ```
 
-Fabrika fonksiyonu vermezseniz Vitest özgün modülü yükler ve dışa aktardığı her şeyi otomatik olarak mock'lar. Metotlar `undefined` döner.[^2] `import("./analytics")` biçimi yolun yazım hatasını TypeScript'e doğrulatır. Dosya taşınırsa yol ile tipler birlikte güncellenir.[^2]
+Fabrika fonksiyonu vermezseniz Vitest özgün modülü yükler ve dışa aktardığı her şeyi otomatik olarak mock'lar. Metotlar `undefined` döner.[^2] `import("./analytics")` biçimi yolun yazım hatasını TypeScript'e doğrulatır. Dosya taşınırsa yol ile tipler birlikte güncellenir.[^3]
 
 > [!WARNING]
 >
-> Vitest `vi.mock` çağrısını dosyanın başına taşır (hoisting); çağrı import'lardan önce çalışır. Mock'un `fabrika` fonksiyonunda dosyadaki diğer değişkenleri kullanamazsınız.[^2] Çağrıyı dosyanın **en üst seviyesine** yazın. Vitest 5, bir fonksiyonun, bloğun ya da `describe`/`test` callback'inin içindeki `vi.mock` çağrısı için hata fırlatır.[^3]
+> Vitest `vi.mock` çağrısını dosyanın başına taşır (hoisting); çağrı import'lardan önce çalışır.[^2] Mock'un `fabrika` fonksiyonunda dosyadaki diğer değişkenleri kullanamazsınız.[^3] Çağrıyı dosyanın **en üst seviyesine** yazın. Vitest 5, bir fonksiyonun, bloğun ya da `describe`/`test` callback'inin içindeki `vi.mock` çağrısı için hata fırlatır.[^4]
 
 > [!TIP]
 >
-> Vitest varsayılan olarak her testten önce mock çağrı geçmişini temizler (`clearMocks`). Bu yüzden bir testteki çağrı sayısı diğer testi etkilemez.[^4]
+> Vitest varsayılan olarak her testten önce mock çağrı geçmişini temizler (`clearMocks`). Bu yüzden bir testteki çağrı sayısı diğer testi etkilemez.[^5]
 
 <details>
 <summary>spyOn ve restoreAllMocks</summary>
 
 - `vi.spyOn(nesne, "metot")` mevcut bir metodu izler. Örnek: `vi.spyOn(window, "open").mockImplementation(() => null)`. Böylece "Paylaş" butonunun yeni pencere açtığını test edersiniz.
-- `vi.restoreAllMocks()` yalnızca `vi.spyOn` ile oluşturulan spy'ları orijinal haline döndürür. Otomatik mock'lanan modülleri etkilemez.[^5]
+- `vi.restoreAllMocks()` yalnızca `vi.spyOn` ile oluşturulan spy'ları orijinal haline döndürür. Otomatik mock'lanan modülleri etkilemez.[^3]
 - Spy'ı her testten sonra geri almak için `afterEach(() => vi.restoreAllMocks())` yazın.
 
 </details>
@@ -266,7 +266,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 });
 ```
 
-`server.use` yeni handler'ı mevcut handler'ların önüne ekler. Bu handler `resetHandlers` çağrılana kadar kalır.[^12] `afterEach` içindeki `resetHandlers` çağrısı bu yüzden gereklidir.
+`server.use` yeni handler'ı mevcut handler'ların önüne ekler. Bu handler `resetHandlers` çağrılana kadar kalır.[^12][^13] `afterEach` içindeki `resetHandlers` çağrısı bu yüzden gereklidir.
 
 > [!TIP]
 >
@@ -279,7 +279,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 | Callback prop'u | `vi.fn()` |
 | Analitik, logger, tarayıcı API'si | `vi.mock` veya `vi.spyOn` |
 | API çağrısı | MSW |
-| `setTimeout`, `Date` | Fake timers.[^13] |
+| `setTimeout`, `Date` | Fake timers.[^14] |
 
 ## Kendin dene
 
@@ -293,9 +293,9 @@ API 500 hatası döndürdüğünde ne olur? Bunu test edin:
 
 1. [Vitest: Mock Functions](https://vitest.dev/api/mock) *(doc)* — `mockReturnValue`, `mockResolvedValue` ve `mockRejectedValue` davranışı.
 2. [Vitest: Mocking Modules](https://vitest.dev/guide/mocking/modules) *(doc)* — `vi.mock` hoisting'i, otomatik mock kuralları ve `import()` biçimi.
-3. [Vitest: Migration guide](https://vitest.dev/guide/migration#hoisted-mocking-calls-must-be-at-the-top-level) *(doc)* — Vitest 5'te en üst seviyede olmayan `vi.mock` çağrısının hata fırlatması.
-4. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — Her testten önce `vi.clearAllMocks()` çağrısı ve varsayılan değer.
-5. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — `vi.spyOn`, `vi.restoreAllMocks` ve `mockImplementation` davranışı.
+3. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — `vi.mock` fabrikasında dış değişken kısıtı, `import()` biçiminde yolun güncellenmesi, `vi.spyOn`, `vi.restoreAllMocks` ve `mockImplementation` davranışı.
+4. [Vitest: Migration guide](https://vitest.dev/guide/migration#hoisted-mocking-calls-must-be-at-the-top-level) *(doc)* — Vitest 5'te en üst seviyede olmayan `vi.mock` çağrısının hata fırlatması.
+5. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — Her testten önce `vi.clearAllMocks()` çağrısı ve varsayılan değer.
 6. [Kent C. Dodds: Stop mocking fetch](https://kentcdodds.com/blog/stop-mocking-fetch) *(article)* — Kod örnekleri MSW v1 ve Jest kullanır. Ağ sınırını mock'lama fikri bu dersle aynıdır.
 7. [Vitest: Mocking Requests](https://vitest.dev/guide/mocking/requests) *(doc)* — MSW kurulumu, `onUnhandledRequest` ve sunucu yaşam döngüsü.
 8. [Artem Zakharchenko: Mock Service Worker 2.0](https://gitnation.com/contents/a-sneak-peek-into-mock-service-worker-20) *(video)* — MSW'nin isteği yakalayıp sahte yanıt dönme mantığı. Konuşma 2.0 sürümünü anlatır.
@@ -303,4 +303,5 @@ API 500 hatası döndürdüğünde ne olur? Bunu test edin:
 10. [MSW: Migrating from 2.x to 3.x](https://mswjs.io/docs/migrations/2.x-to-3.x) *(doc)* — `msw/http` import yolu, `onUnhandledFrame` adı ve Node 22 gereksinimi.
 11. [MSW: server.listen()](https://mswjs.io/docs/api/setup-server/listen) *(doc)* — `onUnhandledFrame` seçeneği ve `"error"` stratejisi.
 12. [MSW: server.use()](https://mswjs.io/docs/api/setup-server/use) *(doc)* — Çalışma anında handler ekleme ve kalıcılığı.
-13. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Zaman mock'lama ve `vi.useFakeTimers` ile `Date`'in değişmesi.
+13. [MSW: server.resetHandlers()](https://mswjs.io/docs/api/setup-server/reset-handlers) *(doc)* — Argümansız çağrının `server.use` ile eklenen handler'ları silmesi.
+14. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Zaman mock'lama ve `vi.useFakeTimers` ile `Date`'in değişmesi.

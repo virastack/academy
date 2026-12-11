@@ -451,7 +451,7 @@ When you choose a model, you can compare tool-calling accuracy on the Berkeley F
 ## Going deeper
 
 - **Official docs:** AI SDK "Tool Calling"; the details of `tool()`, `stopWhen`, tool errors and `toolApproval`.[^1]
-- **Course:** [!anthropic] Claude Academy, "Tool use with the Messages API"; tool descriptions, strict tool use, parallel and streaming tool calls, and cutting cost with prompt caching. The examples use the Python SDK directly against the Claude Messages API, not the AI SDK.[^9]
+- **Full course:** [!anthropic] Claude Academy, "Tool use with the Messages API"; tool descriptions, strict tool use, parallel and streaming tool calls, and cutting cost with prompt caching. The examples use the Python SDK directly against the Claude Messages API, not the AI SDK.[^9]
 
 ## Sources
 

@@ -114,13 +114,13 @@ export default function ProductPage() {
 }
 ```
 
-In a project with Cache Components on, this choice is not optional. Read uncached data outside a `<Suspense>` and Next.js gives a **blocking route** warning in development, with two suggested fixes: wrap it in a `<Suspense>`, or cache the data with `"use cache"`.[^4]
+In a project with Cache Components on, this choice is not optional. Read uncached data outside a `<Suspense>` and Next.js gives a **blocking route** warning in development, with suggested fixes: wrap it in a `<Suspense>`, or cache the data with `"use cache"`.[^4] A third way is to allow the route to block on purpose with `export const instant = false`.[^5]
 
 The documentation's advice is to put the `<Suspense>` close to the data. `loading.tsx` only wraps the page; data read in the layout of the same segment does not wait for it but blocks the navigation.[^1] Design the fallback to mean something too: a title, a cover image or the skeleton of the next screen is better than a spinning icon.[^1]
 
 > [!NOTE]
 >
-> Bots that do not run JavaScript need the metadata in the `<head>` of the initial HTML. Next.js recognises these bots by their user agent and waits for `generateMetadata` to finish before streaming the page. Browsers and bots that do run JavaScript receive the stream as usual.[^5]
+> Bots that do not run JavaScript need the metadata in the `<head>` of the initial HTML. Next.js recognises these bots by their user agent and waits for `generateMetadata` to finish before streaming the page. Browsers and bots that do run JavaScript receive the stream as usual.[^6]
 
 ## Avoiding waterfalls
 
@@ -135,13 +135,13 @@ const reviews = await getReviews(slug);
 const [product, reviews] = await Promise.all([getProduct(slug), getReviews(slug)]);
 ```
 
-A better route is usually to **split the data across components**. `<ProductInfo>` and `<Reviews>` read their own data, and each streams independently with its own `<Suspense>`. Sibling Suspense boundaries work in parallel.[^5]
+A better route is usually to **split the data across components**. `<ProductInfo>` and `<Reviews>` read their own data, and each streams independently with its own `<Suspense>`. Sibling Suspense boundaries work in parallel.[^6]
 
 When the second request depends on the result of the first *(the artist first, then their albums)*, the waterfall is unavoidable. Make sure the first request is fast, or cache its result.[^1]
 
 ## Streaming a promise to the client
 
-When a Client Component needs server data, pass the promise as a prop without `await`ing it, and read it on the client with React's `use`:[^1][^6]
+When a Client Component needs server data, pass the promise as a prop without `await`ing it, and read it on the client with React's `use`:[^1][^7]
 
 ```tsx
 // app/products/[slug]/page.tsx
@@ -170,9 +170,9 @@ export function ReviewList({ reviews }: { reviews: Promise<Review[]> }) {
 
 ## Data on the client: when you need a library
 
-Server Components are enough for most pages. Per the documentation, if a Client Component will read server data once, a promise plus `use` is enough; when you need a shared cache in the browser *(refetch on focus, polling, an infinite list, optimistic updates)*, you reach for SWR or [!tanstack-query].[^7]
+Server Components are enough for most pages. Per the documentation, if a Client Component will read server data once, a promise plus `use` is enough; when you need a shared cache in the browser *(refetch on focus, polling, an infinite list, optimistic updates)*, you reach for SWR or [!tanstack-query].[^8]
 
-TanStack Query's maintainer [Dominik Dorfmeister](https://tkdodo.eu/) comes to the same conclusion about Server Components: when the data is mostly read on the server and there is little interaction, you may not need the library; but it is still valuable on screens with data that changes often on the client.[^8] Prefilling a query on the server is in the [TanStack Query](/academy/tanstack-query) guide.
+TanStack Query's maintainer [Dominik Dorfmeister](https://tkdodo.eu/) comes to the same conclusion about Server Components: when the data is mostly read on the server and there is little interaction, you may not need the library; but it is still valuable on screens with data that changes often on the client.[^9] Prefilling a query on the server is in the [TanStack Query](/academy/tanstack-query) guide.
 
 ## Try it yourself
 
@@ -183,10 +183,10 @@ TanStack Query's maintainer [Dominik Dorfmeister](https://tkdodo.eu/) comes to t
 
 ## Going deeper
 
-- **Official docs:** the "Streaming" guide; how the HTML stream works, its effect on Core Web Vitals, and the layers such as proxies and CDNs that break streaming.[^5]
+- **Official docs:** the "Streaming" guide; how the HTML stream works, its effect on Core Web Vitals, and the layers such as proxies and CDNs that break streaming.[^6]
 - **Article:** [Lee Robinson](https://leerob.com/), "Common mistakes with the Next.js App Router"; ten mistakes, from calling a Route Handler needlessly to putting Suspense in the wrong place.[^2]
-- **Article:** [Dominik Dorfmeister](https://tkdodo.eu/), "You Might Not Need React Query"; what Server Components mean for client data libraries.[^8]
-- **Official docs:** the "Client-side data fetching" guide; giving the first data from the server and carrying on with a client cache.[^7]
+- **Article:** [Dominik Dorfmeister](https://tkdodo.eu/), "You Might Not Need React Query"; what Server Components mean for client data libraries.[^9]
+- **Official docs:** the "Client-side data fetching" guide; giving the first data from the server and carrying on with a client cache.[^8]
 
 ## Sources
 
@@ -194,7 +194,8 @@ TanStack Query's maintainer [Dominik Dorfmeister](https://tkdodo.eu/) comes to t
 2. [Lee Robinson](https://leerob.com/): [Common mistakes with the Next.js App Router and how to fix them](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them) *(article)* — The Vercel blog. Calling a Route Handler from a Server Component, and other common mistakes.
 3. [React: cache](https://react.dev/reference/react/cache) *(doc)* — Request-scoped memoisation and its limits.
 4. [Next.js: Caching](https://nextjs.org/docs/app/getting-started/caching) *(doc)* — Uncached data streaming inside Suspense, and the fixes in the blocking route warning.
-5. [Next.js: Streaming](https://nextjs.org/docs/app/guides/streaming) *(doc)* — Sibling and nested Suspense boundaries, bots, HTTP status codes and Web Vitals.
-6. [React: use](https://react.dev/reference/react/use) *(doc)* — Reading a promise on the client, and whether it resolves on the server or the client.
-7. [Next.js: Client-side data fetching](https://nextjs.org/docs/app/guides/client-side-data-fetching) *(doc)* — When a library is needed, the first data from the server, and coordinating the cache layers.
-8. [Dominik Dorfmeister](https://tkdodo.eu/): [You Might Not Need React Query](https://tkdodo.eu/blog/you-might-not-need-react-query) *(article)* — From 2023. Server Components and where React Query fits.
+5. [Next.js: Blocking prerender](https://nextjs.org/docs/messages/blocking-prerender-dynamic) *(doc)* — The fixes in the blocking route warning, and `export const instant = false`.
+6. [Next.js: Streaming](https://nextjs.org/docs/app/guides/streaming) *(doc)* — Sibling and nested Suspense boundaries, bots, HTTP status codes and Web Vitals.
+7. [React: use](https://react.dev/reference/react/use) *(doc)* — Reading a promise on the client, and whether it resolves on the server or the client.
+8. [Next.js: Client-side data fetching](https://nextjs.org/docs/app/guides/client-side-data-fetching) *(doc)* — When a library is needed, the first data from the server, and coordinating the cache layers.
+9. [Dominik Dorfmeister](https://tkdodo.eu/): [You Might Not Need React Query](https://tkdodo.eu/blog/you-might-not-need-react-query) *(article)* — From 2023. Server Components and where React Query fits.

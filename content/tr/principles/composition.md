@@ -11,7 +11,7 @@ quiz:
       - "`Button`'ı render eden ve `variant=\"danger\"` veren yeni bir component (composition)"
       - "`Button`'a bir mixin eklemek"
     answer: 2
-    explanation: "React ekibi kod paylaşmak için composition önerir; binlerce component'te kalıtım hiyerarşisi gerektiren bir durum bulunmadı. Bu kalıbın adı specialization'dır."
+    explanation: "React ekibi kod paylaşmak için composition önerir; binlerce component'te kalıtım hiyerarşisi önerecek bir durum bulunmadı. Bu kalıbın adı specialization'dır."
   - question: "Bu HOC kullanımının sorunu nedir?"
     lang: tsx
     code: |-
@@ -47,7 +47,7 @@ Başka bir dilde nesne yönelimli programlama yaptıysanız, ortak davranışı 
 
 **Kalıtım**, bir sınıfın başka bir sınıftan türeyip onun davranışını devralmasıdır. **Composition** ise bir component'in başka component'leri kullanarak kendini kurmasıdır.
 
-React ekibinin resmi tutumu net: kod paylaşmak için composition önerilir. Dokümana göre Facebook'ta binlerce component'te React kullanıldı ve component kalıtım hiyerarşisi gerektiren bir durum bulunmadı. Props ve composition, bir component'in görünüşünü ve davranışını açık ve güvenli biçimde özelleştirmek için yeterli esnekliği veriyor.[^1]
+React ekibinin resmi tutumu net: kod paylaşmak için composition önerilir. Dokümana göre Facebook'ta binlerce component'te React kullanıldı ve component kalıtım hiyerarşisi kurmayı önerecek bir durum bulunmadı. Props ve composition, bir component'in görünüşünü ve davranışını açık ve güvenli biçimde özelleştirmek için yeterli esnekliği veriyor.[^1]
 
 ```tsx
 // ❌ Kalıtımla özelleştirme
@@ -81,7 +81,7 @@ function Dialog({ title, children }: { title: string; children: React.ReactNode 
 function ConfirmDeleteDialog() {
   return (
     <Dialog title="Silinsin mi?">
-      <p>This action cannot be undone.</p>
+      <p>Bu işlem geri alınamaz.</p>
     </Dialog>
   )
 }
@@ -135,7 +135,7 @@ export function useOnlineStatus() {
 
 ## Kaynaklar
 
-1. [React: Composition vs Inheritance](https://legacy.reactjs.org/docs/composition-vs-inheritance.html) *(doc)* — Containment (`children`, adlı prop), specialization ve kalıtımı gerektiren bir durumun bulunmadığı tespiti. legacy.reactjs.org altındaki eski sürüm dokümanı.
+1. [React: Composition vs Inheritance](https://legacy.reactjs.org/docs/composition-vs-inheritance.html) *(doc)* — Containment (`children`, adlı prop), specialization ve kalıtım hiyerarşisini önerecek bir durumun bulunmadığı tespiti. legacy.reactjs.org altındaki eski sürüm dokümanı.
 2. [Dan Abramov: Mixins Considered Harmful](https://legacy.reactjs.org/blog/2016/07/13/mixins-considered-harmful.html) *(article)* — React ekibinin blogunda. Mixin'lerde örtük bağımlılık, isim çakışması ve büyüyen karmaşıklık. 13 Temmuz 2016.
 3. [React: Higher-Order Components](https://legacy.reactjs.org/docs/higher-order-components.html) *(doc)* — HOC tanımı, orijinali değiştirmeme, render içinde uygulama uyarısı. Sayfa, HOC'lerin modern React kodunda yaygın olmadığını belirtiyor ve react.dev'e yönlendiriyor.
 4. [React: Introducing Hooks](https://legacy.reactjs.org/docs/hooks-intro.html) *(doc)* — Hook'ların motivasyonu: render props ve HOC kaynaklı "wrapper hell", mantığı hiyerarşiyi değiştirmeden paylaşma. legacy.reactjs.org altındaki eski sürüm dokümanı.

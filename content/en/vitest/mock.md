@@ -143,21 +143,21 @@ test("adds the product and sends the analytics event", async () => {
 });
 ```
 
-If you do not pass a factory function, Vitest loads the original module and mocks everything it exports automatically. The methods return `undefined`.[^2] The `import("./analytics")` form has TypeScript check the path for typos. If the file moves, the path and the types are updated together.[^2]
+If you do not pass a factory function, Vitest loads the original module and mocks everything it exports automatically. The methods return `undefined`.[^2] The `import("./analytics")` form has TypeScript check the path for typos. If the file moves, the path and the types are updated together.[^3]
 
 > [!WARNING]
 >
-> Vitest moves the `vi.mock` call to the top of the file (hoisting); the call runs before the imports. Inside the mock's `factory` function you cannot use the other variables in the file.[^2] Write the call at the file's **top level**. Vitest 5 throws for a `vi.mock` call inside a function, a block or a `describe`/`test` callback.[^3]
+> Vitest moves the `vi.mock` call to the top of the file (hoisting); the call runs before the imports.[^2] Inside the mock's `factory` function you cannot use the other variables in the file.[^3] Write the call at the file's **top level**. Vitest 5 throws for a `vi.mock` call inside a function, a block or a `describe`/`test` callback.[^4]
 
 > [!TIP]
 >
-> By default Vitest clears the mock call history before every test (`clearMocks`), so a call count in one test does not affect another.[^4]
+> By default Vitest clears the mock call history before every test (`clearMocks`), so a call count in one test does not affect another.[^5]
 
 <details>
 <summary>spyOn and restoreAllMocks</summary>
 
 - `vi.spyOn(object, "method")` watches an existing method. For example: `vi.spyOn(window, "open").mockImplementation(() => null)`. That lets you test that the "Share" button opens a new window.
-- `vi.restoreAllMocks()` restores only the spies created with `vi.spyOn`. It does not affect automatically mocked modules.[^5]
+- `vi.restoreAllMocks()` restores only the spies created with `vi.spyOn`. It does not affect automatically mocked modules.[^3]
 - To undo the spy after every test, write `afterEach(() => vi.restoreAllMocks())`.
 
 </details>
@@ -266,7 +266,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 });
 ```
 
-`server.use` adds the new handler in front of the existing ones. That handler stays until `resetHandlers` is called.[^12] This is why the `resetHandlers` call in `afterEach` is needed.
+`server.use` adds the new handler in front of the existing ones. That handler stays until `resetHandlers` is called.[^12][^13] This is why the `resetHandlers` call in `afterEach` is needed.
 
 > [!TIP]
 >
@@ -279,7 +279,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 | A callback prop | `vi.fn()` |
 | Analytics, a logger, a browser API | `vi.mock` or `vi.spyOn` |
 | An API call | MSW |
-| `setTimeout`, `Date` | Fake timers.[^13] |
+| `setTimeout`, `Date` | Fake timers.[^14] |
 
 ## Try it yourself
 
@@ -293,9 +293,9 @@ What happens when the API returns a 500? Test that:
 
 1. [Vitest: Mock Functions](https://vitest.dev/api/mock) *(doc)* — The behaviour of `mockReturnValue`, `mockResolvedValue` and `mockRejectedValue`.
 2. [Vitest: Mocking Modules](https://vitest.dev/guide/mocking/modules) *(doc)* — `vi.mock` hoisting, the automatic mocking rules and the `import()` form.
-3. [Vitest: Migration guide](https://vitest.dev/guide/migration#hoisted-mocking-calls-must-be-at-the-top-level) *(doc)* — Vitest 5 throwing for a `vi.mock` call that is not at the top level.
-4. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — The `vi.clearAllMocks()` call before every test, and the default value.
-5. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — The behaviour of `vi.spyOn`, `vi.restoreAllMocks` and `mockImplementation`.
+3. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — The ban on outer variables in a `vi.mock` factory, the path updating with the `import()` form, and the behaviour of `vi.spyOn`, `vi.restoreAllMocks` and `mockImplementation`.
+4. [Vitest: Migration guide](https://vitest.dev/guide/migration#hoisted-mocking-calls-must-be-at-the-top-level) *(doc)* — Vitest 5 throwing for a `vi.mock` call that is not at the top level.
+5. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — The `vi.clearAllMocks()` call before every test, and the default value.
 6. [Kent C. Dodds: Stop mocking fetch](https://kentcdodds.com/blog/stop-mocking-fetch) *(article)* — The code samples use MSW v1 and Jest. The idea of mocking at the network boundary is the same as this lesson's.
 7. [Vitest: Mocking Requests](https://vitest.dev/guide/mocking/requests) *(doc)* — Setting MSW up, `onUnhandledRequest` and the server lifecycle.
 8. [Artem Zakharchenko: Mock Service Worker 2.0](https://gitnation.com/contents/a-sneak-peek-into-mock-service-worker-20) *(video)* — How MSW intercepts the request and returns a fake response. The talk covers version 2.0.
@@ -303,4 +303,5 @@ What happens when the API returns a 500? Test that:
 10. [MSW: Migrating from 2.x to 3.x](https://mswjs.io/docs/migrations/2.x-to-3.x) *(doc)* — The `msw/http` import path, the `onUnhandledFrame` name and the Node 22 requirement.
 11. [MSW: server.listen()](https://mswjs.io/docs/api/setup-server/listen) *(doc)* — The `onUnhandledFrame` option and the `"error"` strategy.
 12. [MSW: server.use()](https://mswjs.io/docs/api/setup-server/use) *(doc)* — Adding a handler at runtime, and how long it lasts.
-13. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Mocking time, and `Date` changing with `vi.useFakeTimers`.
+13. [MSW: server.resetHandlers()](https://mswjs.io/docs/api/setup-server/reset-handlers) *(doc)* — A call without arguments removing the handlers added with `server.use`.
+14. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Mocking time, and `Date` changing with `vi.useFakeTimers`.

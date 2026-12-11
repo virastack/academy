@@ -32,7 +32,7 @@ A piece of work can also be split into stages (**phases**) by priority. In a pay
 Teams use two basic approaches:
 
 - **Person-days:** says how many working days it takes to code and test the work and get it ready to ship, for example 3 person-days.
-- **Story points:** measure the size of the work relatively, independently of time, and many teams use them.[^5]
+- **Story points:** measure the overall effort of the work (amount of work, complexity, risk and uncertainty) relative to other items. What matters is not the numbers themselves but the ratios between them.[^5]
   - The points are usually based on the Fibonacci sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144.
   - In [Mike Cohn](https://www.mountaingoatsoftware.com/about/mike-cohn)'s Planning Poker deck, 13 is followed by 20, 40 and 100.[^6]
   - The gaps widen as the numbers grow. That reflects uncertainty growing with the size of the work, and it is a reminder that arguing *"is it 13 or 14?"* is pointless for large items.
@@ -52,7 +52,7 @@ Teams usually set a threshold of their own, 13 or 21 points for example. Work th
 
 1. [Atlassian: Jira Basics](https://www.atlassian.com/software/jira/guides/getting-started/basics) *(doc)* — What Jira is and how records of work are used for tracking.
 2. [Atlassian: Jira work items overview](https://www.atlassian.com/software/jira/guides/issues/overview) *(doc)* — That issues are now called work items, and the default types: epic, story, task, bug, sub-task.
-3. [Bugzilla: Bug Writing Guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html) *(doc)* — Reproduction steps being the most important part of a bug report, writing the expected and the actual result separately, and a short, singular title.
+3. [Bugzilla: Bug Writing Guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html) *(doc)* — Reproduction steps being the most important part of a bug report, writing the expected and the actual result separately, and a short, distinctive title.
 4. [The Scrum Guide (2020)](https://scrumguides.org/scrum-guide.html) *(doc)* — The official definition of Scrum: the accountabilities, the sprint, the events, their time boxes and the backlog. Ken Schwaber and Jeff Sutherland, 2020.
 5. [Mountain Goat Software: What Are Agile Story Points?](https://www.mountaingoatsoftware.com/agile/what-are-story-points) *(article)* — Story points measuring effort, complexity, risk and uncertainty together, and the ratios being what matters. Mike Cohn.
 6. [Mountain Goat Software: Planning Poker](https://www.mountaingoatsoftware.com/agile/story-points/planning-poker) *(article)* — Hidden voting, the highest and lowest estimators explaining their reasoning, and the 0, 1, 2, 3, 5, 8, 13, 20, 40, 100 deck.

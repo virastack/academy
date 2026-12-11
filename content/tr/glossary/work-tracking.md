@@ -32,7 +32,7 @@ Bir iş de önceliğe göre aşamalara (**faz**) bölünebilir. Örneğin bir ö
 Takımlar iki temel yaklaşım kullanır:
 
 - **Adam/gün** (a/g): işin kaç iş gününde kodlanıp test edilerek yayına hazır hâle geleceğini söyler, örneğin 3 a/g.
-- **Story point**: zamandan bağımsız olarak işin büyüklüğünü göreli ölçer ve birçok takım bunu kullanır.[^5]
+- **Story point**: işin toplam eforunu (iş miktarı, karmaşıklık, risk ve belirsizlik) diğer işlere göre göreli ölçer. Önemli olan sayıların kendisi değil, aralarındaki orandır.[^5]
   - Puanlar genellikle Fibonacci dizisine dayanır: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144.
   - [Mike Cohn](https://www.mountaingoatsoftware.com/about/mike-cohn)'un Planning Poker destesinde ise 13'ten sonra 20, 40 ve 100 gelir.[^6]
   - Sayılar büyüdükçe aralarındaki fark açılır. Bu, iş büyüdükçe belirsizliğin de arttığını gösterir ve büyük işler için *"13 mü 14 mü"* diye tartışmanın anlamsız olduğunu hatırlatır.
@@ -52,7 +52,7 @@ Takımlar genellikle kendi eşik değerini belirler, örneğin 13 ya da 21 puan.
 
 1. [Atlassian: Jira Basics](https://www.atlassian.com/software/jira/guides/getting-started/basics) *(doc)* — Jira'nın ne olduğu ve iş kayıtlarının takipte nasıl kullanıldığı.
 2. [Atlassian: Jira work items overview](https://www.atlassian.com/software/jira/guides/issues/overview) *(doc)* — Issue'ların artık work item adını taşıdığı ve varsayılan türler: epic, story, task, bug, sub-task.
-3. [Bugzilla: Bug Writing Guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html) *(doc)* — Yeniden üretme adımlarının hata kaydının en önemli parçası olması, beklenen ve gerçekleşen sonucun ayrı yazılması, kısa ve tekil başlık.
+3. [Bugzilla: Bug Writing Guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html) *(doc)* — Yeniden üretme adımlarının hata kaydının en önemli parçası olması, beklenen ve gerçekleşen sonucun ayrı yazılması, kısa ve ayırt edici başlık.
 4. [The Scrum Guide (2020)](https://scrumguides.org/scrum-guide.html) *(doc)* — Resmi Scrum tanımı: sorumluluklar, sprint, olaylar, süreler ve backlog. Ken Schwaber ve Jeff Sutherland, 2020.
 5. [Mountain Goat Software: What Are Agile Story Points?](https://www.mountaingoatsoftware.com/agile/what-are-story-points) *(article)* — Story point'in efor, karmaşıklık, risk ve belirsizliği birlikte ölçtüğü, önemli olanın oranlar olduğu. Mike Cohn.
 6. [Mountain Goat Software: Planning Poker](https://www.mountaingoatsoftware.com/agile/story-points/planning-poker) *(article)* — Gizli oylama, en yüksek ve en düşük tahmini verenlerin gerekçesini anlatması ve 0, 1, 2, 3, 5, 8, 13, 20, 40, 100 destesi.

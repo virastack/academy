@@ -113,7 +113,7 @@ await waitFor(() =>
 <summary>waitForElementToBeRemoved</summary>
 
 - `waitForElementToBeRemoved(() => screen.queryByText("..."))` bir elemanın kaybolmasını bekler. Eleman başta DOM'da **olmalıdır**. Eleman zaten yoksa fonksiyon hata fırlatır.[^1]
-- Emin değilseniz `waitFor` ve `queryBy` kombinasyonunu kullanın. Bu yöntem eleman çok hızlı kaybolsa bile çalışır.[^1]
+- Emin değilseniz `waitFor` ve `queryBy` kombinasyonunu kullanın. Bu yöntem eleman çok hızlı kaybolsa bile çalışır.
 
 </details>
 
@@ -172,7 +172,7 @@ test("the notification disappears after 3 seconds", async () => {
 
 > [!CAUTION]
 >
-> `vi.useFakeTimers()` çağrısı `findBy` ve `userEvent` çağrılarını bekletir, test timeout hatasıyla biter.[^8][^9] Çözüm: `vi.useFakeTimers({ shouldAdvanceTime: true })`.[^10] `userEvent` kullanıyorsanız ayrıca `userEvent.setup({ advanceTimers: vi.advanceTimersByTime })` yazın.[^11]
+> Düz `vi.useFakeTimers()` çağrısı `findBy` ve `userEvent` çağrılarını bekletir, test timeout hatasıyla biter.[^8][^9] Çözüm: `vi.useFakeTimers({ shouldAdvanceTime: true })`.[^10] `userEvent` kullanıyorsanız ayrıca `userEvent.setup({ advanceTimers: vi.advanceTimersByTime })` yazın.[^11]
 
 <details>
 <summary>Fake timers komutları</summary>

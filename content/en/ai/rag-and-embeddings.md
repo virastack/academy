@@ -244,5 +244,5 @@ The measures: permission-aware access control, validating documents before they 
 7. [Qu et al.: Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070) *(research)* — Chunking by meaning not paying for its cost with a consistent gain (October 2024).
 8. [Eugene Yan: Patterns for Building LLM-based Systems & Products](https://eugeneyan.com/writing/llm-patterns/) *(article)* — The RAG section: hybrid search, why retrieval quality matters and keeping the index current (July 30, 2023).
 9. [Liu et al.: Lost in the Middle](https://arxiv.org/abs/2307.03172) *(research)* — Performance dropping when the relevant information is in the middle of a long context (July 2023).
-10. [pgvector](https://github.com/pgvector/pgvector) *(repo)* — The distance operators, HNSW and IVFFlat, filtering, the iterative index scan and the 1.0 upgrade notes.
+10. [pgvector](https://github.com/pgvector/pgvector) *(repo)* — The distance operators, HNSW and IVFFlat, filtering, the iterative index scan and the 1.0 release notes.
 11. [OWASP: LLM08 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) *(doc)* — Unauthorized access, poisoning, recovering text from an embedding, and the measures.

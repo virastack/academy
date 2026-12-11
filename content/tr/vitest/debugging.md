@@ -225,7 +225,7 @@ test("adds the product to the cart", async () => {
 9. [user-event: Introduction](https://testing-library.com/docs/user-event/intro) *(doc)* — `userEvent.setup()` ve `await user.click(...)`.
 10. [dom-testing-library #1218: useFakeTimers ve findBy](https://github.com/testing-library/dom-testing-library/issues/1218) *(repo)* — Vitest'te `findBy` timeout'a düşer.
 11. [Vitest: fakeTimers yapılandırması](https://vitest.dev/config/faketimers) *(doc)* — `shouldAdvanceTime` seçeneği.
-12. [The New Stack: When JSDOM and Fetch Collide](https://thenewstack.io/when-jsdom-and-fetch-collide-cross-environment-lessons/) *(article)* — Test ortamında göreli URL'lerin `Failed to parse URL` hatası verebilmesi.
+12. [MSW #1625: Node interceptors don't resolve relative URLs when "location" is present](https://github.com/mswjs/msw/issues/1625) *(repo)* — Testte göreli `fetch` URL'sinin `Failed to parse URL` hatası vermesi.
 13. [MSW #1999: resolve relative fetch URLs in jsdom](https://github.com/mswjs/msw/pull/1999) *(repo)* — Göreli `fetch` URL'lerinin jsdom'da çözülmesi MSW 2.1.5'te düzeltildi.
 14. [Kent C. Dodds: Test Isolation with React](https://kentcdodds.com/blog/test-isolation-with-react) *(article)* — Testler arasında paylaşılan durumun sorunları.
 15. [Vitest: Command Line Interface](https://vitest.dev/guide/cli) *(doc)* — `vitest run`, `-t` ve izleme modu.

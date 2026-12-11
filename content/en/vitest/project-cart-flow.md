@@ -183,7 +183,7 @@ The topic: a different response for a single test with `server.use`.[^6]
 | Absence | Use `queryBy`.[^3] |
 | Waiting | Use `findBy`.[^3] |
 | Interaction | `userEvent.setup()`, and `await` on every call. |
-| Mocking | Mock the boundaries only: the network, analytics, a browser API.[^8] |
+| Mocking | Mock the boundaries only: the network, analytics, a browser API. |
 | Providers | Write a `renderWithProviders` helper. |
 | Errors | Read the message, use `screen.debug()`. |
 

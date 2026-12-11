@@ -96,7 +96,7 @@ function getPrice(product: Product) {
 
 ## Testlerle birlikte
 
-Refactoring sırasında davranışın aynı kaldığını testten anlarsınız. [Kent C. Dodds](https://kentcdodds.com)'a göre kodu refactor ettiğinizde testi değiştirmeniz çok nadir olmalı. Component'in iç ayrıntılarını test eden testler, kod sağlıklı olsa bile refactoring'de kırılır ve işi zorlaştırır.[^5] Kullanıcının gördüğüne bakan testler yazın. Bunun nasıl yapıldığı [Vitest](/academy/vitest/introduction) rehberinde.
+Refactoring sırasında davranışın aynı kaldığını testten anlarsınız. [Kent C. Dodds](https://kentcdodds.com)'a göre kodu refactor ettiğinizde testi değiştirmeniz çok nadir olmalı. İç ayrıntıları test etmek refactoring'i yavaşlatır.[^5] Bu testler kod sağlıklı olsa bile refactoring'de kırılabilir.[^6] Kullanıcının gördüğüne bakan testler yazın. Bunun nasıl yapıldığı [Vitest](/academy/vitest/introduction) rehberinde.
 
 ## Ne zaman gerekmez?
 
@@ -115,3 +115,4 @@ Refactoring sırasında davranışın aynı kaldığını testten anlarsınız. 
 3. [Martin Fowler: Code Smell](https://martinfowler.com/bliki/CodeSmell.html) *(article)* — Kokun daha derindeki sorunun yüzey işareti olduğu ve tek başına kötü olmadığı. 9 Şubat 2006.
 4. [Martin Fowler: Preparatory Refactoring](https://martinfowler.com/articles/preparatory-refactoring-example.html) *(article)* — Yeni özellikten önce yapıyı hazırlama ve Kent Beck'in "önce değişikliği kolaylaştır" sözü. 5 Ocak 2015.
 5. [Kent C. Dodds: Write tests. Not too many. Mostly integration.](https://kentcdodds.com/blog/write-tests) *(article)* — İç ayrıntıları test etmenin refactoring'i zorlaştırması ve refactor'da testi nadiren değiştirme ilkesi. 13 Temmuz 2019.
+6. [Kent C. Dodds: Testing Implementation Details](https://kentcdodds.com/blog/testing-implementation-details) *(article)* — İç ayrıntıları test eden testlerin refactoring'de yanlış alarm (false negative) vermesi. 17 Ağustos 2020.

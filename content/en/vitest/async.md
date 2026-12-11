@@ -113,7 +113,7 @@ await waitFor(() =>
 <summary>waitForElementToBeRemoved</summary>
 
 - `waitForElementToBeRemoved(() => screen.queryByText("..."))` waits for an element to disappear. The element **has to be** in the DOM to begin with. If it is already gone, the function throws.[^1]
-- When you are not sure, use the `waitFor` and `queryBy` combination. That works even if the element disappears very quickly.[^1]
+- When you are not sure, use the `waitFor` and `queryBy` combination. That works even if the element disappears very quickly.
 
 </details>
 

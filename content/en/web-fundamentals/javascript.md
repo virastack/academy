@@ -86,7 +86,7 @@ The language converts between types on its own when it has to. That is why compa
 
 > [!NOTE]
 >
-> To catch type errors before the code runs, most JavaScript projects now use TypeScript. In State of JS 2025, 40% of respondents said they write TypeScript only.[^5] TypeScript gets its own section later in this roadmap.
+> To catch type errors before the code runs, most JavaScript developers now use TypeScript. In State of JS 2025, 40% of respondents said they write TypeScript only.[^5] TypeScript gets its own section later in this roadmap.
 
 ## Functions
 
@@ -252,7 +252,7 @@ The ones in curly braces are **named exports**, and there can be as many as you 
 2. [MDN: Storing the information you need — Variables](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Variables) *(doc)* — The difference between `var`, `let` and `const`; "Use `const` when you can, and use `let` when you have to."
 3. [MDN: JavaScript data types and data structures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures) *(doc)* — The primitive types, and the dynamic and weak type system.
 4. [MDN: Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness) *(doc)* — Using `===` almost always, and avoiding `==`.
-5. [InfoQ: State of JavaScript 2025](https://www.infoq.com/news/2026/03/state-of-js-survey-2025) *(research)* — The share writing TypeScript only, and missing static types as the language's biggest pain point.
+5. [State of JavaScript 2025: Usage](https://2025.stateofjs.com/en-US/usage/) *(research)* — Time split between JavaScript and TypeScript; 4,367 of the 10,934 people who answered write TypeScript only.
 6. [MDN: Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) *(doc)* — Declarations, expressions, arrow functions, default parameters and closures.
 7. [javascript.info: Variable scope, closure](https://javascript.info/closure) *(article)* — Closures explained step by step, with diagrams.
 8. [MDN: Destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring) *(doc)* — Object and array destructuring, default values and rest.

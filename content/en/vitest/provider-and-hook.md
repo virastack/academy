@@ -257,7 +257,7 @@ Thanks to `initialItems`, every test tests one thing. The badge test does not de
 
 ## Testing a hook
 
-Testing a hook through a component is best.[^2] That approach confirms the behaviour the user sees. If you want to test the hook independently of a component, use `renderHook`. Wrap the calls that change state in `act`.[^3]
+Testing a hook through a component is best.[^2] That approach confirms the behaviour the user sees. If you want to test the hook independently of a component, use `renderHook`. Wrap the calls that change state in `act`.[^2][^3]
 
 ```tsx
 import { act, renderHook } from "@testing-library/react";
@@ -311,7 +311,7 @@ test("throws when used outside the provider", () => {
 ## Sources
 
 1. [React Testing Library: Setup (wrapper)](https://testing-library.com/docs/react-testing-library/setup) *(doc)* — A custom `render` function that wraps the providers with `wrapper`.
-2. [Kent C. Dodds: How to test custom React hooks](https://kentcdodds.com/blog/how-to-test-custom-react-hooks) *(article)* — The advice to test a hook through an example component, and the cases where `renderHook` fits.
+2. [Kent C. Dodds: How to test custom React hooks](https://kentcdodds.com/blog/how-to-test-custom-react-hooks) *(article)* — The advice to test a hook through an example component, the cases where `renderHook` fits, and wrapping state updates in `act`.
 3. [React Testing Library: API](https://testing-library.com/docs/react-testing-library/api) *(doc)* — `renderHook`, the `wrapper` option, `result.current` and `act`.
 4. [React Router: Testing](https://reactrouter.com/start/framework/testing) *(doc)* — Testing components that need the router context with `createRoutesStub`.
 5. [TkDodo: Testing React Query](https://tkdodo.eu/blog/testing-react-query) *(article)* — A new `QueryClient` for every test, and the `retry: false` setting.

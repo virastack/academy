@@ -65,7 +65,7 @@ Every `user.*` method returns a Promise. Write `await` on every call.[^3]
 
 | Method | What it does |
 | --- | --- |
-| `user.click(el)` | Clicks the element. Used for checkboxes and radios too.[^3] |
+| `user.click(el)` | Clicks the element. Also used to tick a checkbox.[^3] |
 | `user.type(el, "text")` | Clicks the element and types character by character.[^4] |
 | `user.clear(el)` | Deletes the field's content.[^4] |
 | `user.selectOptions(el, "value")` | Picks an option from a `<select>`.[^4] |

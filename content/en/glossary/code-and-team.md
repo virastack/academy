@@ -13,9 +13,9 @@ In a healthy review culture PRs are kept small, because a large change is hard t
 
 ## Tech debt
 
-**Tech debt** is what happens when the shortcuts taken to finish work quickly today create extra work later. Not upgrading an old library, writing code without tests or leaving a temporary fix in place are examples. It is like a financial debt: if you don't pay it, the interest grows, which is to say every later change becomes slower and riskier.[^5]
+**Tech debt** is what happens when the shortcuts taken to finish work quickly today create extra work later. Not upgrading an old library, writing code without tests or leaving a temporary fix in place are examples. It is like a financial debt: until you pay it off you pay interest, which is to say every new change that touches that code takes more effort.[^5]
 
-Not all technical debt is bad. A team can take debt on deliberately; what matters is **making it visible**.[^5] A ticket is usually opened for the debt and a certain share of the sprint is set aside to pay it down.
+Not all technical debt is bad. A team can take debt on deliberately to meet an urgent need, but the cost usually starts to come due within weeks rather than months.[^5] Debt is usually paid down **in small steps**: a little cleanup is done with every new feature, especially in code that changes often.[^5]
 
 ## Releases
 
@@ -23,7 +23,7 @@ A **release** is putting the code into production so it reaches users. Some team
 
 ## Versioning
 
-Versioning is giving every release a number. The most widespread method is **Semantic Versioning**, where the number takes the form `MAJOR.MINOR.PATCH`.
+Versioning is giving every release a number. A widely used method is **Semantic Versioning**, where the number takes the form `MAJOR.MINOR.PATCH`.
 
 The `MAJOR` version goes up when an incompatible change breaks existing use. The `MINOR` version goes up when a backwards-compatible feature is added, and the `PATCH` version when a backwards-compatible bug fix is made.[^7]
 

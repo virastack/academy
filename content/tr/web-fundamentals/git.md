@@ -136,7 +136,7 @@ git merge add-to-cart-button
 
 ## Uzak depo
 
-Bilgisayarınızdaki repo **local**, GitHub'daki **remote**'tur. Varsayılan remote'un adı `origin`'dir.[^2]
+Bilgisayarınızdaki repo **local**, GitHub'daki **remote**'tur. Varsayılan remote'un adı `origin`'dir.[^10]
 
 | Komut | Ne yapar |
 | :-- | :-- |
@@ -150,7 +150,7 @@ Commit yerel bir işlemdir; `git push` yapana kadar ekip arkadaşlarınız deği
 
 ### Ekipte günlük akış
 
-Çoğu ekip GitHub flow'a benzer bir akışla çalışır:[^10][^11]
+Çoğu ekip GitHub flow'a benzer bir akışla çalışır:[^11][^12]
 
 1. `main`'i güncelleyin: `git switch main` ve `git pull`.
 2. İş için yeni bir branch açın.
@@ -159,42 +159,42 @@ Commit yerel bir işlemdir; `git push` yapana kadar ekip arkadaşlarınız deği
 5. Yorumları yeni commit'lerle düzeltin. Push ettikçe PR kendiliğinden güncellenir.
 6. Onay gelince PR'ı merge edin ve branch'i silin.
 
-Bu düzende `main`'e doğrudan commit atılmaz; her şey PR ile girer. Böylece `main` her zaman çalışan kodu taşır.[^11]
+Bu düzende `main`'e doğrudan commit atılmaz; her şey PR ile girer. Böylece `main` her zaman çalışan kodu taşır.[^12]
 
 ### Branch'e isim vermek
 
-İyi bir branch adı, ekibin listeye bakıp kimin ne üzerinde çalıştığını anlamasını sağlar: kısa ama açıklayıcı.[^10] [!jira] kullanan ekiplerde ad genelde ticket numarasıyla başlar, çünkü Jira branch adındaki numarayı görüp branch'i, commit'leri ve PR'ı ticket'ın altında gösterir:[^12]
+İyi bir branch adı, ekibin listeye bakıp kimin ne üzerinde çalıştığını anlamasını sağlar: kısa ama açıklayıcı.[^11] [!jira] kullanan ekiplerde ad genelde ticket numarasıyla başlar, çünkü Jira branch adındaki numarayı görüp branch'i, commit'leri ve PR'ı ticket'ın altında gösterir:[^13]
 
 ```bash
 git switch -c feature/PROJ-123-add-to-cart-button
 git switch -c bugfix/PROJ-456-price-rounding
 ```
 
-Yaygın kalıp `tür/TICKET-NUMARASI-kisa-aciklama`'dır. Tür ön ekleri genelde `feature/`, `bugfix/`, `hotfix/` ve `release/` olur.[^13] Branch adlarını İngilizce, küçük harf ve tireyle yazın; Türkçe karakter ve boşluk kullanmayın. Ekibinizin belirlediği bir kural varsa o geçerlidir.
+Yaygın kalıp `tür/TICKET-NUMARASI-kisa-aciklama`'dır. Tür ön ekleri genelde `feature/`, `bugfix/`, `hotfix/` ve `release/` olur.[^14] Branch adlarını İngilizce, küçük harf ve tireyle yazın; Türkçe karakter ve boşluk kullanmayın. Ekibinizin belirlediği bir kural varsa o geçerlidir.
 
 ### Bir iş, bir branch
 
-Birbiriyle ilgisi olmayan işler aynı branch'e girmemeli. GitHub'ın önerisi de bu: her ilgisiz değişiklik grubu için ayrı branch.[^10]
+Birbiriyle ilgisi olmayan işler aynı branch'e girmemeli. GitHub'ın önerisi de bu: her ilgisiz değişiklik grubu için ayrı branch.[^11]
 
 - **İnceleme kolaylaşır.** Tek bir işi anlatan PR daha hızlı ve dikkatli okunur.
-- **Biri diğerini bekletmez.** İki iş aynı branch'teyse, birinde çıkan sorun diğerinin de yayına çıkmasını engeller.[^10]
-- **Conflict azalır.** Küçük ve kısa ömürlü branch'ler daha az değişiklik taşır, `main`'e geri dönmeleri kolaydır.[^14]
+- **Biri diğerini bekletmez.** İki iş aynı branch'teyse, birinde çıkan sorun diğerinin de yayına çıkmasını engeller.[^11]
+- **Conflict azalır.** Küçük ve kısa ömürlü branch'ler daha az değişiklik taşır, `main`'e geri dönmeleri kolaydır.[^15]
 
 İşi yaparken başka bir hata fark ederseniz onu aynı branch'te düzeltmek yerine yeni bir ticket ve branch açın. Tek istisna, işinizi doğrudan engelleyen küçük düzeltmelerdir; onları da PR açıklamasında belirtin.
 
 ### Commit mesajı
 
-Commit mesajı, birkaç ay sonra *"bu satır neden böyle?"* diye soran kişiye yazılır. [Chris Beams](https://cbea.ms/)'in yaygın kabul gören kuralları kısaca şunlar:[^15]
+Commit mesajı, birkaç ay sonra *"bu satır neden böyle?"* diye soran kişiye yazılır. [Chris Beams](https://cbea.ms/)'in yaygın kabul gören kuralları kısaca şunlar:[^16]
 
 - Başlık 50 karakteri geçmesin ve nokta ile bitmesin.
 - Başlığı İngilizce ve emir kipiyle yazın: *"Fix add to cart button"*, *"Fixed add to cart button"* değil.
 - Gerekirse bir boş satırdan sonra **neyi** ve **neden** değiştirdiğinizi açıklayın.
 
-Jira kullanan ekiplerde ticket numarası commit mesajına da eklenir: `PROJ-123 Fix add to cart button`.[^12]
+Jira kullanan ekiplerde ticket numarası commit mesajına da eklenir: `PROJ-123 Fix add to cart button`.[^13]
 
 ### Conflict çıkınca
 
-**Merge conflict**, iki branch aynı dosyanın aynı satırlarını farklı şekilde değiştirdiğinde ya da biri bir dosyayı silip diğeri değiştirdiğinde çıkar. Git hangisinin doğru olduğuna karar veremez ve merge'i durdurur.[^16] Ekipte en sık şöyle görürsünüz: siz kendi branch'inizde çalışırken bir arkadaşınızın PR'ı `main`'e girer ve sizin PR'ınız *"conflict"* uyarısı verir.
+**Merge conflict**, iki branch aynı dosyanın aynı satırlarını farklı şekilde değiştirdiğinde ya da biri bir dosyayı silip diğeri değiştirdiğinde çıkar. Git hangisinin doğru olduğuna karar veremez ve merge'i durdurur.[^17] Ekipte en sık şöyle görürsünüz: siz kendi branch'inizde çalışırken bir arkadaşınızın PR'ı `main`'e girer ve sizin PR'ınız *"conflict"* uyarısı verir.
 
 Çözmek için güncel `main`'i kendi branch'inize alın:
 
@@ -205,7 +205,7 @@ git switch feature/PROJ-123-add-to-cart-button
 git merge main
 ```
 
-Conflict varsa Git hangi dosyalarda olduğunu söyler; `git status` bunları **Unmerged paths** altında listeler.[^8] Dosyayı açtığınızda iki versiyonu işaretlerle yan yana görürsünüz:[^8][^16]
+Conflict varsa Git hangi dosyalarda olduğunu söyler; `git status` bunları **Unmerged paths** altında listeler.[^8] Dosyayı açtığınızda iki versiyonu işaretlerle yan yana görürsünüz:[^8][^17]
 
 ```html
 <<<<<<< HEAD
@@ -215,7 +215,7 @@ Conflict varsa Git hangi dosyalarda olduğunu söyler; `git status` bunları **U
 >>>>>>> main
 ```
 
-`HEAD` ile `=======` arası sizin branch'inizdeki, `=======` ile `>>>>>>>` arası gelen branch'teki hâlidir. Sonra:[^17]
+`HEAD` ile `=======` arası sizin branch'inizdeki, `=======` ile `>>>>>>>` arası gelen branch'teki hâlidir. Sonra:[^18]
 
 1. Hangisinin kalacağına karar verin. Çoğu zaman doğru cevap ikisini birleştirmektir.
 2. Üç işaret satırını silin.
@@ -228,8 +228,8 @@ VS Code gibi editörler conflict'li dosyada *"Accept Current"*, *"Accept Incomin
 > [!DO]
 >
 > - Karşı taraftaki kodu siz yazmadıysanız, karar vermeden önce yazan kişiye sorun.
-> - İşler karışırsa `git merge --abort` ile merge'ü iptal edip başladığınız hâle dönün.[^16]
-> - `main`'i branch'inize sık alın. Sık birleştirmek merge sayısını artırır ama her birini küçültür ve riskini azaltır.[^14]
+> - İşler karışırsa `git merge --abort` ile merge'ü iptal edip başladığınız hâle dönün.[^17]
+> - `main`'i branch'inize sık alın. Sık birleştirmek merge sayısını artırır ama her birini küçültür ve riskini azaltır.[^15]
 
 > [!DONT]
 >
@@ -240,10 +240,10 @@ Bazı ekipler `git merge main` yerine `git rebase main` kullanır. Sonuç benzer
 
 ## Detaylı öğrenmek için
 
-- **Pratik:** Learn Git Branching; branch, merge ve rebase'i tarayıcıda görsel olarak deneyerek öğretir.[^18]
+- **Pratik:** Learn Git Branching; branch, merge ve rebase'i tarayıcıda görsel olarak deneyerek öğretir.[^19]
 - **Kitap:** Pro Git, Git'in resmi ve ücretsiz kitabı. İlk üç bölüm günlük kullanım için yeterli.[^1]
-- **Git'in içi:** [Mary Rose Cook](https://maryrosecook.com/)'un Git'in commit'leri ve branch'leri nasıl bir graf olarak sakladığını anlattığı yazısı ve konuşması.[^19]
-- **Konuşma:** Pro Git'in yazarı [Scott Chacon](https://scottchacon.com/)'ın az bilinen Git özelliklerini anlattığı FOSDEM 2024 konuşması (50 dk). Temelleri oturttuktan sonra izleyin.[^20]
+- **Git'in içi:** [Mary Rose Cook](https://maryrosecook.com/)'un Git'in commit'leri ve branch'leri nasıl bir graf olarak sakladığını anlattığı yazısı ve konuşması.[^20]
+- **Konuşma:** Pro Git'in yazarı [Scott Chacon](https://scottchacon.com/)'ın az bilinen Git özelliklerini anlattığı FOSDEM 2024 konuşması (50 dk). Temelleri oturttuktan sonra izleyin.[^21]
 
 ## Kaynaklar
 
@@ -256,14 +256,15 @@ Bazı ekipler `git merge main` yerine `git rebase main` kullanır. Sonuç benzer
 7. [Git: git-switch](https://git-scm.com/docs/git-switch) *(doc)* — `git switch` ve `-c` ile branch oluşturup geçmek.
 8. [Pro Git: Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) *(doc)* — Branch açmak, fast-forward ve merge commit, conflict işaretleri, `Unmerged paths` ve `git add` ile çözmek.
 9. [GitHub Blog: Highlights from Git 2.23](https://github.blog/open-source/git/highlights-from-git-2-23/) *(article)* — `git checkout`'un işlerinin deneysel `git switch` ve `git restore` komutlarına bölünmesi (Ağustos 2019).
-10. [GitHub Docs: GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) *(doc)* — Branch, commit, PR, review, merge ve branch'i silme adımları; kısa açıklayıcı branch adları ve ilgisiz işler için ayrı branch.
-11. [Atlassian: Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow) *(article)* — Her özelliğin kendi branch'inde geliştirilmesi ve `main`'in bozuk kod taşımaması.
-12. [Atlassian: Reference work items in your development work](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/) *(doc)* — Jira anahtarını branch adına, commit mesajına ve PR başlığına yazarak Jira'ya bağlamak.
-13. [Bitbucket: Configure a project's branching model](https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/) *(doc)* — `feature/`, `bugfix/`, `hotfix/` ve `release/` ön ekleri.
-14. [Martin Fowler](https://martinfowler.com/): [Patterns for Managing Source Code Branches](https://martinfowler.com/articles/branching-patterns.html) *(article)* — Feature branch, entegrasyon sıklığı; küçük ve sık entegrasyonun conflict'leri azaltması.
-15. [Chris Beams](https://cbea.ms/): [How to Write a Git Commit Message](https://cbea.ms/git-commit/) *(article)* — İyi commit mesajının yedi kuralı ve emir kipi testi.
-16. [Atlassian: Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts) *(article)* — Conflict'in ne zaman çıktığı, işaretler, `git status`, `git merge --abort`.
-17. [GitHub Docs: Resolving a merge conflict using the command line](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line) *(doc)* — Conflict'i terminalde adım adım çözmek: düzenle, `git add`, `git commit`.
-18. [Learn Git Branching](https://learngitbranching.js.org/) *(doc)* — Tarayıcıda çalışan, görsel ve interaktif Git alıştırmaları.
-19. [Mary Rose Cook](https://maryrosecook.com/): [Git from the inside out](https://maryrosecook.com/blog/post/git-from-the-inside-out) *(article)* — Git'in commit, branch ve HEAD'i bir graf olarak nasıl tuttuğu; [konuşma videosu](https://www.youtube.com/watch?v=fCtZWGhQBvo) da var.
-20. [Scott Chacon](https://scottchacon.com/): [So You Think You Know Git (FOSDEM 2024)](https://fosdem.org/2024/schedule/event/fosdem-2024-3611-so-you-think-you-know-git/) *(video)* — 50 dakika. Az bilinen Git ayarları ve komutları; deneyimli kullanıcılar için.
+10. [Pro Git: Working with Remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes) *(doc)* — Klonlanan server'a verilen varsayılan ad `origin`; `fetch`, `pull` ve `push`.
+11. [GitHub Docs: GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) *(doc)* — Branch, commit, PR, review, merge ve branch'i silme adımları; kısa açıklayıcı branch adları ve ilgisiz işler için ayrı branch.
+12. [Atlassian: Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow) *(article)* — Her özelliğin kendi branch'inde geliştirilmesi ve `main`'in bozuk kod taşımaması.
+13. [Atlassian: Reference work items in your development work](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/) *(doc)* — Jira anahtarını branch adına, commit mesajına ve PR başlığına yazarak Jira'ya bağlamak.
+14. [Bitbucket: Configure a project's branching model](https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/) *(doc)* — `feature/`, `bugfix/`, `hotfix/` ve `release/` ön ekleri.
+15. [Martin Fowler](https://martinfowler.com/): [Patterns for Managing Source Code Branches](https://martinfowler.com/articles/branching-patterns.html) *(article)* — Feature branch, entegrasyon sıklığı; küçük ve sık entegrasyonun conflict'leri azaltması.
+16. [Chris Beams](https://cbea.ms/): [How to Write a Git Commit Message](https://cbea.ms/git-commit/) *(article)* — İyi commit mesajının yedi kuralı ve emir kipi testi.
+17. [Atlassian: Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts) *(article)* — Conflict'in ne zaman çıktığı, işaretler, `git status`, `git merge --abort`.
+18. [GitHub Docs: Resolving a merge conflict using the command line](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line) *(doc)* — Conflict'i terminalde adım adım çözmek: düzenle, `git add`, `git commit`.
+19. [Learn Git Branching](https://learngitbranching.js.org/) *(doc)* — Tarayıcıda çalışan, görsel ve interaktif Git alıştırmaları.
+20. [Mary Rose Cook](https://maryrosecook.com/): [Git from the inside out](https://maryrosecook.com/blog/post/git-from-the-inside-out) *(article)* — Git'in commit, branch ve HEAD'i bir graf olarak nasıl tuttuğu; [konuşma videosu](https://www.youtube.com/watch?v=fCtZWGhQBvo) da var.
+21. [Scott Chacon](https://scottchacon.com/): [So You Think You Know Git (FOSDEM 2024)](https://archive.fosdem.org/2024/schedule/event/fosdem-2024-3611-so-you-think-you-know-git/) *(video)* — 50 dakika. Az bilinen Git ayarları ve komutları; deneyimli kullanıcılar için.

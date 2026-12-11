@@ -81,7 +81,7 @@ When more than one rule matches the same element, the browser decides which one 
 
 ### Cascade
 
-The **cascade** is the algorithm that picks the winner among conflicting rules.[^4] Per the CSS specification the browser looks, in order, at where the rule came from and whether it is `!important`, whether it was written in a `style` attribute, which cascade layer it sits in, the specificity of the selector, and finally which one comes later in the code.[^5] In day-to-day work most conflicts are settled by those last two steps: on equal specificity, the rule written later wins.[^4]
+The **cascade** is the algorithm that picks the winner among conflicting rules.[^4] Per the CSS specification the browser looks, in order, at where the rule came from and whether it is `!important`, its shadow DOM context, whether it was written in a `style` attribute, which cascade layer it sits in, the specificity of the selector, and finally which one comes later in the code.[^5] In day-to-day work most conflicts are settled by those last two steps: on equal specificity, the rule written later wins.[^4]
 
 ### Specificity
 
@@ -266,4 +266,4 @@ A value defined on `:root` holds for the whole page and reaches the children thr
 25. [MDN: CSS styling basics](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics) *(doc)* — A hands-on module from selectors to debugging.
 26. [Ahmad Shadeed](https://ishadeed.com/): [Defensive CSS](https://defensivecss.dev/) *(article)* — Short tips for layouts that survive unexpected content.
 27. [Miriam Suzanne](https://www.miriamsuzanne.com/): [Cascading Layers of !mportance (JSHeroes 2025)](https://www.youtube.com/watch?v=4PkhzoFLJ0Q) *(video)* — Why the cascade works the way it does, and cascade layers.
-28. [Jen Simmons](https://jensimmons.com/): [Everything You Know About Web Design Just Changed (View Source 2018)](https://talks.jensimmons.com/videos/h0XWcf) *(video)* — How thinking about layout on the web has shifted.
+28. [Jen Simmons](https://jensimmons.com/): [Everything You Know About Web Design Just Changed (View Source 2018)](https://noti.st/jensimmons/videos/h0XWcf) *(video)* — How thinking about layout on the web has shifted.

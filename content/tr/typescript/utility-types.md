@@ -57,7 +57,7 @@ Mağazada bir `Product` tipiniz var. Ürün güncelleme formu için "aynı alanl
 
 ```ts
 const categories = ["electronics", "books", "home"] as const;
-type Category = (typeof categories)[number]; // "electronics" | "books" | "home"
+type Category = (typeof categories)[number]; // "books" | "electronics" | "home"
 
 type Product = {
   id: number;
@@ -163,7 +163,7 @@ type CartItem = Pick<Product, "id" | "name" | "price"> & { quantity: number };
 
 > [!WARNING]
 >
-> `Pick`, verdiğiniz anahtarın gerçekten var olduğunu kontrol eder; `Omit` etmez. `Omit<Product, "nmae">` hata vermeden `Product`'ın aynısını döner. `Pick` ve `Omit` object tipleri, `Exclude` ve `Extract` ise union'lar içindir; birini diğerinin yerine kullanmak yaygın bir hatadır.[^2]
+> `Pick`, verdiğiniz anahtarın gerçekten var olduğunu kontrol eder; `Omit` etmez. `Omit<Product, "nmae">` hata vermeden `Product`'ın aynısını döner.[^6] `Pick` ve `Omit` object tipleri, `Exclude` ve `Extract` ise union'lar içindir; birini diğerinin yerine kullanmak yaygın bir hatadır.[^2]
 
 ### Record, exclude ve extract
 
@@ -180,7 +180,7 @@ const stock: Record<Category, number> = { electronics: 12, books: 40 };
 type OrderStatus = "pending" | "shipped" | "delivered" | "cancelled";
 
 type OpenStatus = Exclude<OrderStatus, "delivered" | "cancelled">; // "pending" | "shipped"
-type ClosedStatus = Extract<OrderStatus, "delivered" | "cancelled">; // "delivered" | "cancelled"
+type ClosedStatus = Extract<OrderStatus, "delivered" | "cancelled">; // "cancelled" | "delivered"
 ```
 
 ### ReturnType, parameters ve awaited
@@ -203,7 +203,7 @@ type FetchData = Awaited<ReturnType<typeof fetchProduct>>; // { data: unknown; f
 
 ## satisfies
 
-Bir object'in belirli bir tipe uyduğunu kontrol etmek isteyip **daha dar tipini de korumak** istediğiniz durumlar için TypeScript 4.9 `satisfies` operatörünü getirdi.[^6]
+Bir object'in belirli bir tipe uyduğunu kontrol etmek isteyip **daha dar tipini de korumak** istediğiniz durumlar için TypeScript 4.9 `satisfies` operatörünü getirdi.[^7]
 
 ```ts
 type Route = { path: string; title: string };
@@ -224,7 +224,7 @@ checkedRoutes.wishlist;
 // Hata: Property 'wishlist' does not exist on type '{ home: { path: string; title: string; }; cart: { path: string; title: string; }; }'.
 ```
 
-Her iki durumda da her rotanın `path` ve `title` alanları kontrol edilir. Fark, sonuçtaki tiptir: annotation ile tip `Record<string, Route>`'a genişler ve hangi anahtarların olduğu unutulur; `satisfies` ile `keyof typeof checkedRoutes` hâlâ `"home" | "cart"`'tır. [Matt Pocock](https://www.mattpocock.com/)'un özetiyle: iki nokta üst üste ile "tip değeri yener", `satisfies` ile "değer tipi yener".[^7]
+Her iki durumda da her rotanın `path` ve `title` alanları kontrol edilir. Fark, sonuçtaki tiptir: annotation ile tip `Record<string, Route>`'a genişler ve hangi anahtarların olduğu unutulur; `satisfies` ile `keyof typeof checkedRoutes` hâlâ `"home" | "cart"`'tır. [Matt Pocock](https://www.mattpocock.com/)'un özetiyle: iki nokta üst üste ile "tip değeri yener", `satisfies` ile "değer tipi yener".[^8]
 
 `satisfies`, `as`'ten farklı olarak tipi zorlamaz, gerçekten kontrol eder. Bir kategori adını yanlış yazarsanız yakalar:
 
@@ -242,14 +242,14 @@ const categoryLabels = {
 
 Utility tiplerin çoğu iki temel özellikle yazılmıştır ve kendi utility tiplerinizi de bunlarla yazabilirsiniz.
 
-**Mapped type**, `keyof` ile bir tipin anahtarları üzerinde döner ve her biri için yeni bir alan üretir. `?` ve `readonly` eklenebilir, başına `-` konarak kaldırılabilir.[^8]
+**Mapped type**, `keyof` ile bir tipin anahtarları üzerinde döner ve her biri için yeni bir alan üretir. `?` ve `readonly` eklenebilir, başına `-` konarak kaldırılabilir.[^9]
 
 ```ts
 type MyPartial<T> = { [K in keyof T]?: T[K] };
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 ```
 
-**Conditional type**, tip seviyesinde bir üçlü operatördür: `A extends B ? X : Y`. `infer` ile bir tipin içinden parça çıkarılabilir. Union'a uygulandığında her üyeye ayrı ayrı uygulanır.[^9]
+**Conditional type**, tip seviyesinde bir üçlü operatördür: `A extends B ? X : Y`. `infer` ile bir tipin içinden parça çıkarılabilir. Union'a uygulandığında her üyeye ayrı ayrı uygulanır.[^10]
 
 ```ts
 type MyNonNullable<T> = T extends null | undefined ? never : T;
@@ -273,8 +273,8 @@ Uygulama kodunda bunlara nadiren ihtiyaç duyarsınız; kütüphane yazarken ve 
 
 - **Resmi doküman:** TypeScript Handbook'un Utility Types sayfası; her tipin açıklaması, örneği ve hangi sürümde geldiği.[^1]
 - **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un Total TypeScript Essentials kitabının "Deriving Types" bölümü; ne zaman türetmeli, ne zaman ayrı tip yazmalı.[^2]
-- **Yazı:** [Matt Pocock](https://www.mattpocock.com/)'un "Clarifying the `satisfies` Operator" yazısı; annotation, `satisfies` ve `as` karşılaştırması.[^7]
-- **Konuşma:** [Luca Del Puppo](https://delpuppo.net/)'nun mapped ve conditional type'larla `Partial`, `Pick`, `Omit` gibi tipleri yeniden yazdığı konuşma *(JSNation 2025, 23 dk)*.[^10]
+- **Yazı:** [Matt Pocock](https://www.mattpocock.com/)'un "Clarifying the `satisfies` Operator" yazısı; annotation, `satisfies` ve `as` karşılaştırması.[^8]
+- **Konuşma:** [Luca Del Puppo](https://delpuppo.net/)'nun mapped ve conditional type'larla `Partial`, `Required`, `ReturnType` gibi tipleri yeniden yazdığı konuşma *(JSNation 2025, 23 dk)*.[^11]
 
 ## Kaynaklar
 
@@ -283,8 +283,9 @@ Uygulama kodunda bunlara nadiren ihtiyaç duyarsınız; kütüphane yazarken ve 
 3. [TypeScript Handbook: Keyof Type Operator](https://www.typescriptlang.org/docs/handbook/2/keyof-types.html) *(doc)* — Bir object tipinin anahtarlarından literal union üretme.
 4. [TypeScript Handbook: Typeof Type Operator](https://www.typescriptlang.org/docs/handbook/2/typeof-types.html) *(doc)* — Tip konumunda `typeof`, `ReturnType<typeof f>` ve sınırlamaları.
 5. [TypeScript Handbook: Indexed Access Types](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html) *(doc)* — `Type["key"]`, union ile index ve `typeof arr[number]`.
-6. [Announcing TypeScript 4.9](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9/) *(article)* — 15 Kasım 2022. `satisfies` operatörü ve tipi genişletmeden kontrol etme.
-7. [Matt Pocock](https://www.mattpocock.com/): [Clarifying the `satisfies` Operator](https://www.totaltypescript.com/clarifying-the-satisfies-operator) *(article)* — Annotation, `satisfies`, `as` ve çıkarımın ne zaman kullanılacağı.
-8. [TypeScript Handbook: Mapped Types](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html) *(doc)* — `[K in keyof T]`, `readonly` ve `?` modifier'ları, `as` ile anahtar yeniden adlandırma.
-9. [TypeScript Handbook: Conditional Types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html) *(doc)* — `extends ? :` sözdizimi, `infer` ve union'a dağılan conditional type'lar.
-10. [Luca Del Puppo](https://delpuppo.net/): [TypeScript Gymnastics: Why Are They So Powerful for You?](https://gitnation.com/contents/typescript-gymnastics-why-are-they-so-powerful-for-you) *(video)* — JSNation 2025, 23 dakika. Conditional ve mapped type'lar, `infer` ve utility tipleri sıfırdan yazma.
+6. [TypeScript: lib.es5.d.ts](https://github.com/microsoft/typescript-go/blob/main/internal/bundled/libs/lib.es5.d.ts) *(repo)* — `Pick<T, K extends keyof T>` ve `Omit<T, K extends keyof any>` tanımları; `Omit`'in anahtarın var olduğunu kontrol etmemesi.
+7. [Announcing TypeScript 4.9](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9/) *(article)* — 15 Kasım 2022. `satisfies` operatörü ve tipi genişletmeden kontrol etme.
+8. [Matt Pocock](https://www.mattpocock.com/): [Clarifying the `satisfies` Operator](https://www.totaltypescript.com/clarifying-the-satisfies-operator) *(article)* — Annotation, `satisfies`, `as` ve çıkarımın ne zaman kullanılacağı.
+9. [TypeScript Handbook: Mapped Types](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html) *(doc)* — `[K in keyof T]`, `readonly` ve `?` modifier'ları, `as` ile anahtar yeniden adlandırma.
+10. [TypeScript Handbook: Conditional Types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html) *(doc)* — `extends ? :` sözdizimi, `infer` ve union'a dağılan conditional type'lar.
+11. [Luca Del Puppo](https://delpuppo.net/): [TypeScript Gymnastics: Why Are They So Powerful for You?](https://gitnation.com/contents/typescript-gymnastics-why-are-they-so-powerful-for-you) *(video)* — JSNation 2025, 23 dakika. Conditional ve mapped type'lar, `infer` ve utility tipleri sıfırdan yazma.

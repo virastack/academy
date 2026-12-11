@@ -136,7 +136,7 @@ If `main` has not moved since you left it, Git just moves the pointer forward (a
 
 ## The remote
 
-The repo on your machine is the **local** one, the one on GitHub is the **remote**. The default remote is called `origin`.[^2]
+The repo on your machine is the **local** one, the one on GitHub is the **remote**. The default remote is called `origin`.[^10]
 
 | Command | What it does |
 | :-- | :-- |
@@ -150,7 +150,7 @@ A commit is a local operation; your teammates do not see your change until you `
 
 ### The team's daily flow
 
-Most teams work with something close to GitHub flow:[^10][^11]
+Most teams work with something close to GitHub flow:[^11][^12]
 
 1. Bring `main` up to date: `git switch main` and `git pull`.
 2. Open a new branch for the job.
@@ -159,42 +159,42 @@ Most teams work with something close to GitHub flow:[^10][^11]
 5. Address the comments with new commits. Every push updates the PR on its own.
 6. Once it is approved, merge the PR and delete the branch.
 
-In this setup nothing is committed to `main` directly; everything arrives through a PR. That way `main` always carries working code.[^11]
+In this setup nothing is committed to `main` directly; everything arrives through a PR. That way `main` always carries working code.[^12]
 
 ### Naming a branch
 
-A good branch name lets the team look at the list and tell who is working on what: short, but descriptive.[^10] On teams that use [!jira] the name usually starts with the ticket number, because Jira picks that number out of the branch name and shows the branch, its commits and the PR under the ticket:[^12]
+A good branch name lets the team look at the list and tell who is working on what: short, but descriptive.[^11] On teams that use [!jira] the name usually starts with the ticket number, because Jira picks that number out of the branch name and shows the branch, its commits and the PR under the ticket:[^13]
 
 ```bash
 git switch -c feature/PROJ-123-add-to-cart-button
 git switch -c bugfix/PROJ-456-price-rounding
 ```
 
-The common pattern is `type/TICKET-NUMBER-short-description`. The type prefixes are usually `feature/`, `bugfix/`, `hotfix/` and `release/`.[^13] Write branch names in lowercase, separating words with hyphens; keep spaces and accented characters out of them. If your team has settled on a rule of its own, that is the one that counts.
+The common pattern is `type/TICKET-NUMBER-short-description`. The type prefixes are usually `feature/`, `bugfix/`, `hotfix/` and `release/`.[^14] Write branch names in lowercase, separating words with hyphens; keep spaces and accented characters out of them. If your team has settled on a rule of its own, that is the one that counts.
 
 ### One job, one branch
 
-Jobs that have nothing to do with each other should not share a branch. GitHub recommends the same: a separate branch for each unrelated group of changes.[^10]
+Jobs that have nothing to do with each other should not share a branch. GitHub recommends the same: a separate branch for each unrelated group of changes.[^11]
 
 - **Review gets easier.** A PR that tells one story is read faster and more carefully.
-- **Neither job holds the other up.** With two jobs on one branch, a problem in one keeps the other from shipping too.[^10]
-- **There are fewer conflicts.** Small, short-lived branches carry fewer changes and find their way back to `main` easily.[^14]
+- **Neither job holds the other up.** With two jobs on one branch, a problem in one keeps the other from shipping too.[^11]
+- **There are fewer conflicts.** Small, short-lived branches carry fewer changes and find their way back to `main` easily.[^15]
 
 If you spot another bug while working, open a new ticket and a new branch rather than fixing it on the same one. The exception is a small fix that is blocking your own work; mention those in the PR description.
 
 ### The commit message
 
-A commit message is written for the person who asks *"why is this line like this?"* a few months from now. [Chris Beams](https://cbea.ms/)'s widely accepted rules, briefly:[^15]
+A commit message is written for the person who asks *"why is this line like this?"* a few months from now. [Chris Beams](https://cbea.ms/)'s widely accepted rules, briefly:[^16]
 
 - Keep the subject under 50 characters and do not end it with a full stop.
 - Write the subject in the imperative: *"Fix add to cart button"*, not *"Fixed add to cart button"*.
 - If more is needed, leave a blank line and explain **what** you changed and **why**.
 
-Teams using Jira put the ticket number in the commit message too: `PROJ-123 Fix add to cart button`.[^12]
+Teams using Jira put the ticket number in the commit message too: `PROJ-123 Fix add to cart button`.[^13]
 
 ### When a conflict appears
 
-A **merge conflict** happens when two branches change the same lines of the same file differently, or when one deletes a file the other changed. Git cannot decide which is right, so it stops the merge.[^16] On a team you usually meet it like this: you are working on your branch, a teammate's PR lands in `main`, and your PR starts warning about a *"conflict"*.
+A **merge conflict** happens when two branches change the same lines of the same file differently, or when one deletes a file the other changed. Git cannot decide which is right, so it stops the merge.[^17] On a team you usually meet it like this: you are working on your branch, a teammate's PR lands in `main`, and your PR starts warning about a *"conflict"*.
 
 To fix it, bring the current `main` into your own branch:
 
@@ -205,7 +205,7 @@ git switch feature/PROJ-123-add-to-cart-button
 git merge main
 ```
 
-If there is a conflict, Git tells you which files it is in, and `git status` lists them under **Unmerged paths**.[^8] Open the file and you see the two versions side by side between markers:[^8][^16]
+If there is a conflict, Git tells you which files it is in, and `git status` lists them under **Unmerged paths**.[^8] Open the file and you see the two versions side by side between markers:[^8][^17]
 
 ```html
 <<<<<<< HEAD
@@ -215,7 +215,7 @@ If there is a conflict, Git tells you which files it is in, and `git status` lis
 >>>>>>> main
 ```
 
-Between `HEAD` and `=======` is the version on your branch, and between `=======` and `>>>>>>>` the one coming in. Then:[^17]
+Between `HEAD` and `=======` is the version on your branch, and between `=======` and `>>>>>>>` the one coming in. Then:[^18]
 
 1. Decide which one stays. The right answer is often a combination of the two.
 2. Delete the three marker lines.
@@ -228,8 +228,8 @@ Editors such as VS Code show *"Accept Current"*, *"Accept Incoming"* and *"Accep
 > [!DO]
 >
 > - If you did not write the code on the other side, ask the person who did before deciding.
-> - If it gets messy, cancel the merge with `git merge --abort` and go back to where you started.[^16]
-> - Bring `main` into your branch often. Merging often means more merges, but each one is smaller and carries less risk.[^14]
+> - If it gets messy, cancel the merge with `git merge --abort` and go back to where you started.[^17]
+> - Bring `main` into your branch often. Merging often means more merges, but each one is smaller and carries less risk.[^15]
 
 > [!DONT]
 >
@@ -240,10 +240,10 @@ Some teams use `git rebase main` instead of `git merge main`. The result is simi
 
 ## Going deeper
 
-- **Practice:** Learn Git Branching, which teaches branching, merging and rebasing visually in the browser.[^18]
+- **Practice:** Learn Git Branching, which teaches branching, merging and rebasing visually in the browser.[^19]
 - **Book:** Pro Git, Git's official and free book. The first three chapters are enough for daily use.[^1]
-- **Inside Git:** [Mary Rose Cook](https://maryrosecook.com/)'s article and talk on how Git stores commits and branches as a graph.[^19]
-- **Talk:** Pro Git's author [Scott Chacon](https://scottchacon.com/) on little-known Git features, at FOSDEM 2024 (50 min). Watch it once the basics have settled.[^20]
+- **Inside Git:** [Mary Rose Cook](https://maryrosecook.com/)'s article and talk on how Git stores commits and branches as a graph.[^20]
+- **Talk:** Pro Git's author [Scott Chacon](https://scottchacon.com/) on little-known Git features, at FOSDEM 2024 (50 min). Watch it once the basics have settled.[^21]
 
 ## Sources
 
@@ -256,14 +256,15 @@ Some teams use `git rebase main` instead of `git merge main`. The result is simi
 7. [Git: git-switch](https://git-scm.com/docs/git-switch) *(doc)* — `git switch`, and creating a branch and switching with `-c`.
 8. [Pro Git: Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) *(doc)* — Opening a branch, fast-forward and merge commits, the conflict markers, `Unmerged paths` and resolving with `git add`.
 9. [GitHub Blog: Highlights from Git 2.23](https://github.blog/open-source/git/highlights-from-git-2-23/) *(article)* — `git checkout`'s jobs being split into the experimental `git switch` and `git restore` (August 2019).
-10. [GitHub Docs: GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) *(doc)* — The branch, commit, PR, review, merge and delete steps; short descriptive branch names and separate branches for unrelated work.
-11. [Atlassian: Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow) *(article)* — Developing every feature on its own branch, and keeping broken code out of `main`.
-12. [Atlassian: Reference work items in your development work](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/) *(doc)* — Linking to Jira by putting the Jira key in the branch name, the commit message and the PR title.
-13. [Bitbucket: Configure a project's branching model](https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/) *(doc)* — The `feature/`, `bugfix/`, `hotfix/` and `release/` prefixes.
-14. [Martin Fowler](https://martinfowler.com/): [Patterns for Managing Source Code Branches](https://martinfowler.com/articles/branching-patterns.html) *(article)* — Feature branches, integration frequency, and small frequent integrations reducing conflicts.
-15. [Chris Beams](https://cbea.ms/): [How to Write a Git Commit Message](https://cbea.ms/git-commit/) *(article)* — The seven rules of a good commit message and the imperative-mood test.
-16. [Atlassian: Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts) *(article)* — When a conflict appears, the markers, `git status` and `git merge --abort`.
-17. [GitHub Docs: Resolving a merge conflict using the command line](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line) *(doc)* — Resolving a conflict in the terminal step by step: edit, `git add`, `git commit`.
-18. [Learn Git Branching](https://learngitbranching.js.org/) *(doc)* — Visual, interactive Git exercises that run in the browser.
-19. [Mary Rose Cook](https://maryrosecook.com/): [Git from the inside out](https://maryrosecook.com/blog/post/git-from-the-inside-out) *(article)* — How Git holds commits, branches and HEAD as a graph; there is a [talk](https://www.youtube.com/watch?v=fCtZWGhQBvo) too.
-20. [Scott Chacon](https://scottchacon.com/): [So You Think You Know Git (FOSDEM 2024)](https://fosdem.org/2024/schedule/event/fosdem-2024-3611-so-you-think-you-know-git/) *(video)* — 50 minutes. Little-known Git settings and commands; for experienced users.
+10. [Pro Git: Working with Remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes) *(doc)* — `origin` as the default name given to the server you cloned from; `fetch`, `pull` and `push`.
+11. [GitHub Docs: GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) *(doc)* — The branch, commit, PR, review, merge and delete steps; short descriptive branch names and separate branches for unrelated work.
+12. [Atlassian: Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow) *(article)* — Developing every feature on its own branch, and keeping broken code out of `main`.
+13. [Atlassian: Reference work items in your development work](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/) *(doc)* — Linking to Jira by putting the Jira key in the branch name, the commit message and the PR title.
+14. [Bitbucket: Configure a project's branching model](https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/) *(doc)* — The `feature/`, `bugfix/`, `hotfix/` and `release/` prefixes.
+15. [Martin Fowler](https://martinfowler.com/): [Patterns for Managing Source Code Branches](https://martinfowler.com/articles/branching-patterns.html) *(article)* — Feature branches, integration frequency, and small frequent integrations reducing conflicts.
+16. [Chris Beams](https://cbea.ms/): [How to Write a Git Commit Message](https://cbea.ms/git-commit/) *(article)* — The seven rules of a good commit message and the imperative-mood test.
+17. [Atlassian: Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts) *(article)* — When a conflict appears, the markers, `git status` and `git merge --abort`.
+18. [GitHub Docs: Resolving a merge conflict using the command line](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line) *(doc)* — Resolving a conflict in the terminal step by step: edit, `git add`, `git commit`.
+19. [Learn Git Branching](https://learngitbranching.js.org/) *(doc)* — Visual, interactive Git exercises that run in the browser.
+20. [Mary Rose Cook](https://maryrosecook.com/): [Git from the inside out](https://maryrosecook.com/blog/post/git-from-the-inside-out) *(article)* — How Git holds commits, branches and HEAD as a graph; there is a [talk](https://www.youtube.com/watch?v=fCtZWGhQBvo) too.
+21. [Scott Chacon](https://scottchacon.com/): [So You Think You Know Git (FOSDEM 2024)](https://archive.fosdem.org/2024/schedule/event/fosdem-2024-3611-so-you-think-you-know-git/) *(video)* — 50 minutes. Little-known Git settings and commands; for experienced users.
