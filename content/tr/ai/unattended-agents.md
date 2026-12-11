@@ -4,7 +4,7 @@ description: "Bulutta ve arka planda çalışan agent'lar, GitHub'da @claude ile
 lastVerified: "2026-12-11"
 translationKey: "ai/unattended-agents"
 quiz:
-  - question: "Yerel commit'lerinizi push etmeden `claude --cloud` ile bir iş başlatırsanız ne olur?"
+  - question: "Claude GitHub App'in kurulu olduğu bir GitHub reposunda, yerel commit'lerinizi push etmeden `claude --cloud` ile bir iş başlatırsanız ne olur?"
     options:
       - "Komut hata verir"
       - "Sanal makine repoyu GitHub'dan klonladığı için yerel commit'leriniz orada olmaz"
@@ -54,7 +54,7 @@ Bulut oturumu, sizin makineniz yerine sağlayıcının yönettiği bir sanal mak
 claude --cloud "Fix the pagination bug in the product list and run the tests"
 ```
 
-Sanal makine repoyu GitHub'dan klonlar, yerel klasörünüzü değil. Yerel commit'leriniz varsa önce push edin.[^1] Her `--cloud` komutu ayrı bir oturum açar, yani birkaç işi aynı anda başlatabilirsiniz.[^1] İş bitince PR açarsınız ya da `claude --teleport` ile oturumu branch'iyle birlikte terminalinize çekip devam edersiniz.[^1]
+Repoda Claude GitHub App kuruluysa sanal makine repoyu GitHub'dan klonlar, yerel klasörünüzü değil. Yerel commit'leriniz varsa önce push edin.[^1] Repo GitHub'da değilse ya da App kurulu değilse [!claudeCode] yerel repoyu paketleyip yükler; takip edilen dosyalardaki commit'lenmemiş değişiklikler de gider, takip edilmeyen dosyalar gitmez.[^1] Her `--cloud` komutu ayrı bir oturum açar, yani birkaç işi aynı anda başlatabilirsiniz.[^1] İş bitince PR açarsınız ya da `claude --teleport` ile oturumu branch'iyle birlikte terminalinize çekip devam edersiniz.[^1]
 
 [!claudeCode] dokümanının önerdiği akış: planı yerelde plan modunda birlikte çıkarın, bir dosyaya yazıp push edin, uygulamayı buluta verin.[^1] [Spec-driven geliştirme](/academy/ai/spec-driven-development) dersindeki `SPEC.md` tam olarak bu iş için.
 

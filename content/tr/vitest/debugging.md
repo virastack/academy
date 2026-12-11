@@ -148,7 +148,7 @@ An update to ProductList inside a test was not wrapped in act(...).
 | Yokluğu `getBy` ile kontrol etmek | `queryBy` kullanın.[^4] |
 | `userEvent` çağrısına `await` yazmamak | Her `user.*` çağrısına `await` yazın.[^9] |
 | `vi.useFakeTimers()` sonrası `findBy` ile takılmak | `vi.useFakeTimers({ shouldAdvanceTime: true })`[^10][^11] |
-| Göreli URL ile `fetch` çağırmak | Tam URL kullanın: `https://api.shop.test/products`. Göreli URL, test ortamına göre `Failed to parse URL` hatası verebilir.[^12][^13] |
+| Göreli URL ile `fetch` çağırmak | Tam URL kullanın: `https://api.shop.test/products`. `environment: "node"` ortamında göreli URL `Failed to parse URL` hatası verir.[^12] jsdom'da MSW 2.1.5'ten beri çözülür; handler'larınız tam URL için yazıldıysa istek işlenmemiş istek olarak raporlanır.[^13] |
 | Testin bir önceki testten kalan veriye bağlı olması | Her test kendi verisini kursun.[^14] |
 
 ## Tek testi çalıştırma

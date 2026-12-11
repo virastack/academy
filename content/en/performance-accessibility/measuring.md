@@ -113,7 +113,7 @@ The moment the Performance panel is opened, without even recording, it shows the
 - **Field data:** with **Field data > Set up** you can pull the CrUX data in and compare it with your local result; you can map `localhost` to your live domain.[^13]
 - **Throttling:** your computer is much faster than your users'. Measure with CPU throttling (20x, say) and the network presets (Slow 4G, say); when the field data is connected, the panel suggests your users' most common device and network condition.[^13][^14]
 
-To find the cause of a problem, record the page load with **Record load performance**.[^13] The **Insights** sidebar next to the recording gives Lighthouse-style recommendations. For example **LCP by phase** splits the LCP time into four sub-parts, and **LCP request discovery** shows how much earlier the LCP image could be loaded.[^15] How to fix these findings is the subject of the Images and fonts and Bundle size lessons.
+To find the cause of a problem, record the page load with **Record load performance**.[^13] The **Insights** sidebar next to the recording gives Lighthouse-style recommendations. For example **LCP breakdown** *(formerly LCP by phase)* splits the LCP time into four sub-parts, and **LCP request discovery** shows how much earlier the LCP image could be loaded.[^15] How to fix these findings is the subject of the Images and fonts and Bundle size lessons.
 
 ## Measuring from real users
 
@@ -209,7 +209,7 @@ The metric object carries fields such as `name`, `value`, `rating` (`good`, `nee
 12. [HTTP Archive Web Almanac 2025: Performance](https://almanac.httparchive.org/en/2025/performance) *(research)* — The share of sites with good Core Web Vitals on mobile and desktop in 2025.
 13. [Chrome DevTools: Performance panel overview](https://developer.chrome.com/docs/devtools/performance/overview) *(doc)* — The live metrics, the throttling settings, recording, and connecting the field data.
 14. [Chrome for Developers: Monitor your local and real-user Core Web Vitals performance in DevTools](https://developer.chrome.com/blog/devtools-realtime-cwv) *(doc)* — Rick Viscomi; the live metrics, the LCP element, the interaction log and the throttling recommendations.
-15. [Chrome for Developers: Insights sidebar in the Performance panel](https://developer.chrome.com/blog/devtools-insights-sidebar) *(doc)* — Brendan Kenny; the Insights sidebar, LCP by phase and LCP request discovery.
+15. [Chrome for Developers: Insights sidebar in the Performance panel](https://developer.chrome.com/blog/devtools-insights-sidebar) *(doc)* — Brendan Kenny; the Insights sidebar, LCP by phase *(now called LCP breakdown)* and LCP request discovery.
 16. [GitHub: GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals) *(repo)* — The installation, `onLCP`/`onINP`/`onCLS`, sending with `sendBeacon` and the attribution build.
 17. [Next.js: useReportWebVitals](https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals) *(doc)* — Using the hook in the App Router, the metric fields and sending the results to an external system.
 18. [Barry Pollard and Ewa Gasperowicz: Supercharge Your Debugging With the New Features in Chrome DevTools (JSNation 2025)](https://gitnation.com/contents/supercharge-your-debugging-with-the-new-features-in-chrome-devtools) *(video)* — 29 minutes; the new Performance panel, the live metrics, the CrUX comparison and Insights.

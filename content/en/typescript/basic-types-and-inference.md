@@ -172,7 +172,7 @@ Naming a type with `type` is covered in detail in the Interface, type and union 
 
 ## null and undefined
 
-With `strictNullChecks` on, `null` and `undefined` are types of their own; you cannot pass `null` where a `string` is expected.[^7] The setting comes with `strict`, and in TypeScript 7 `strict` is on by default.[^8] When a value may be absent, you say so in the type with `|`:
+With `strictNullChecks` on, `null` and `undefined` are types of their own; you cannot pass `null` where a `string` is expected.[^7] The setting comes with `strict`, and in TypeScript 7 `strict` is also on by default.[^8] When a value may be absent, you say so in the type with `|`:
 
 ```ts
 function formatCoupon(code: string | null) {

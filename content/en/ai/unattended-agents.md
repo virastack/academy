@@ -4,7 +4,7 @@ description: "Agents in the cloud and in the background, assigning work with @cl
 lastVerified: "2026-12-11"
 translationKey: "ai/unattended-agents"
 quiz:
-  - question: "What happens if you start a job with `claude --cloud` without pushing your local commits?"
+  - question: "In a GitHub repository with the Claude GitHub App installed, what happens if you start a job with `claude --cloud` without pushing your local commits?"
     options:
       - "The command fails"
       - "The virtual machine clones the repo from GitHub, so your local commits are not there"
@@ -54,7 +54,7 @@ A cloud session is an agent session that runs on a virtual machine the provider 
 claude --cloud "Fix the pagination bug in the product list and run the tests"
 ```
 
-The virtual machine clones the repository from GitHub, not your local folder. If you have local commits, push them first.[^1] Every `--cloud` command opens a separate session, so you can start several jobs at once.[^1] When the work is done you open a PR, or pull the session with its branch into your terminal with `claude --teleport` and carry on there.[^1]
+If the Claude GitHub App is installed on the repository, the virtual machine clones it from GitHub, not your local folder. If you have local commits, push them first.[^1] If the repository is not on GitHub or the App is not installed, [!claudeCode] bundles your local repository and uploads it; uncommitted changes to tracked files go with it, untracked files do not.[^1] Every `--cloud` command opens a separate session, so you can start several jobs at once.[^1] When the work is done you open a PR, or pull the session with its branch into your terminal with `claude --teleport` and carry on there.[^1]
 
 The flow the [!claudeCode] docs suggest: work the plan out together locally in plan mode, write it to a file and push it, then hand the implementation to the cloud.[^1] The `SPEC.md` from the [Spec-driven development](/academy/ai/spec-driven-development) lesson is exactly for this.
 

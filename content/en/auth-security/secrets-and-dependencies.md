@@ -12,7 +12,7 @@ quiz:
       - "Add the file to `.gitignore`"
     answer: 2
     explanation: "Deleting the file is not enough; the key stays in old commits. Rewriting history does not fix other copies; revoking the key is the only sure fix. GitHub's push protection catches known key formats at push time."
-  - question: "With this setting you run `npm install better-auth@1.7.25`. `1.7.25` was published 3 days ago, and the newest version older than 7 days is `1.7.18`. What happens?"
+  - question: "With this setting you run `npm install better-auth@1.7.25`. `1.7.25` was published 2 days ago, and the newest version older than 7 days is `1.7.18`. What happens?"
     lang: ini
     code: |-
       # .npmrc
@@ -107,7 +107,7 @@ A compromised version is usually noticed by the community and removed. Waiting a
 min-release-age=7
 ```
 
-Since npm 11.10 this setting leaves the versions published in the last 7 days out of the installation.[^7] In a test *(npm 11.20)*, running `npm install better-auth` without a version skipped the versions from the last 7 days and installed `1.7.18`. Asking for `better-auth@1.7.25`, published 3 days earlier, by its exact version made npm look for no fallback; the install stopped with an `ETARGET` error. In pnpm, `minimumReleaseAge` does the same job.[^8]
+Since npm 11.10 this setting leaves the versions published in the last 7 days out of the installation.[^7] In a test *(npm 11.20)*, running `npm install better-auth` without a version skipped the versions from the last 7 days and installed `1.7.18`. Asking for `better-auth@1.7.25`, published 2 days earlier, by its exact version made npm look for no fallback; the install stopped with an `ETARGET` error. In pnpm, `minimumReleaseAge` does the same job.[^8]
 
 > [!WARNING]
 >

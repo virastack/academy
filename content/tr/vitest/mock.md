@@ -16,7 +16,7 @@ quiz:
       - "`vi.fn()` modül mock'unda kullanılamaz"
       - "`trackEvent` export edilmemiş"
     answer: 0
-    explanation: "`vi.mock` import'lardan önce çalışır. Bu yüzden fabrika fonksiyonunda dosyadaki diğer değişkenleri kullanamazsınız; çağrıyı en üst seviyede yazın."
+    explanation: "`vi.mock` import'lardan önce çalışır. Bu yüzden fabrika fonksiyonunda dosyadaki diğer değişkenleri kullanamazsınız. `vi.fn()`'i fabrikanın içinde oluşturun ya da değişkeni `vi.hoisted` ile tanımlayın."
   - question: "Dersteki kurulumla (`environment: \"jsdom\"`, handler'lar `https://api.shop.test` için, `onUnhandledFrame: \"error\"`) bu satır testte neden başarısız olur?"
     lang: ts
     code: |-

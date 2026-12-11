@@ -113,7 +113,7 @@ Performance paneli açıldığı anda, kayıt bile almadan sayfanın yerel **LCP
 - **Field verisi:** **Field data > Set up** ile CrUX verisini çekip yerel sonucunuzla karşılaştırabilirsiniz; `localhost`'u canlı alan adınızla eşleyebilirsiniz.[^13]
 - **Throttling:** Bilgisayarınız kullanıcılarınızınkinden çok daha hızlıdır. CPU yavaşlatma (ör. 20x) ve ağ ön ayarları (ör. Slow 4G) ile ölçün; field verisi bağlıysa panel kullanıcılarınızın en yaygın cihaz ve ağ koşulunu öneriyor.[^13][^14]
 
-Bir sorunun nedenini bulmak için **Record load performance** ile sayfa yüklemesini kaydedin.[^13] Kaydın yanındaki **Insights** kenar çubuğu Lighthouse tarzı öneriler verir. Örneğin **LCP by phase** LCP süresini dört alt parçaya böler, **LCP request discovery** ise LCP görselinin ne kadar erken yüklenebileceğini gösterir.[^15] Bu bulguların nasıl düzeltileceği Görsel ve Font ile Bundle Boyutu derslerinin konusudur.
+Bir sorunun nedenini bulmak için **Record load performance** ile sayfa yüklemesini kaydedin.[^13] Kaydın yanındaki **Insights** kenar çubuğu Lighthouse tarzı öneriler verir. Örneğin **LCP breakdown** *(eski adıyla LCP by phase)* LCP süresini dört alt parçaya böler, **LCP request discovery** ise LCP görselinin ne kadar erken yüklenebileceğini gösterir.[^15] Bu bulguların nasıl düzeltileceği Görsel ve Font ile Bundle Boyutu derslerinin konusudur.
 
 ## Gerçek kullanıcıdan ölçüm
 
@@ -209,7 +209,7 @@ Metrik nesnesinde `name`, `value`, `rating` (`good`, `needs-improvement`, `poor`
 12. [HTTP Archive Web Almanac 2025: Performance](https://almanac.httparchive.org/en/2025/performance) *(research)* — 2025'te mobil ve masaüstünde iyi Core Web Vitals'a sahip site oranları.
 13. [Chrome DevTools: Performance panel overview](https://developer.chrome.com/docs/devtools/performance/overview) *(doc)* — Canlı metrikler, throttling ayarları, kayıt alma ve field verisini bağlama.
 14. [Chrome for Developers: Monitor your local and real-user Core Web Vitals performance in DevTools](https://developer.chrome.com/blog/devtools-realtime-cwv) *(doc)* — Rick Viscomi; canlı metrikler, LCP öğesi, etkileşim kaydı ve throttling önerileri.
-15. [Chrome for Developers: Insights sidebar in the Performance panel](https://developer.chrome.com/blog/devtools-insights-sidebar) *(doc)* — Brendan Kenny; Insights kenar çubuğu, LCP by phase ve LCP request discovery.
+15. [Chrome for Developers: Insights sidebar in the Performance panel](https://developer.chrome.com/blog/devtools-insights-sidebar) *(doc)* — Brendan Kenny; Insights kenar çubuğu, LCP by phase *(bugünkü adı LCP breakdown)* ve LCP request discovery.
 16. [GitHub: GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals) *(repo)* — Kurulum, `onLCP`/`onINP`/`onCLS`, `sendBeacon` ile gönderme ve attribution build.
 17. [Next.js: useReportWebVitals](https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals) *(doc)* — App Router'da hook kullanımı, metrik alanları ve sonuçları dış sisteme gönderme.
 18. [Barry Pollard ve Ewa Gasperowicz: Supercharge Your Debugging With the New Features in Chrome DevTools (JSNation 2025)](https://gitnation.com/contents/supercharge-your-debugging-with-the-new-features-in-chrome-devtools) *(video)* — 29 dakika; yeni Performance paneli, canlı metrikler, CrUX karşılaştırması ve Insights.

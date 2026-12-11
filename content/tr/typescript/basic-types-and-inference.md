@@ -172,7 +172,7 @@ renderPrice(249, (amount) => amount * 2);
 
 ## null ve undefined
 
-`strictNullChecks` açıkken `null` ve `undefined` kendi tipleridir; `string` bekleyen yere `null` veremezsiniz.[^7] Bu ayar `strict` ile birlikte gelir ve TypeScript 7'de `strict` artık varsayılan olarak açıktır.[^8] Bir değer olmayabilirse bunu tipte `|` ile söylersiniz:
+`strictNullChecks` açıkken `null` ve `undefined` kendi tipleridir; `string` bekleyen yere `null` veremezsiniz.[^7] Bu ayar `strict` ile birlikte gelir ve TypeScript 7'de de `strict` varsayılan olarak açıktır.[^8] Bir değer olmayabilirse bunu tipte `|` ile söylersiniz:
 
 ```ts
 function formatCoupon(code: string | null) {

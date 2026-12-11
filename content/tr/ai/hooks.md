@@ -73,7 +73,7 @@ Agent'ın yazdığı kodu format kurallarınıza uydurmak için `PostToolUse` ku
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write"
+            "command": "jq -r '.tool_input.file_path' | xargs -I{} npx prettier --write {}"
           }
         ]
       }

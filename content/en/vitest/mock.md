@@ -16,7 +16,7 @@ quiz:
       - "`vi.fn()` cannot be used in a module mock"
       - "`trackEvent` is not exported"
     answer: 0
-    explanation: "`vi.mock` runs before the imports. That is why the factory cannot use other variables from the file; write the call at the top level."
+    explanation: "`vi.mock` runs before the imports. That is why the factory cannot use other variables from the file. Create the `vi.fn()` inside the factory, or define the variable with `vi.hoisted`."
   - question: "With the lesson's setup (`environment: \"jsdom\"`, handlers for `https://api.shop.test`, `onUnhandledFrame: \"error\"`), why does this line fail in a test?"
     lang: ts
     code: |-

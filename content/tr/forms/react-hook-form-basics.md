@@ -130,7 +130,7 @@ Alan adı nokta içerebilir. `register("address.city")` değeri `{ address: { ci
 />
 ```
 
-**Değer dönüşümü:** Input her zaman metin verir. `valueAsNumber: true` değeri sayıya, `valueAsDate: true` tarihe çevirir; boş alan `NaN` olur. `setValueAs` metni kendi fonksiyonunuzdan geçirir. Dönüşüm doğrulamadan **önce** çalışır ve `defaultValues`'a uygulanmaz.[^5]
+**Değer dönüşümü:** Input her zaman metin verir. `valueAsNumber: true` değeri sayıya, `valueAsDate: true` tarihe çevirir. Boş alan `valueAsNumber` ile `NaN`, `valueAsDate` ile geçersiz bir tarih *(Invalid Date)* olur. `setValueAs` metni kendi fonksiyonunuzdan geçirir. Dönüşüm doğrulamadan **önce** çalışır ve `defaultValues`'a uygulanmaz.[^5]
 
 ```tsx
 <input type="number" {...register("age", { valueAsNumber: true })} />

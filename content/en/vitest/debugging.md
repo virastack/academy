@@ -148,7 +148,7 @@ An update to ProductList inside a test was not wrapped in act(...).
 | Checking absence with `getBy` | Use `queryBy`.[^4] |
 | Not writing `await` on a `userEvent` call | Write `await` on every `user.*` call.[^9] |
 | Getting stuck on `findBy` after `vi.useFakeTimers()` | `vi.useFakeTimers({ shouldAdvanceTime: true })`[^10][^11] |
-| Calling `fetch` with a relative URL | Use the full URL: `https://api.shop.test/products`. Depending on the test environment, a relative URL can raise `Failed to parse URL`.[^12][^13] |
+| Calling `fetch` with a relative URL | Use the full URL: `https://api.shop.test/products`. With `environment: "node"`, a relative URL raises `Failed to parse URL`.[^12] In jsdom MSW has resolved it since 2.1.5; if your handlers are written for the full URL, the request is reported as unhandled.[^13] |
 | A test depending on data left over from an earlier one | Let every test set up its own data.[^14] |
 
 ## Running a single test

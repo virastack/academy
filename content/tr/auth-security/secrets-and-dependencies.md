@@ -12,7 +12,7 @@ quiz:
       - "Dosyayı `.gitignore`'a eklemek"
     answer: 2
     explanation: "Dosyayı silmek yetmez, anahtar eski commit'lerde durur. Geçmişi yeniden yazmak diğer kopyaları düzeltmez; anahtarı iptal etmek tek kesin çözümdür. GitHub'ın push protection özelliği bilinen anahtar biçimlerini push sırasında yakalar."
-  - question: "Bu ayarla `npm install better-auth@1.7.25` çalıştırılıyor. `1.7.25` 3 gün önce yayınlandı, 7 günden eski en yeni sürüm `1.7.18`. Ne olur?"
+  - question: "Bu ayarla `npm install better-auth@1.7.25` çalıştırılıyor. `1.7.25` 2 gün önce yayınlandı, 7 günden eski en yeni sürüm `1.7.18`. Ne olur?"
     lang: ini
     code: |-
       # .npmrc
@@ -107,7 +107,7 @@ Ele geçirilmiş bir sürüm çoğu zaman topluluk tarafından fark edilip kald�
 min-release-age=7
 ```
 
-npm 11.10'dan beri bu ayar, son 7 gün içinde yayınlanan sürümleri kurulumdan çıkarır.[^7] Testte *(npm 11.20)* sürüm belirtmeden `npm install better-auth` çalıştırıldığında son 7 günün sürümleri atlandı ve `1.7.18` kuruldu. 3 gün önce yayınlanan `better-auth@1.7.25` tam sürümüyle istendiğinde ise npm yedek aramadı; kurulum `ETARGET` hatasıyla durdu. pnpm'de aynı işi `minimumReleaseAge` yapar.[^8]
+npm 11.10'dan beri bu ayar, son 7 gün içinde yayınlanan sürümleri kurulumdan çıkarır.[^7] Testte *(npm 11.20)* sürüm belirtmeden `npm install better-auth` çalıştırıldığında son 7 günün sürümleri atlandı ve `1.7.18` kuruldu. 2 gün önce yayınlanan `better-auth@1.7.25` tam sürümüyle istendiğinde ise npm yedek aramadı; kurulum `ETARGET` hatasıyla durdu. pnpm'de aynı işi `minimumReleaseAge` yapar.[^8]
 
 > [!WARNING]
 >

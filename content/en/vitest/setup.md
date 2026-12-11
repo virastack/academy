@@ -204,7 +204,7 @@ If the test passes, the setup is done. Vitest runs the files whose names contain
 
 - `document is not defined`: the test environment is still `node`. Add the `environment: "jsdom"` setting.
 - `Invalid Chai property: toBeInTheDocument`: the setup file was not loaded. Check the `setupFiles` path.
-- TypeScript complains about `toBeInTheDocument`: add `@testing-library/jest-dom` to the `types` list.
+- TypeScript complains about `toBeInTheDocument`: the setup file is outside the tsconfig `include` list, or it is a `.js` file. Make it `.ts` and keep it inside `include` *(in the Vite template the `src` folder is enough)*.[^7]
 - `Cannot find module '@testing-library/dom'`: the peer dependency is missing. Install the package.
 
 </details>

@@ -73,7 +73,7 @@ Use `PostToolUse` to make the code the agent writes follow your formatting rules
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write"
+            "command": "jq -r '.tool_input.file_path' | xargs -I{} npx prettier --write {}"
           }
         ]
       }

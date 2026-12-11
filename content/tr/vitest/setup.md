@@ -204,7 +204,7 @@ Test geçerse kurulum tamamdır. Vitest, adında `.test.` veya `.spec.` geçen d
 
 - `document is not defined`: Test ortamı `node` olarak kalmış. `environment: "jsdom"` ayarını ekleyin.
 - `Invalid Chai property: toBeInTheDocument`: Setup dosyası yüklenmemiş. `setupFiles` yolunu kontrol edin.
-- TypeScript `toBeInTheDocument` için hata verir: `types` listesine `@testing-library/jest-dom` ekleyin.
+- TypeScript `toBeInTheDocument` için hata verir: Setup dosyası tsconfig'in `include` listesinin dışında kalmış ya da `.js` uzantılı. Dosyayı `.ts` yapın ve `include` kapsamına alın *(Vite şablonunda `src` klasörü yeterli)*.[^7]
 - `Cannot find module '@testing-library/dom'`: Peer dependency eksik. Paketi kurun.
 
 </details>

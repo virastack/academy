@@ -130,7 +130,7 @@ A field name can contain dots. `register("address.city")` gathers the value as `
 />
 ```
 
-**Converting the value:** an input always gives you text. `valueAsNumber: true` turns the value into a number and `valueAsDate: true` into a date; an empty field becomes `NaN`. `setValueAs` passes the text through a function of your own. The conversion runs **before** validation and is not applied to `defaultValues`.[^5]
+**Converting the value:** an input always gives you text. `valueAsNumber: true` turns the value into a number and `valueAsDate: true` into a date. An empty field becomes `NaN` with `valueAsNumber` and an Invalid Date with `valueAsDate`. `setValueAs` passes the text through a function of your own. The conversion runs **before** validation and is not applied to `defaultValues`.[^5]
 
 ```tsx
 <input type="number" {...register("age", { valueAsNumber: true })} />
