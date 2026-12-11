@@ -1,7 +1,7 @@
 ---
 title: "Prompt and context engineering"
 description: "Writing a good request, giving the right context, CLAUDE.md/AGENTS.md and project rule files."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/prompt-and-context-engineering"
 quiz:
   - question: "You will paste a log of more than 20,000 tokens and ask a question about it. Which order is recommended?"

@@ -1,7 +1,7 @@
 ---
 title: "Bundle boyutu"
 description: "Paketi küçültme ve neyin yüklendiğini görme."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/bundle-size"
 quiz:
   - question: "Tree shaking için `require()` yerine ES module (`import`/`export`) neden gerekir?"

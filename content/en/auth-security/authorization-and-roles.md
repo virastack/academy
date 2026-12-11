@@ -1,7 +1,7 @@
 ---
 title: "Authorisation and roles"
 description: "Checking roles and permissions, and protecting pages, APIs and Server Actions."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/authorization-and-roles"
 quiz:
   - question: "With this setting, what happens if `\"role\": \"admin\"` is added to a sign-up request?"
@@ -52,7 +52,7 @@ The subject looks small, but *Broken Access Control* is **first** in OWASP Top 1
 
 > [!NOTE]
 >
-> The code in this lesson was built on the project from the [Auth in Next.js](/academy/auth-security/auth-in-nextjs) lesson and tested in Chromium with `next@16.4.2` and `better-auth@1.7.10`.
+> The code in this lesson was built on the project from the [Auth in Next.js](/academy/auth-security/auth-in-nextjs) lesson and tested in Chromium with `next@16.4.6` and `better-auth@1.7.25`.
 
 ## 401, 403 and 404
 

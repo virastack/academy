@@ -1,7 +1,7 @@
 ---
 title: "User interaction"
 description: "userEvent, a search box and a coupon form."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/user-interaction"
 quiz:
   - question: "What is the input's value afterwards?"

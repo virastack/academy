@@ -1,7 +1,7 @@
 ---
 title: "HTML"
 description: "Semantic elements and page structure."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/html"
 quiz:
   - question: "Which element is right for a control that opens a menu on the page?"

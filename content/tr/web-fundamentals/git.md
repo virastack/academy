@@ -1,7 +1,7 @@
 ---
 title: "Git"
 description: "Commit, branch ve uzak depo ile sürüm kontrolü."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/git"
 quiz:
   - question: "`.env` artık `.gitignore`'da. Git ne yapar?"

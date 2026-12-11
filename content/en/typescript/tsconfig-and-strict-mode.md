@@ -1,7 +1,7 @@
 ---
 title: "tsconfig and strict mode"
 description: "Compiler settings, the strict flags and type checking in CI."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/tsconfig-and-strict-mode"
 quiz:
   - question: "What is the type of `first`?"
@@ -154,7 +154,7 @@ import { formatPrice, type CartItem } from "./cart";
 
 ## The three files in the Vite template
 
-`npm create vite@latest -- --template react-ts` *(create-vite 9.2)* produces three files:
+`npm create vite@latest -- --template react-ts` *(create-vite 9.3)* produces three files:
 
 | File | Scope |
 | :-- | :-- |
@@ -186,7 +186,7 @@ The application code and the configuration that runs on Node run in different en
 }
 ```
 
-There is no `strict` in the file, because it is already the default in the TypeScript 6.0 the template installs. `types: ["vite/client"]` adds the types for `import.meta.env` and for image and CSS imports.[^14]
+There is no `strict` in the file, because it is already the default in the TypeScript 7.0 the template installs.[^6] `types: ["vite/client"]` adds the types for `import.meta.env` and for image and CSS imports.[^14]
 
 In a project using `references`, the type check is run with `tsc -b` *(`--build`)*; that command finds the referenced projects and checks them in the right order.[^15] The template's `build` script is `tsc -b && vite build`.
 
@@ -254,7 +254,7 @@ typescript-eslint only recommends `strictTypeChecked` if a good part of the team
 
 > [!NOTE]
 >
-> typescript-eslint currently supports TypeScript versions in the range `>=4.8.4 <6.1.0`.[^20] Because TypeScript 7 does not offer an API yet, the TypeScript team recommends keeping 6.0 alongside it for tools such as linters, through the `@typescript/typescript6` package.[^6] The current Vite template, meanwhile, ships with `oxlint` rather than ESLint.
+> typescript-eslint currently supports TypeScript versions in the range `>=4.8.4 <6.1.0`.[^20] Because stable TypeScript 7.0 does not offer an API, the TypeScript team recommends keeping 6.0 alongside it for tools such as linters, through the `@typescript/typescript6` package.[^6] The current Vite template, meanwhile, ships with `oxlint` rather than ESLint and installs TypeScript 7.0 directly.
 
 ## Type checking in CI
 

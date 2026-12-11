@@ -1,7 +1,7 @@
 ---
 title: "Next.js'te auth"
 description: "Auth kütüphanesi seçimi, giriş, oturum okuma ve proxy ile yönlendirme."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/auth-in-nextjs"
 quiz:
   - question: "Tarayıcıya elle `better-auth.session_token=forged` cookie'si eklenip `/dashboard` açılırsa ne olur?"
@@ -51,7 +51,7 @@ quiz:
 
 > [!NOTE]
 >
-> Bu dersteki kodlar `create-next-app` ile açılan `next@16.4.2` projesinde, `better-auth@1.7.10` ve `better-sqlite3` ile çalıştırıldı. Giriş, çıkış ve yönlendirme akışı Chromium'da Playwright ile test edildi; `next build` hatasız tamamlandı.
+> Bu dersteki kodlar `create-next-app` ile açılan `next@16.4.6` projesinde, `better-auth@1.7.25` ve `better-sqlite3` ile çalıştırıldı. Giriş, çıkış ve yönlendirme akışı Chromium'da Playwright ile test edildi; `next build` hatasız tamamlandı.
 
 ## Kütüphane seçimi
 

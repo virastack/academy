@@ -1,7 +1,7 @@
 ---
 title: "CSS"
 description: "Selectors, the box model and page layout."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/css"
 quiz:
   - question: "What colour is the paragraph?"

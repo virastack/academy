@@ -1,7 +1,7 @@
 ---
 title: "Persist and devtools"
 description: "Persistent state, migrations, hydration and Redux DevTools."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/persist-and-devtools"
 quiz:
   - question: "After a reload the cart items should stay, but whether the drawer was open should not be saved. Which option?"

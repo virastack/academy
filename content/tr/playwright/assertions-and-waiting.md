@@ -1,7 +1,7 @@
 ---
 title: "Assertion ve bekleme"
 description: "Otomatik bekleme, web-first assertion ve hidrasyon."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/assertions-and-waiting"
 quiz:
   - question: "\"Saved\" mesajı tıklamadan 100 ms sonra görünüyor. Bu satır neden kırılgan?"

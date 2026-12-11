@@ -1,7 +1,7 @@
 ---
 title: "Setup and tooling"
 description: "A framework or Vite, Strict Mode, lint rules and writing React with AI."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/setup-and-tooling"
 quiz:
   - question: "In development you see an Effect run twice. What is the right approach?"
@@ -26,14 +26,21 @@ quiz:
       - "`create-react-app`"
     answer: 1
     explanation: "The React team recommends starting a new app with a framework; when SEO, first load and server data matter, that is Next.js or React Router framework mode. Vite is for browser-only SPAs, Expo is for mobile, and `create-react-app` is no longer used."
-  - question: "The app works, but state is changed during render and a component is defined inside another component. What catches these bugs?"
+  - question: "In the Vite template, without touching its config, you run `npm run lint`. What does Oxlint report for this component?"
+    code: |-
+      export function ProductCard({ title }: { title: string }) {
+        const [count, setCount] = useState(0);
+        setCount(count + 1);
+        const Header = () => <h2>{title} ({count})</h2>;
+        return <Header />;
+      }
     options:
-      - "The Oxlint in the Vite template, with its default setup"
-      - "The Profiler tab of React DevTools"
-      - "TypeScript's `strict` mode"
-      - "The `recommended` preset of `eslint-plugin-react-hooks`"
-    answer: 3
-    explanation: "The Oxlint in the Vite template only turns on `rules-of-hooks`. The `recommended` preset of `eslint-plugin-react-hooks` includes rules built on React Compiler's analysis that catch changing state during render and defining components inside components."
+      - "Nothing; the template config only turns on `rules-of-hooks`"
+      - "One `rules-of-hooks` error"
+      - "Two warnings: `setState` during render and a component created during render"
+      - "Only a TypeScript type error"
+    answer: 2
+    explanation: "The template config names only a few rules explicitly, but Oxlint turns on the `correctness` category by default. `react/set-state-in-render` and `react/static-components` come from that category and are reported as warnings. The Hooks are called unconditionally, so `rules-of-hooks` raises no error."
 ---
 
 ## What this guide covers
@@ -107,9 +114,9 @@ createRoot(document.getElementById("root")!).render(
 
 The Rules of React are usually broken without any error: the application runs, but behaves wrongly. That is why linting is essential.
 
-The Oxlint in the Vite template only turns on the `rules-of-hooks` rule.[^6] The React team's own plugin, `eslint-plugin-react-hooks`, includes rules based on the React Compiler's analysis in its `recommended` preset: it catches setting state during render, a synchronous `setState` inside an Effect, reading a `ref` during render, and defining a component inside a component. These rules work whether or not you use the compiler.[^8]
+The Oxlint config in the Vite template names only a few rules such as `rules-of-hooks` explicitly, but Oxlint turns on the rules in the `correctness` category by default.[^6][^8] The React rules in that category flag setting state during render, a synchronous `setState` inside an Effect, reading a `ref` during render, and defining a component inside a component as warnings. The React team's own plugin, `eslint-plugin-react-hooks`, includes the same kind of rules in its `recommended` preset, based on the React Compiler's analysis. These rules work whether or not you use the compiler.[^9]
 
-Add the plugin to the [!eslint] setup from the [Code Quality](/academy/architecture/code-quality) guide:
+In a project that uses ESLint, add the plugin to the [!eslint] setup from the [Code Quality](/academy/architecture/code-quality) guide:
 
 ```command
 npm install -D eslint-plugin-react-hooks
@@ -123,11 +130,11 @@ import { defineConfig } from "eslint/config";
 export default defineConfig([reactHooks.configs.flat.recommended]);
 ```
 
-The `recommended` preset is updated as new rules are added; use it rather than turning rules on one by one.[^9]
+The `recommended` preset is updated as new rules are added; use it rather than turning rules on one by one.[^10]
 
 ## React Compiler and DevTools
 
-**React Compiler** adds memoization automatically at build time. It comes switched off in the Vite template because of its effect on build speed.[^6] To turn it on in Vite:[^10]
+**React Compiler** adds memoization automatically at build time. It comes switched off in the Vite template because of its effect on build speed.[^6] To turn it on in Vite:[^11]
 
 ```command
 npm install -D babel-plugin-react-compiler @rolldown/plugin-babel
@@ -146,11 +153,11 @@ export default defineConfig({
 
 What the compiler does, and how it relates to `memo` and `useMemo`, is covered in the [Render performance in React](/academy/performance-accessibility/render-performance) lesson.
 
-**React Developer Tools** is a browser extension. The **Components** tab shows the tree, the props and the state, and lets you change values live. The **Profiler** tab measures render times.[^11]
+**React Developer Tools** is a browser extension. The **Components** tab shows the tree, the props and the state, and lets you change values live. The **Profiler** tab measures render times.[^12]
 
 ## Writing React with AI
 
-Models have seen a great deal of old React code, so they may suggest old patterns. Even the agent skill the React team uses while writing react.dev tells the model to *"be suspicious of your own knowledge; you were often trained on outdated or incorrect React patterns"*.[^12] The old advice you see most often:
+Models have seen a great deal of old React code, so they may suggest old patterns. Even the agent skill the React team uses while writing react.dev tells the model to *"be suspicious of your own knowledge; you were often trained on outdated or incorrect React patterns"*.[^13] The old advice you see most often:
 
 | Old advice | Today |
 | :-- | :-- |
@@ -162,22 +169,22 @@ Models have seen a great deal of old React code, so they may suggest old pattern
 
 Three things help:
 
-- **Give it the current documentation as context.** react.dev offers an `llms.txt` index for agents, and adding `.md` to the end of any page returns plain Markdown *(e.g. `react.dev/learn/you-might-not-need-an-effect.md`)*.[^13]
+- **Give it the current documentation as context.** react.dev offers an `llms.txt` index for agents, and adding `.md` to the end of any page returns plain Markdown *(e.g. `react.dev/learn/you-might-not-need-an-effect.md`)*.[^14]
 - **Make the linter the gatekeeper.** The rules above check the code the AI writes too. Tell the agent to *"run `npm run lint` before committing"*.
 - **Write your rules into a skill.** Project rules, and ready-made skills such as Vercel's `react-best-practices`, are covered in the [Skills](/academy/ai/skills) lesson.
 
 ## Try it yourself
 
 - Set up the `my-shop` project, change a piece of text in `App.tsx` and watch the page update without reloading.
-- Add `eslint-plugin-react-hooks`. Define a second component inside a component in `App.tsx` and read what the linter says.
+- Define and use a second component inside a component in `App.tsx`. Which rule does `npm run lint` warn with?
 - Install React DevTools, select `App` in the Components tab and change its state.
 - Ask an AI tool to *"set up a React project with Vite"*. Compare the command it suggests with this lesson.
 
 ## Going deeper
 
-- **Official docs:** React's documentation; the "Quick Start" and "Thinking in React" pages are the best place to begin.[^14]
+- **Official docs:** React's documentation; the "Quick Start" and "Thinking in React" pages are the best place to begin.[^15]
 - **Official docs:** the "Creating a React App" and "Build a React App from Scratch" pages; they set out the difference between a framework and Vite.[^3][^4]
-- **Video:** the "React and AI" panel at React Conf 2025; the React team and tool authors discuss writing React with AI *(day 1 stream)*.[^15]
+- **Video:** the "React and AI" panel at React Conf 2025; the React team and tool authors discuss writing React with AI *(day 1 stream)*.[^16]
 - **Article:** [Kent C. Dodds](https://kentcdodds.com/)'s list of the JavaScript to know before starting React.[^2]
 
 ## Sources
@@ -189,11 +196,12 @@ Three things help:
 5. [React Blog: Sunsetting Create React App](https://react.dev/blog/2025/02/14/sunsetting-create-react-app) *(doc)* — February 14, 2025. CRA being retired for new projects, and the migration routes.
 6. [Vite: create-vite templates](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) *(repo)* — The `react-ts` template; the Oxlint setup and why React Compiler is off by default. Checked against create-vite 9.3.
 7. [React: StrictMode](https://react.dev/reference/react/StrictMode) *(doc)* — Double rendering in development, and Effects and ref callbacks being run again.
-8. [React: eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks) *(doc)* — The recommended rules and the compiler-backed lints.
-9. [React: eslint-plugin-react-hooks README](https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/README.md) *(repo)* — Flat config setup and the advice to use the `recommended` preset.
-10. [React: React Compiler Installation](https://react.dev/learn/react-compiler/installation) *(doc)* — Installing `reactCompilerPreset` and `@rolldown/plugin-babel` for Vite.
-11. [React: React Developer Tools](https://react.dev/learn/react-developer-tools) *(doc)* — The browser extension, and the Components and Profiler tabs.
-12. [React: react.dev react-expert skill](https://github.com/reactjs/react.dev/blob/main/.claude/skills/react-expert/SKILL.md) *(repo)* — The React documentation's agent skill; the warning that the model should distrust old React patterns.
-13. [React: Add llms.txt to react.dev](https://github.com/reactjs/react.dev/pull/8267) *(repo)* — `llms.txt` being added to react.dev, and pages being served as `.md`.
-14. [React: Documentation](https://react.dev/learn) *(doc)* — The official React documentation, from "Quick Start" to the API reference.
-15. [React: React Conf 2025, React and AI Panel](https://www.youtube.com/watch?v=zyVRg2QR6LA&t=18741s) *(video)* — Day 1 stream. The React and AI panel, moderated by Lee Robinson.
+8. [Oxc: Configuring Oxlint](https://oxc.rs/docs/guide/usage/linter/config.html) *(doc)* — The `correctness` category being on by default, and the `plugins` field.
+9. [React: eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks) *(doc)* — The recommended rules and the compiler-backed lints.
+10. [React: eslint-plugin-react-hooks README](https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/README.md) *(repo)* — Flat config setup and the advice to use the `recommended` preset.
+11. [React: React Compiler Installation](https://react.dev/learn/react-compiler/installation) *(doc)* — Installing `reactCompilerPreset` and `@rolldown/plugin-babel` for Vite.
+12. [React: React Developer Tools](https://react.dev/learn/react-developer-tools) *(doc)* — The browser extension, and the Components and Profiler tabs.
+13. [React: react.dev react-expert skill](https://github.com/reactjs/react.dev/blob/main/.claude/skills/react-expert/SKILL.md) *(repo)* — The React documentation's agent skill; the warning that the model should distrust old React patterns.
+14. [React: Add llms.txt to react.dev](https://github.com/reactjs/react.dev/pull/8267) *(repo)* — `llms.txt` being added to react.dev, and pages being served as `.md`.
+15. [React: Documentation](https://react.dev/learn) *(doc)* — The official React documentation, from "Quick Start" to the API reference.
+16. [React: React Conf 2025, React and AI Panel](https://www.youtube.com/watch?v=zyVRg2QR6LA&t=18741s) *(video)* — Day 1 stream. The React and AI panel, moderated by Lee Robinson.

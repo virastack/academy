@@ -1,7 +1,7 @@
 ---
 title: "Debugging with a trace"
 description: "UI Mode, the Inspector, traces and flaky tests."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/debugging-with-trace"
 quiz:
   - question: "Why is there no trace for a test that failed locally?"

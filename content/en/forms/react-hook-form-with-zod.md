@@ -1,7 +1,7 @@
 ---
 title: "React Hook Form with Zod"
 description: "The resolver, input and output types, and rules across fields."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/react-hook-form-with-zod"
 quiz:
   - question: "If the schema has no rule for `nickname`, what happens when the field is submitted empty?"
@@ -48,10 +48,6 @@ In the [React Hook Form basics](/academy/forms/react-hook-form-basics) lesson yo
 ```command
 npm install react-hook-form zod @hookform/resolvers
 ```
-
-> [!WARNING]
->
-> `@hookform/resolvers` 6.0.0 *(October 19, 2026)* can fail on npm 10 with `ERESOLVE unable to resolve dependency tree`. The package lists every validation library it supports as an optional peer, and npm 10 cannot resolve a version clash between them. The npm 11 that ships with Node.js 24, and pnpm, install it without trouble. If you have to stay on npm 10, `--legacy-peer-deps` is a temporary way around it.[^3]
 
 ## zodResolver
 

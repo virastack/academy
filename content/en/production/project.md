@@ -1,7 +1,7 @@
 ---
 title: "Preparing the order panel for release"
 description: "Validating the environment, logs, error screens, a feature flag, Docker and CI to get a panel ready for production."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/project"
 ---
 
@@ -223,7 +223,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
 }
 ```
 
-The `error` prop is `unknown`. Check the field itself instead of `instanceof Error`; a server error coming from inside Suspense may not pass that check.
+The `error` prop is `unknown`. A Server Component error arrives as an `Error` instance, but in this file the component is named `Error`, so `instanceof Error` checks against the component itself rather than the global class and always returns `false`. That is why `getDigest` checks the field itself.[^6]
 
 For the errors in the root layout, `global-error.tsx` renders its own `<html>` and `<body>` tags. The global styles are not loaded there:[^6]
 

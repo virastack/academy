@@ -1,7 +1,7 @@
 ---
 title: "Seller application form"
 description: "A multi-step, masked form validated on the server."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/project"
 ---
 
@@ -12,9 +12,9 @@ You are going to write a seller application form for a marketplace. The form:
 - Has three steps: store, contact and payment. "Next" validates only that step's fields and focuses the first invalid one.
 - Keeps the earlier steps' values when the user goes back.
 - Asks for between 1 and 3 sample products on the store step; rows are added and removed.
-- Formats the VAT number, phone and IBAN fields with a mask; only the digits go into the form.
+- Formats the VAT number, phone and IBAN fields with a mask; the raw value, without separators, goes into the form.
 - Checks the IBAN's checksum with Zod, and accepts the price as `249.90` or `249,90`.
-- Ties the error messages to their field with `aria-describedby`; the layout does not shift when a message arrives.
+- Ties the error messages to their field with `aria-describedby` and announces each one with `role="alert"` as it appears; the layout does not shift when a message arrives.
 - Submits the application to a Server Action. The server validates with the same schema, returns a field error for an email address that is already in use, and the form goes back to that field's step.
 
 The goal is not design but the pieces from the lessons working together. Where each piece comes from:
@@ -23,8 +23,8 @@ The goal is not design but the pieces from the lessons working together. Where e
 | :-- | :-- | :-- |
 | The schema, `z.input`/`z.output`, custom messages | `lib/application-schema.ts` | Schemas and validation with Zod |
 | `zodResolver`, `mode: "onTouched"` | `components/application-form.tsx` | React Hook Form with Zod |
-| `Field`, `aria-invalid`, `aria-describedby`, the reserved error space | `components/field.tsx` | Showing errors and accessibility |
-| `useViraMask`, the raw value, the IBAN checksum | `application-form.tsx`, `application-schema.ts` | Masking and regex |
+| `Field`, `aria-invalid`, `aria-describedby`, `role="alert"`, the reserved error space | `components/field.tsx` | Showing errors and accessibility |
+| `useViraMask`, `maskResolver`, the raw value, the IBAN checksum | `application-form.tsx`, `application-schema.ts` | Masking and regex |
 | `useFieldArray`, `FormProvider`, steps with `trigger` | `store-step.tsx`, `application-form.tsx` | Dynamic fields and multi-step forms |
 | The Server Action, `setError`, going back to the error's step | `app/actions.ts`, `application-form.tsx` | Forms with Server Actions |
 
@@ -41,10 +41,6 @@ npx create-next-app@latest seller-application --yes
 ```command
 npm install react-hook-form zod @hookform/resolvers @virastack/mask
 ```
-
-> [!WARNING]
->
-> `@hookform/resolvers` 6.0.0 can raise an `ERESOLVE` error on npm 10. Use the npm 11 that ships with Node.js 24, or pnpm *(see [React Hook Form with Zod](/academy/forms/react-hook-form-with-zod))*.
 
 Delete the sample SVGs under `public/`. Trim `app/layout.tsx` and `app/globals.css`:
 
@@ -107,7 +103,7 @@ const productSchema = z.object({
 
 export const applicationSchema = z.object({
   storeName: z.string().trim().min(2, "The store name must be at least 2 characters."),
-  taxNumber: z.string().regex(/^\d{9}$/, "A VAT number must be 9 digits after DE."),
+  taxNumber: z.string().regex(/^DE\d{9}$/, "A VAT number must be 9 digits after DE."),
   category: z.enum(["fashion", "electronics", "home"], { error: "Choose a category." }),
   products: z
     .array(productSchema)
@@ -115,12 +111,12 @@ export const applicationSchema = z.object({
     .max(3, "You can add at most 3 products."),
   contactName: z.string().trim().min(2, "The full name must be at least 2 characters."),
   email: z.email("Enter the email address as name@example.com."),
-  phone: z.string().regex(/^\d{8,15}$/, "Enter the phone number with its country code."),
-  // The mask stores digits only, so we prepend the country code and run the IBAN checksum.
+  phone: z.string().regex(/^\+\d{8,15}$/, "Enter the phone number with its country code."),
+  // The mask keeps the DE country code in the value, so the IBAN checksum runs on it as it is.
   iban: z
     .string()
-    .regex(/^\d{20}$/, "An IBAN must have 20 digits after DE.")
-    .refine((value) => z.iban().validate(`DE${value}`), "The IBAN is invalid; check the number."),
+    .regex(/^DE\d{20}$/, "An IBAN must have 20 digits after DE.")
+    .refine((value) => z.iban().validate(value), "The IBAN is invalid; check the number."),
   acceptTerms: z.boolean().refine((value) => value, "Accept the terms to continue."),
 });
 
@@ -141,7 +137,7 @@ export const stepOf = (field: ApplicationField) =>
 Three decisions:
 
 - **No transforms.** The price stays text in the schema. The value `handleSubmit` gives you can then be validated again on the server with the same schema. The conversion to a number happens on the server, after validation *(see [Forms with Server Actions](/academy/forms/forms-with-server-actions))*.
-- **The IBAN checksum runs on the raw value.** The mask writes 20 digits without the `DE` into the form; the check prepends `DE` and calls `z.iban()`.[^4]
+- **The IBAN checksum runs on the raw value.** The mask writes the value into the form starting with `DE` and without spaces *(`DE89370400440532013000`)*; `z.iban()` checks it as it is.[^4]
 - **The steps sit next to the schema.** `steps` says which field belongs to which step. `as const satisfies` narrows the list and checks at compile time that the field names exist in the schema; `stepOf` finds a field's step.
 
 ## Step 3: The Server Action
@@ -216,9 +212,9 @@ export async function submitApplication(values: unknown): Promise<ApplicationRes
 
 The action takes the input as `unknown`; its type is guaranteed by the schema. `z.flattenError` gives a list of messages per field, and we return the first.[^5] In a real app the action should also check the session and the authorisation at the top.[^6]
 
-## Step 4: Field and the mask helper
+## Step 4: Field and the masked fields
 
-`Field` is the same component as in the [Showing errors and accessibility](/academy/forms/errors-and-accessibility) lesson:
+`Field` is the component from the [Showing errors and accessibility](/academy/forms/errors-and-accessibility) lesson, with one difference in the error message. That lesson paired the messages with an error summary. This form has no summary, so, following the rule from that lesson, each message carries `role="alert"` to be read out as soon as it appears:
 
 ```tsx
 // components/field.tsx
@@ -264,28 +260,16 @@ export function Field({ name, label, description, children }: FieldProps) {
         </p>
       )}
       {/* Space is reserved for the error so the buttons do not shift when a message arrives. */}
+      {/* The form has no error summary, so each message is announced with role="alert" when it appears. */}
       <p id={errorId} className="min-h-5 text-sm text-red-700">
-        {error?.message}
+        {error && <span role="alert">{error.message}</span>}
       </p>
     </div>
   );
 }
 ```
 
-`@virastack/mask` 1.1.1 also returns a `rawValue` field in the mask object. Spreading the object straight onto an input makes React warn in development mode. A small helper pulls that field out:[^7]
-
-```ts
-// lib/mask-input.ts
-import type { MaskField } from "@virastack/mask";
-
-export type MaskInputProps = Omit<MaskField, "rawValue">;
-
-/** `rawValue` is not an HTML attribute, so we pull it out before spreading onto the input. */
-export function toInputProps({ rawValue, ...props }: MaskField): MaskInputProps {
-  void rawValue;
-  return props;
-}
-```
+The masked fields reach the steps as the objects `useViraMask` returns. Their type is the package's `MaskField`; every key in it is a valid input attribute, so the object is spread straight onto the input.[^7]
 
 ## Step 5: The store step
 
@@ -296,13 +280,13 @@ The store name, the masked VAT number, the category and the dynamic product list
 "use client";
 
 import { useFieldArray, useFormContext, useFormState } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import { categories, type ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function StoreStep({ taxNumber }: { taxNumber: MaskInputProps }) {
+export function StoreStep({ taxNumber }: { taxNumber: MaskField }) {
   const { register, control } = useFormContext<ApplicationInput>();
   const { fields, append, remove } = useFieldArray({ control, name: "products" });
   const { errors } = useFormState({ control, name: "products" });
@@ -393,13 +377,13 @@ export function StoreStep({ taxNumber }: { taxNumber: MaskInputProps }) {
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import type { ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function ContactStep({ phone }: { phone: MaskInputProps }) {
+export function ContactStep({ phone }: { phone: MaskField }) {
   const { register } = useFormContext<ApplicationInput>();
 
   return (
@@ -420,7 +404,7 @@ export function ContactStep({ phone }: { phone: MaskInputProps }) {
           />
         )}
       </Field>
-      <Field name="phone" label="Mobile phone" description="Example: +49 30 12345678">
+      <Field name="phone" label="Mobile phone" description="Example: +493012345678">
         {(a11y) => <input {...phone} {...a11y} autoComplete="tel" className={inputClass} />}
       </Field>
     </>
@@ -433,13 +417,13 @@ export function ContactStep({ phone }: { phone: MaskInputProps }) {
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import type { ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function PaymentStep({ iban }: { iban: MaskInputProps }) {
+export function PaymentStep({ iban }: { iban: MaskField }) {
   const { register } = useFormContext<ApplicationInput>();
 
   return (
@@ -466,7 +450,7 @@ The phone field's description shows the user the expected format in permanent te
 import { useState, useTransition } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useViraMask } from "@virastack/mask";
+import { maskResolver, useViraMask } from "@virastack/mask";
 import { submitApplication } from "@/app/actions";
 import {
   applicationSchema,
@@ -475,10 +459,16 @@ import {
   type ApplicationField,
   type ApplicationInput,
 } from "@/lib/application-schema";
-import { toInputProps } from "@/lib/mask-input";
 import { ContactStep } from "./contact-step";
 import { PaymentStep } from "./payment-step";
 import { StoreStep } from "./store-step";
+
+const applicationMasks = {
+  // {DE} is a fixed part: it is shown and kept in the value, so only the digits are typed.
+  taxNumber: { mask: "{DE}999999999", inputMode: "numeric" },
+  phone: "phone",
+  iban: { mask: "{DE}99 9999 9999 9999 9999 99", inputMode: "numeric" },
+} as const;
 
 const defaultValues: ApplicationInput = {
   storeName: "",
@@ -498,18 +488,11 @@ export function ApplicationForm() {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm({
-    resolver: zodResolver(applicationSchema),
+    resolver: maskResolver(applicationMasks, zodResolver(applicationSchema)),
     defaultValues,
     mode: "onTouched",
   });
-  const masks = useViraMask({
-    form,
-    schema: {
-      taxNumber: { displayPrefix: "DE", mask: "999999999", allowedChars: /[0-9]/, inputMode: "numeric", type: "tel" },
-      phone: { preset: "phone", displayPrefix: "+", mask: "99 99 99999999" },
-      iban: { displayPrefix: "DE", mask: "99 9999 9999 9999 9999 99", allowedChars: /[0-9]/, inputMode: "numeric", type: "tel" },
-    },
-  });
+  const masks = useViraMask(form, applicationMasks);
 
   const isLastStep = step === steps.length - 1;
 
@@ -563,9 +546,9 @@ export function ApplicationForm() {
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">{steps[step].title}</h2>
 
-        {step === 0 && <StoreStep taxNumber={toInputProps(masks.taxNumber)} />}
-        {step === 1 && <ContactStep phone={toInputProps(masks.phone)} />}
-        {step === 2 && <PaymentStep iban={toInputProps(masks.iban)} />}
+        {step === 0 && <StoreStep taxNumber={masks.taxNumber} />}
+        {step === 1 && <ContactStep phone={masks.phone} />}
+        {step === 2 && <PaymentStep iban={masks.iban} />}
 
         {form.formState.errors.root?.server && (
           <p role="alert" className="text-red-700">
@@ -598,7 +581,7 @@ export function ApplicationForm() {
 Step by step:
 
 - **`defaultValues`.** `category` starts empty, but the enum in the schema does not accept `""`. The cast lets the form start with nothing selected; on submission the schema rejects the empty choice.
-- **The masks.** `useViraMask` registers the three fields with the form itself. The phone mask is given as `displayPrefix: "+"` with `99 99 99999999` for the international format.[^7]
+- **The masks.** The mask schema sits outside the component, because `useForm` needs it first. `useViraMask(form, schema)` registers the three fields with the form itself. With a resolver, RHF skips the mask's own checks; `maskResolver` runs them after the Zod schema. The plain `"phone"` preset uses the international E.164 format: `+493012345678`. The `{DE}` fixed part in the VAT number and the IBAN goes into the value too.[^7]
 - **`goNext`.** `trigger` validates only the current step's fields and focuses the first invalid one.[^9]
 - **`onSubmit`.** `handleSubmit` validates the whole schema and calls the action inside a transition; `isPending` changes the button's text. The state updates after the `await` are wrapped in `startTransition` too.[^10]
 - **The server error.** Every field error is written to its field with `setError`. The form goes back to the earliest step the invalid fields are on, and `root.server` shows the general message.[^11]
@@ -666,7 +649,7 @@ How the tests are written is covered in the Playwright guide.
 4. [Zod: Zod 4.6](https://zod.dev/blog/zod-4-6) *(doc)* — September 9, 2026. `z.iban()` and `.validate()`.
 5. [Zod: Formatting errors](https://zod.dev/error-formatting) *(doc)* — `z.flattenError`.
 6. [Next.js: How to create forms with Server Actions](https://nextjs.org/docs/app/guides/forms) *(doc)* — Validation and authorisation checks in a Server Action.
-7. [ViraStack: Mask](https://virastack.com/mask/) *(doc)* — `useViraMask`, the ready-made masks and a custom mask.
+7. [ViraStack Mask: Upgrading from v1 to v2](https://virastack.com/mask/docs/upgrade) *(doc)* — `useViraMask(form, schema)`, the returned fields, `maskResolver`, the `phone` preset and fixed parts.
 8. [React Hook Form: useFieldArray](https://react-hook-form.com/docs/usefieldarray) *(doc)* — `fields`, `append`, `remove` and `field.id`.
 9. [React Hook Form: trigger](https://react-hook-form.com/docs/useform/trigger) *(doc)* — Validating selected fields, and `shouldFocus`.
 10. [React: useTransition](https://react.dev/reference/react/useTransition) *(doc)* — Async transitions and updates after an `await`.

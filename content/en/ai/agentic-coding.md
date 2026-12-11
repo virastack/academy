@@ -1,7 +1,7 @@
 ---
 title: "Agentic coding"
 description: "The plan, code, test loop and subagents in tools like Claude Code and Cursor."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/agentic-coding"
 quiz:
   - question: "The result the agent built from the plan is not what you expected. What does the Cursor team suggest?"

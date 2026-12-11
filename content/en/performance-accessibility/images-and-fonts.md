@@ -1,7 +1,7 @@
 ---
 title: "Images and fonts"
 description: "Image size, format and font loading."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/images-and-fonts"
 quiz:
   - question: "This image is the page's LCP element. Why is `loading=\"lazy\"` a problem?"

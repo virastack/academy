@@ -1,7 +1,7 @@
 ---
 title: "Navigasyon ve prefetch"
 description: "Partial Prefetching, anında navigasyon, korunan state ve useLinkStatus."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/navigation-and-prefetching"
 quiz:
   - question: "Partial Prefetching açıkken hangisi URL verisi sayılır ve `<Suspense>` içinde okunmalıdır?"
@@ -33,7 +33,7 @@ quiz:
       - "Hydration başlığı kopyalıyor"
       - "Next.js sayfayı iki kez render ediyor"
     answer: 1
-    explanation: "Next.js ayrılan sayfayı silmez, `<Activity>` ile gizler; son üç rota saklanır. Gizli sayfa DOM'da kalır. Görünürlüğe bakan `getByRole` ve `getByLabel` sorgularını kullanın."
+    explanation: "Next.js ayrılan sayfayı silmez, `<Activity>` ile gizler; son üç rota saklanır. Gizli sayfa DOM'da kalır. Gizli elemanları varsayılan olarak dışarıda bırakan `getByRole` sorgusunu kullanın; `getByLabel` ve `locator()` gibi diğerlerine `.filter({ visible: true })` ekleyin."
 ---
 
 ## Hızlı navigasyonun üç parçası
@@ -132,7 +132,7 @@ export function SortMenu() {
 
 > [!WARNING]
 >
-> Gizlenen sayfa `display: none` ile DOM'da kalır. Uçtan uca testte `page.locator("h1")` iki başlık bulabilir. Bu rehberin proje uygulamasında tam olarak bu oldu. Görünürlüğe bakan `getByRole` ve `getByLabel` sorgularını kullanın.[^8] Playwright'ın kendisi [Playwright](/academy/playwright) rehberinde.
+> Gizlenen sayfa `display: none` ile DOM'da kalır. Uçtan uca testte `page.locator("h1")` iki başlık bulabilir. Bu rehberin proje uygulamasında tam olarak bu oldu. Gizli elemanları varsayılan olarak yalnızca `getByRole` dışarıda bırakır. `getByLabel`, `getByPlaceholder` ve `locator()` gizli elemanı da bulabilir; bunlara `.filter({ visible: true })` ekleyin.[^8] Playwright'ın kendisi [Playwright](/academy/playwright) rehberinde.
 
 ## Yavaş ağda geri bildirim
 

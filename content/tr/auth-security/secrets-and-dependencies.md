@@ -1,7 +1,7 @@
 ---
 title: "Secret ve bağımlılık güvenliği"
 description: "Anahtarı client'tan uzak tutma, .env ve npm tedarik zinciri saldırıları."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/secrets-and-dependencies"
 quiz:
   - question: "Bir API anahtarı açık bir depoya commit'lendi. OWASP'ın önerdiği sıra hangisidir?"
@@ -12,18 +12,18 @@ quiz:
       - "Dosyayı `.gitignore`'a eklemek"
     answer: 2
     explanation: "Dosyayı silmek yetmez, anahtar eski commit'lerde durur. Geçmişi yeniden yazmak diğer kopyaları düzeltmez; anahtarı iptal etmek tek kesin çözümdür. GitHub'ın push protection özelliği bilinen anahtar biçimlerini push sırasında yakalar."
-  - question: "Bu ayarla, 6 gün önce yayınlanan `next@16.4.2` kurulmak istenirse ne olur?"
+  - question: "Bu ayarla `npm install better-auth@1.7.25` çalıştırılıyor. `1.7.25` 3 gün önce yayınlandı, 7 günden eski en yeni sürüm `1.7.18`. Ne olur?"
     lang: ini
     code: |-
       # .npmrc
       min-release-age=7
     options:
       - "npm bir onay sorar"
-      - "O sürüm kurulmaz; 7 günden eski uygun sürüm (`16.4.1`) gelir"
+      - "Onun yerine `1.7.18` kurulur"
       - "Kurulur, ayar yalnızca CI'da çalışır"
-      - "Kurulum hata verip durur"
-    answer: 1
-    explanation: "Ele geçirilmiş sürümler çoğu zaman birkaç gün içinde fark edilip kaldırılır; bekleme bu süreyi kazandırır. Bekleme güvenlik yamalarını da geciktirir, gerekirse paketi `min-release-age-exclude` listesine ekleyin."
+      - "Kurulum `ETARGET` hatasıyla durur"
+    answer: 3
+    explanation: "Tam sürüm istendiğinde npm yedek aramaz. Sürüm belirtmeden `npm install better-auth` yazılsaydı `1.7.18` kurulurdu. Ele geçirilmiş sürümler çoğu zaman birkaç gün içinde fark edilip kaldırılır; bekleme bu süreyi kazandırır. Bekleme güvenlik yamalarını da geciktirir, gerekirse paketi `min-release-age-exclude` listesine ekleyin."
   - question: "Yapay zekânın uydurduğu bir paket adıyla önceden yayınlanmış sahte pakete ne denir?"
     options:
       - "Lockfile drift"
@@ -107,7 +107,7 @@ Ele geçirilmiş bir sürüm çoğu zaman topluluk tarafından fark edilip kald�
 min-release-age=7
 ```
 
-npm 11.10'dan beri bu ayar, son 7 gün içinde yayınlanan sürümleri kurulumdan çıkarır.[^7] Testte `next@16.4.2` 6 gün önce yayınlandığı için kurulmadı, yerine `16.4.1` geldi. pnpm'de aynı işi `minimumReleaseAge` yapar.[^8]
+npm 11.10'dan beri bu ayar, son 7 gün içinde yayınlanan sürümleri kurulumdan çıkarır.[^7] Testte *(npm 11.20)* sürüm belirtmeden `npm install better-auth` çalıştırıldığında son 7 günün sürümleri atlandı ve `1.7.18` kuruldu. 3 gün önce yayınlanan `better-auth@1.7.25` tam sürümüyle istendiğinde ise npm yedek aramadı; kurulum `ETARGET` hatasıyla durdu. pnpm'de aynı işi `minimumReleaseAge` yapar.[^8]
 
 > [!WARNING]
 >

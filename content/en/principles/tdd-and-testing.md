@@ -1,7 +1,7 @@
 ---
 title: "TDD and testing approaches"
 description: "The Red-Green-Refactor cycle and the Testing Trophy."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "principles/tdd-and-testing"
 quiz:
   - question: "According to Martin Fowler, what is the most common mistake in TDD?"

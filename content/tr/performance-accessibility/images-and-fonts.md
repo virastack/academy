@@ -1,7 +1,7 @@
 ---
 title: "Görsel ve font"
 description: "Görsel boyutu, format ve font yükleme."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/images-and-fonts"
 quiz:
   - question: "Bu görsel sayfanın LCP öğesi. `loading=\"lazy\"` neden sorun?"

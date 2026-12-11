@@ -1,13 +1,13 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import type { ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function ContactStep({ phone }: { phone: MaskInputProps }) {
+export function ContactStep({ phone }: { phone: MaskField }) {
   const { register } = useFormContext<ApplicationInput>();
 
   return (
@@ -28,7 +28,7 @@ export function ContactStep({ phone }: { phone: MaskInputProps }) {
           />
         )}
       </Field>
-      <Field name="phone" label="Mobile phone" description="Example: +49 30 12345678">
+      <Field name="phone" label="Mobile phone" description="Example: +493012345678">
         {(a11y) => <input {...phone} {...a11y} autoComplete="tel" className={inputClass} />}
       </Field>
     </>

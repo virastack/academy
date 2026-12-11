@@ -1,21 +1,26 @@
 ---
 title: "İlk store"
 description: "create, set, get ve store'a React dışından erişmek."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/first-store"
 quiz:
-  - question: "`setTheme(\"dark\")` çağrıldıktan sonra `user` ne olur?"
+  - question: "`setSort(\"price\")` çağrıldıktan sonra `filters` ne olur?"
     lang: ts
     code: |-
-      // state: { user: { name: "Ada", theme: "light" } }
-      setTheme: (theme) => set({ user: { theme } }),
+      type FilterState = {
+        filters: { category?: string; sort?: "price" | "name" };
+        setSort: (sort: "price" | "name") => void;
+      };
+
+      // state: { filters: { category: "audio", sort: "name" } }
+      setSort: (sort) => set({ filters: { sort } }),
     options:
-      - "TypeScript bu satırı derlemez"
-      - "`{ theme: \"dark\" }`; `name` silinir"
+      - "Hata fırlatır"
+      - "`{ sort: \"price\" }`; `category` silinir"
       - "Hiçbir şey değişmez"
-      - "`{ name: \"Ada\", theme: \"dark\" }`"
+      - "`{ category: \"audio\", sort: \"price\" }`"
     answer: 1
-    explanation: "`set` yalnızca bir seviye birleştirir. `user` nesnesi olduğu gibi değiştirildiği için `name` kaybolur. İç içe nesneyi kendiniz kopyalayın: `set((state) => ({ user: { ...state.user, theme } }))`."
+    explanation: "Alanlar opsiyonel olduğu için TypeScript itiraz etmez. Ama `set` yalnızca bir seviye birleştirir; `filters` nesnesi olduğu gibi değiştirildiği için `category` kaybolur. İç içe nesneyi kendiniz kopyalayın: `set((state) => ({ filters: { ...state.filters, sort } }))`."
   - question: "Middleware kullanılmayan bir store'da bu action ne yapar?"
     lang: ts
     code: |-
@@ -130,7 +135,7 @@ type ProfileState = {
 
 const useProfileStore = create<ProfileState>()((set) => ({
   user: { name: "Ada", theme: "light" },
-  // ❌ set({ user: { theme } }) name alanını siler
+  // ❌ set({ user: { theme } }) derlenmez; tip olmasa name alanını silerdi
   setTheme: (theme) => set((state) => ({ user: { ...state.user, theme } })),
 }));
 ```

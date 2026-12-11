@@ -21,7 +21,7 @@ const productSchema = z.object({
 
 export const applicationSchema = z.object({
   storeName: z.string().trim().min(2, "The store name must be at least 2 characters."),
-  taxNumber: z.string().regex(/^\d{9}$/, "A VAT number must be 9 digits after DE."),
+  taxNumber: z.string().regex(/^DE\d{9}$/, "A VAT number must be 9 digits after DE."),
   category: z.enum(["fashion", "electronics", "home"], { error: "Choose a category." }),
   products: z
     .array(productSchema)
@@ -29,12 +29,12 @@ export const applicationSchema = z.object({
     .max(3, "You can add at most 3 products."),
   contactName: z.string().trim().min(2, "The full name must be at least 2 characters."),
   email: z.email("Enter the email address as name@example.com."),
-  phone: z.string().regex(/^\d{8,15}$/, "Enter the phone number with its country code."),
-  // The mask stores digits only, so we prepend the country code and run the IBAN checksum.
+  phone: z.string().regex(/^\+\d{8,15}$/, "Enter the phone number with its country code."),
+  // The mask keeps the DE country code in the value, so the IBAN checksum runs on it as it is.
   iban: z
     .string()
-    .regex(/^\d{20}$/, "An IBAN must have 20 digits after DE.")
-    .refine((value) => z.iban().validate(`DE${value}`), "The IBAN is invalid; check the number."),
+    .regex(/^DE\d{20}$/, "An IBAN must have 20 digits after DE.")
+    .refine((value) => z.iban().validate(value), "The IBAN is invalid; check the number."),
   acceptTerms: z.boolean().refine((value) => value, "Accept the terms to continue."),
 });
 

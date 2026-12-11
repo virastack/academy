@@ -1,7 +1,7 @@
 ---
 title: "Web nasıl çalışır"
 description: "Tarayıcı, HTTP istek/yanıt ve DevTools."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/how-the-web-works"
 quiz:
   - question: "Bu adres açıldığında URL'nin hangi parçası server'a hiç gönderilmez?"

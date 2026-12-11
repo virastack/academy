@@ -15,8 +15,6 @@ npm run dev
 
 Open http://localhost:3000.
 
-> Installing with the `package-lock.json` in this folder works on npm 10 too. Setting the project up from scratch, `@hookform/resolvers` 6.0.0 can give an `ERESOLVE` error on npm 10; use the npm 11 that ships with Node.js 24, or pnpm.
-
 ## The checks
 
 ```bash

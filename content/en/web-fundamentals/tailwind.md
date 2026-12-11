@@ -1,7 +1,7 @@
 ---
 title: "Tailwind"
 description: "Styling and responsive layout with utility classes."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/tailwind"
 quiz:
   - question: "How does the text look on a 375px-wide phone?"

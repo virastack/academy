@@ -1,7 +1,7 @@
 ---
 title: "Kullanıcı etkileşimi"
 description: "userEvent, arama kutusu ve kupon formu."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/user-interaction"
 quiz:
   - question: "İşlemden sonra input'un değeri nedir?"

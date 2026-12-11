@@ -1,7 +1,7 @@
 ---
 title: "Utility types"
 description: "Deriving types with keyof, typeof, Partial, Pick, Omit and Record."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/utility-types"
 quiz:
   - question: "Which call is a compile error?"

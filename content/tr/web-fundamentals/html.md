@@ -1,7 +1,7 @@
 ---
 title: "HTML"
 description: "Anlamlı etiketler ve sayfa yapısı."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/html"
 quiz:
   - question: "Sayfadaki bir menüyü açan kontrol için en doğru eleman hangisi?"

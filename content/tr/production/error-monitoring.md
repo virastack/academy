@@ -1,7 +1,7 @@
 ---
 title: "Hata izleme"
 description: "onRequestError, hata kodu, Sentry ve işe yarar uyarılar."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/error-monitoring"
 quiz:
   - question: "Production'da bir Server Component hata fırlattı. Kullanıcı `error.tsx`'te ne görür?"
@@ -12,7 +12,7 @@ quiz:
       - "Yalnızca HTTP 500 kodu"
     answer: 0
     explanation: "Sunucudaki hata tarayıcıya ayrıntısız gider; asıl mesaj hassas bilgi sızdırmasın diye gizlenir. `digest`'i kullanıcıya gösterirseniz destek ekibi loglarda aynı hatayı bulur."
-  - question: "Dersin projesinde bu daraltma neden yetersiz kaldı?"
+  - question: "Bu `app/error.tsx`'te Server Component'ten gelen hatanın `digest`'i neden hep `undefined` çıkar?"
     lang: tsx
     code: |-
       export default function Error({ error }: { error: unknown }) {
@@ -21,11 +21,11 @@ quiz:
       }
     options:
       - "`error` prop'u her zaman `string`'dir"
-      - "Suspense içinde fırlatılan sunucu hatası `message`, `stack` ve `digest` taşıyan ama `instanceof Error`'dan geçmeyen bir nesne olarak geldi"
-      - "`instanceof` TypeScript'te çalışmaz"
+      - "Dosyada `Error` adı bileşenin kendisini gösterir; `instanceof` global `Error` sınıfına değil bu fonksiyona bakar"
+      - "Server Component hataları `Error` örneği olarak gelmez"
       - "`digest` yalnızca client hatalarında olur"
     answer: 1
-    explanation: "Next.js 16'da `error` `unknown`'dır. `instanceof Error` yerine alanın varlığını ve tipini kontrol edin: `\"digest\" in error && typeof error.digest === \"string\"`."
+    explanation: "Next.js dokümanına göre Server Component hataları `Error` örneği olarak gelir. Bileşene `ErrorPage` gibi başka bir ad verin ya da alanın varlığını ve tipini kontrol edin: `\"digest\" in error && typeof error.digest === \"string\"`."
   - question: "Hangi durum bir uyarı (alert) bildirimine en çok değer?"
     options:
       - "Bilinen bir hatanın her yeni tekrarı"
@@ -93,7 +93,7 @@ Next.js 16'da `error` prop'unun tipi `unknown`'dır; okumadan önce daraltmanız
 
 > [!WARNING]
 >
-> `error instanceof Error` ile daraltmayın. Bu rehberin projesinde Suspense içinde fırlatılan bir sunucu hatası tarayıcıya `message`, `stack` ve `digest` alanları olan ama `instanceof Error` kontrolünden **geçmeyen** bir nesne olarak ulaştı. Yukarıdaki gibi alanın varlığını ve tipini kontrol edin.
+> Doküman, Server Component hatalarının `Error` örneği olarak geldiğini ve `instanceof Error` ile daraltılabileceğini söyler.[^1] Ama bileşen dokümandaki gibi `Error` adıyla tanımlanırsa dosyanın içindeki `Error` artık global sınıf değil, **bileşenin kendisidir**. `next@16.4.6` ile production build'de Suspense içinde fırlatılan hata gerçek bir `Error` örneğiydi; yine de `Error` adlı bileşende `error instanceof Error` `false` döndü. Bileşene başka bir ad verin *(`ErrorPage`)* ya da yukarıdaki gibi alanın varlığını ve tipini kontrol edin.
 
 `global-error.tsx` kök layout'taki hataları yakalar. Kök layout'un yerine geçtiği için kendi `<html>` ve `<body>` etiketlerini çizmek zorundadır ve global stilleriniz burada yüklü değildir.[^1]
 

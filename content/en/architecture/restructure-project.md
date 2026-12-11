@@ -1,7 +1,7 @@
 ---
 title: "Restructuring a project"
 description: "Moving a messy e-commerce project to a feature-based structure."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/restructure-project"
 ---
 
@@ -24,7 +24,7 @@ The starter and the solution are on GitHub: [examples/architecture/restructure-p
 
 > [!NOTE]
 >
-> The project was written with `next@16.4.2`, `eslint@9.39.5` and `@playwright/test@1.64.1`. The tests were run in Chromium against a production build.
+> The project was written with `next@16.4.6`, `eslint@9.39.5` and `@playwright/test@1.64.1`. The tests were run in Chromium against a production build.
 
 ## Step 1: Run the test first
 

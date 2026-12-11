@@ -1,7 +1,7 @@
 ---
 title: "Debugging"
 description: "screen.debug, the common errors and coverage."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/debugging"
 quiz:
   - question: "What is this error most likely telling you?"

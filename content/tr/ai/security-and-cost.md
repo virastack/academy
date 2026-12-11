@@ -1,7 +1,7 @@
 ---
 title: "Güvenlik ve maliyet"
 description: "Prompt injection, API anahtarı koruma, rate limit ve token maliyeti."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/security-and-cost"
 quiz:
   - question: "Model çıktısındaki bu Markdown varsayılan ayarlı `react-markdown` ile render edilirse ne olur?"
@@ -44,7 +44,7 @@ AI özelliği olan bir uygulamada iki şey sizi yakar: saldırgan modeli yönlen
 
 > [!NOTE]
 >
-> Bu rehberdeki kodlar `ai@7.0.140`, `next@16.4.1` ve `react-markdown@10.1.0` ile Node 22'de çalıştırıldı. Fiyatlar 15 Ekim 2026 itibarıyla Anthropic fiyat sayfasından alındı. Fiyatlar değişir, kodunuza gömmeden önce sayfaya bakın.[^1]
+> Bu rehberdeki kodlar `ai@7.0.173`, `next@16.4.6` ve `react-markdown@10.1.0` ile Node 22'de çalıştırıldı. Fiyatlar 17 Kasım 2026 itibarıyla Anthropic fiyat sayfasından alındı. Fiyatlar değişir, kodunuza gömmeden önce sayfaya bakın.[^1]
 
 ## Prompt injection
 
@@ -267,7 +267,7 @@ Anthropic'in limitleri dakikadaki istek (RPM), girdi token'ı (ITPM) ve çıktı
 - Çoğu modelde ITPM'e yalnızca önbellekten okunmayan girdi sayılır (`cache_read_input_tokens` sayılmaz). Prompt caching hem faturayı hem de limit baskısını düşürür.
 - OTPM gerçek çıktıyı sayar. `max_tokens` değeri OTPM'i etkilemez.
 
-Harcama limitine takılma durumu farklı. Bu `429` (`enforced_spend_limit_reached`) `retry-after` taşımaz ve yeniden denemek işe yaramaz.[^15]
+Harcama limitine takılma durumu farklı. Kademenizin aylık harcama tavanı dolunca gelen `429` (`enforced_spend_limit_reached`) `retry-after` taşımaz ve yeniden denemek işe yaramaz. Konsolda kendi belirlediğiniz limit dolunca ise istekler HTTP `400` ve `invalid_request_error` ile reddedilir.[^15]
 
 AI SDK `429` gibi geçici hatalarda otomatik yeniden dener. `maxRetries` varsayılanı 2. Bu, sahte bir modelle denendi:
 
@@ -283,14 +283,15 @@ Yani varsayılanda bir kullanıcı isteği en fazla üç sağlayıcı çağrıs�
 
 ### Neye ödüyorsunuz
 
-Ücret üç kalemden oluşur: girdi token'ı, çıktı token'ı ve önbellek işlemleri. Çıktı genelde girdiden birkaç kat pahalı. Anthropic fiyat sayfasından 15 Ekim 2026 itibarıyla alınan 1 milyon token fiyatları:[^1]
+Ücret üç kalemden oluşur: girdi token'ı, çıktı token'ı ve önbellek işlemleri. Çıktı genelde girdiden birkaç kat pahalı. Anthropic fiyat sayfasından 17 Kasım 2026 itibarıyla alınan 1 milyon token fiyatları:[^1]
 
 | Model | Girdi | Çıktı | Önbellekten okuma |
 | --- | --- | --- | --- |
-| Haiku 5.5 | $0,10 | $0,50 | |
+| Haiku 5.5 | $0,10 | $0,50 | $0,01 |
 | Sonnet 5.5 | $2 | $10 | $0,10 |
 | Opus 5.5 | $4 | $20 | $0,20 |
-| Fable 5.1 / Mythos 5.1 | $10 | $50 | |
+| Fable 5.2 / Mythos 5.2 | $8 | $40 | $0,20 |
+| Fable 5.1 / Mythos 5.1 | $10 | $50 | $0,25 |
 
 Haiku 5.5 fiyatı 100 bin token ve altındaki istemler için. Daha uzun istemlerde girdi $0,50, çıktı $2,50 oluyor. Batch API'de fiyatlar %50 düşüyor.[^1]
 
@@ -364,9 +365,9 @@ Girdi tarafında da sınır koyun. Mesaj sayısını ve toplam karakteri route't
 
 Tekrar eden uzun girdileri (sistem istemi, araç listesi, doküman) önbelleğe alabilirsiniz. Anthropic'e göre:[^16]
 
-- Önbelleğe alınabilecek en kısa girdi, Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.1 ve Mythos 5.1 için 512 token.
+- Önbelleğe alınabilecek en kısa girdi, Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, Mythos 5.2, Fable 5.1 ve Mythos 5.1 için 512 token.
 - Varsayılan süre 5 dakika, isteğe bağlı 1 saat.
-- Önbellek isabeti temel girdi fiyatının 0,1 katı. Opus 5.5 ve Sonnet 5.5'te 0,05 katı.
+- Önbellek isabeti temel girdi fiyatının 0,1 katı. Opus 5.5 ve Sonnet 5.5'te 0,05 katı, Fable ve Mythos 5.1 ile 5.2'de 0,025 katı.
 - Yazma 5 dakikalıkta 1,25 kat, 1 saatlikte 2 kat.
 - Araçlarda, sistem isteminde ya da mesajlarda yaptığınız değişiklik, sonraki seviyelerin önbelleğini geçersiz kılar.
 
@@ -413,7 +414,7 @@ Vercel AI Gateway kullanıyorsanız bütçeleri ekip, proje, API anahtarı ve ku
 
 > [!TIP]
 >
-> Sağlayıcı panelinde de harcama limiti tanımlayın. Kodunuzdaki sınırlar çalışmasa bile fatura bir tavanda kalır. Ama bu limit dolunca `429` gelir ve uygulamanız durur. Alarmı limitin altına kurun.
+> Sağlayıcı panelinde de harcama limiti tanımlayın. Kodunuzdaki sınırlar çalışmasa bile fatura bir tavanda kalır. Ama Anthropic'te bu limit dolunca istekler HTTP `400` ile reddedilir ve uygulamanız durur.[^15] Alarmı limitin altına kurun.
 
 ## Kendin dene
 

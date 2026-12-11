@@ -1,7 +1,7 @@
 ---
 title: "Component-driven ve Atomic Design"
 description: "Arayüzü alttan yukarı kurmak ve ortak UI parçalarını sınıflandırmak."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/component-driven-and-atomic-design"
 quiz:
   - question: "Atomic Design'da etiket, input ve butondan oluşan bir arama formu hangi aşamadadır?"

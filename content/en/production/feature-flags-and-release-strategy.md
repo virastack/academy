@@ -1,7 +1,7 @@
 ---
 title: "Feature flags and release strategy"
 description: "The Flags SDK, a percentage rollout, canary and blue-green."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/feature-flags-and-release-strategy"
 quiz:
   - question: "What is wrong with turning a feature on for 10% of users with this line?"

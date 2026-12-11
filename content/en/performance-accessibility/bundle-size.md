@@ -1,7 +1,7 @@
 ---
 title: "Bundle size"
 description: "Shrinking the bundle and seeing what gets loaded."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/bundle-size"
 quiz:
   - question: "Why does tree shaking need ES modules (`import`/`export`) rather than `require()`?"

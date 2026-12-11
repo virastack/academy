@@ -1,7 +1,7 @@
 ---
 title: "OAuth and OIDC flows"
 description: "The authorization code flow and PKCE, access and ID tokens, and how 'Sign in with Google' works."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/oauth-and-oidc"
 quiz:
   - question: "In a flow with PKCE, why can an attacker who intercepts the authorization code not exchange it for a token?"

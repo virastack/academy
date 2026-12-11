@@ -1,7 +1,7 @@
 ---
 title: "Tool calling ve structured output"
 description: "Modelin fonksiyon çağırması, Zod şemasıyla yapılandırılmış çıktı ve kullanıcı onayı."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/tool-calling-and-structured-output"
 quiz:
   - question: "Araç kullanan bir route'ta `stopWhen` verilmezse ne olur?"
@@ -39,7 +39,7 @@ Model yalnızca metin üretmez. İki şey daha yapabilir: bir fonksiyonu çağı
 
 > [!NOTE]
 >
-> Bu rehberdeki kodlar `ai@7.0.140` ve `@ai-sdk/react@4.0.143` ile çalıştırıldı. Route, `useChat` ve akış kurulumu için önce [AI SDK ve Streaming Sohbet](/academy/ai/ai-sdk-and-streaming-chat) rehberine bakın. Örnekler bir e-ticaret sipariş asistanı üzerinden gider.
+> Bu rehberdeki kodlar `ai@7.0.173` ve `@ai-sdk/react@4.0.177` ile çalıştırıldı. Route, `useChat` ve akış kurulumu için önce [AI SDK ve Streaming Sohbet](/academy/ai/ai-sdk-and-streaming-chat) rehberine bakın. Örnekler bir e-ticaret sipariş asistanı üzerinden gider.
 
 Araçlar `execute` fonksiyonunun olup olmamasına ve onay gerekip gerekmediğine göre üçe ayrılır:
 
@@ -134,7 +134,7 @@ Bir adım (step), modelin bir kez üretmesi ve çağırdığı yerel araçların
 
 > [!WARNING]
 >
-> `execute` içinde fırlattığınız hatanın mesajı modele olduğu gibi gider (`Error: ...`). Arayüze ise varsayılan olarak yalnızca `An error occurred.` gider ve bunu `toUIMessageStream({ onError })` ile değiştirebilirsiniz.[^2] Yani arayüzün maskelenmesi modele sızmayı engellemez. Hatayı loglayıp genel bir mesajla yeniden fırlatın:
+> `execute` içinde fırlattığınız hatanın mesajı modele olduğu gibi gider (`Error: ...`). Client da varsayılan olarak aynı metni alır, yani mesaj tarayıcıya kadar ulaşır.[^2] `toUIMessageStream`'e `onError` vermek ya da `redactToolErrors: true` yalnızca client'a giden metni değiştirir, modele gideni değil.[^2] Hatayı loglayıp genel bir mesajla yeniden fırlatın:
 
 ```ts
 execute: async ({ orderId }) => {
@@ -445,13 +445,13 @@ Model seçerken araç çağırma doğruluğunu Berkeley Function Calling Leaderb
 
 1. `getOrderStatus` aracını ekleyin ve önce `stopWhen` vermeden deneyin: araç çalışır ama yanıt metni boş kalır. Sonra `stopWhen: isStepCount(5)` ekleyip farkı görün.
 2. `cancelOrder` için `toolApproval` ekleyin, `sendAutomaticallyWhen`'i bilerek çıkarıp onaydan sonra akışın neden durduğunu gözlemleyin. Sonra geri ekleyin.
-3. `execute` içinden bir hata fırlatın ve arayüzde neyin göründüğüne bakın. Sonra hatayı loglayıp genel mesajla yeniden fırlatın.
+3. `execute` içinden bir hata fırlatın ve Ağ sekmesinde `errorText` alanında neyin geldiğine bakın. Sonra hatayı loglayıp genel mesajla yeniden fırlatın.
 4. Serbest metinden form alanlarını çıkaran bir `Output.object` yazın. Şemaya uymayan bir çıktıyı bilerek üretip `NoObjectGeneratedError`'ı yakalayın ve `error.text`'i loglayın.
 
 ## Kaynaklar
 
 1. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — `tool()`, `inputSchema`, `stopWhen`, hata davranışı ve `toolApproval`.
-2. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — `useChat`'te araç parçaları ve durumları, `addToolOutput`, onay arayüzü ve `sendAutomaticallyWhen`.
+2. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — `useChat`'te araç parçaları ve durumları, `addToolOutput`, onay arayüzü, `sendAutomaticallyWhen`, araç hata metni ve `redactToolErrors`.
 3. [Matt Pocock (AI Hero): Tool Calls with Vercel AI SDK](https://www.aihero.dev/tool-calls-with-vercel-ai-sdk) *(article)* — `tool()`, `description` ve `steps` ile hata ayıklama. Sayfa 7 Ocak 2025'te güncellenmiş.
 4. [AI SDK: Generating Structured Data](https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data) *(doc)* — `Output.object`, `Output.array`, `Output.choice`, akış ve hata türleri.
 5. [Matt Pocock (AI Hero): Structured Outputs with Vercel AI SDK](https://www.aihero.dev/structured-outputs-with-vercel-ai-sdk) *(article)* — Zod şeması ve `describe` ile alan ipuçları. Sayfa 5 Ocak 2025'te güncellenmiş.

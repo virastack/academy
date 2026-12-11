@@ -1,7 +1,7 @@
 ---
 title: "Server Actions"
 description: "Form ve mutation, useActionState, cache'i güncelleme ve güvenlik."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/server-actions"
 quiz:
   - question: "Bir Server Action'ı yalnızca admin sayfasındaki formda kullanıyorsunuz. Hangisi doğru?"

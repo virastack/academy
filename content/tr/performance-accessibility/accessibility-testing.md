@@ -1,7 +1,7 @@
 ---
 title: "Erişilebilirlik testi"
 description: "Otomatik tarama ve ekran okuyucuyla elle kontrol."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/accessibility-testing"
 quiz:
   - question: "axe taraması hiçbir ihlal bulmadı. Hangisi doğru?"

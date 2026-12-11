@@ -1,17 +1,17 @@
 ---
 title: "Showing errors and accessibility"
 description: "Attaching the error to the field, focus and timing."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/errors-and-accessibility"
 quiz:
-  - question: "Why should `role=\"alert\"` not be added to every field's error message?"
+  - question: "The form has an error summary at the top that takes focus on submit. Why are the field messages not given `role=\"alert\"` as well?"
     options:
       - "It clashes with `aria-invalid`"
       - "Screen readers do not support `role=\"alert\"`"
       - "`role=\"alert\"` only works on a `<div>`"
-      - "A message is read the moment it appears; in a form with many fields, ten messages are read at once on submit"
+      - "The summary is read when focus moves to it; if the messages were alerts too, they would all be read at once on submit"
     answer: 3
-    explanation: "For field messages `aria-describedby` is enough: the message is tied to the field and read when the field gets focus. Keep `role=\"alert\"` for single messages such as the form's general error."
+    explanation: "The summary already announces the errors, and the field messages are read through `aria-describedby` when the field gets focus. Without a summary it is the other way round: the React Hook Form documentation recommends `role=\"alert\"` on the field messages so each one is announced when it appears."
   - question: "The user leaves a field and clicks \"Submit\" at once; `blur` shows the error and the click misses. What is the fix?"
     options:
       - "Turn validation off entirely"
@@ -45,7 +45,7 @@ An accessible error is made of four parts:[^3][^4]
 
 ## Attaching it to the field
 
-The [!react-hook-form] documentation recommends using `aria-invalid` and the message together. A screen reader then reads the field as: "Name, edit text, invalid entry, A name is required."[^3]
+The [!react-hook-form] documentation recommends using `aria-invalid` and `aria-describedby` together: the first says the value was rejected, the second ties the description and the error to the field. Both are read when the field gets focus.[^3]
 
 ```tsx
 <label htmlFor="email">Email</label>
@@ -64,7 +64,7 @@ When the field also has a description *(an example format, a rule)*, `aria-descr
 
 > [!TIP]
 >
-> The React Hook Form documentation also adds `role="alert"` to the messages. That makes a message read out **the moment it appears**. In a form with many fields, ten messages are read at once on submit. For field messages `aria-describedby` is enough; leave `role="alert"` for single messages such as the form's general error.[^3][^4]
+> `role="alert"` has a message read out **the moment it appears**. The React Hook Form documentation ties the rule to the error summary: with a summary, focus moves to it and it is read, so the field messages need no `role="alert"`. Without a summary, add `role="alert"` to the field messages so each one is announced when it appears. Ten alerts read at once on submit are one more reason to use a summary in long forms. The `Field` below puts no `role="alert"` on its message, because this lesson pairs it with an error summary that takes focus on submit.[^3]
 
 ## A Field component
 
@@ -240,7 +240,7 @@ Write a separate message per rule: empty, too short, too long and the wrong form
 
 1. [W3C: Understanding SC 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) *(doc)* — Identifying the field in error and describing the error in text.
 2. [W3C: Understanding SC 3.3.3 Error Suggestion](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) *(doc)* — Offering a suggestion for the correction.
-3. [React Hook Form: Advanced Usage](https://react-hook-form.com/advanced-usage#AccessibilityA11y) *(doc)* — Accessible validation with `aria-invalid` and the message.
+3. [React Hook Form: Accessibility](https://react-hook-form.com/advanced-usage/accessibility) *(doc)* — `aria-invalid`, `aria-describedby`, the error summary and where `role="alert"` belongs.
 4. [W3C: User Notification](https://www.w3.org/WAI/tutorials/forms/notifications/) *(doc)* — The error list, `aria-describedby`, focus, the page title and live regions.
 5. [React Hook Form: useForm](https://react-hook-form.com/docs/useform) *(doc)* — `mode: "onTouched"` and `shouldFocusError`.
 6. [React Hook Form: getFieldState](https://react-hook-form.com/docs/useform/getfieldstate) *(doc)* — Reading a field's state together with `useFormState`.

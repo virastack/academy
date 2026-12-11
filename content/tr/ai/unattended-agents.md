@@ -1,7 +1,7 @@
 ---
 title: "Gözetimsiz agent"
 description: "Bulutta ve arka planda çalışan agent'lar, GitHub'da @claude ile iş verme, otomatik PR incelemesi ve sonucu doğrulama."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/unattended-agents"
 quiz:
   - question: "Yerel commit'lerinizi push etmeden `claude --cloud` ile bir iş başlatırsanız ne olur?"

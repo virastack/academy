@@ -1,13 +1,13 @@
 "use client";
 
 import { useFieldArray, useFormContext, useFormState } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import { categories, type ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function StoreStep({ taxNumber }: { taxNumber: MaskInputProps }) {
+export function StoreStep({ taxNumber }: { taxNumber: MaskField }) {
   const { register, control } = useFormContext<ApplicationInput>();
   const { fields, append, remove } = useFieldArray({ control, name: "products" });
   const { errors } = useFormState({ control, name: "products" });

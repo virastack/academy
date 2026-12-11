@@ -1,7 +1,7 @@
 ---
 title: "Mock"
 description: "vi.fn, vi.mock ve MSW ile API mock'u."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/mock"
 quiz:
   - question: "Bu mock neden çalışmaz?"
@@ -17,17 +17,17 @@ quiz:
       - "`trackEvent` export edilmemiş"
     answer: 0
     explanation: "`vi.mock` import'lardan önce çalışır. Bu yüzden fabrika fonksiyonunda dosyadaki diğer değişkenleri kullanamazsınız; çağrıyı en üst seviyede yazın."
-  - question: "Bu satır testte neden başarısız olur?"
+  - question: "Dersteki kurulumla (`environment: \"jsdom\"`, handler'lar `https://api.shop.test` için, `onUnhandledFrame: \"error\"`) bu satır testte neden başarısız olur?"
     lang: ts
     code: |-
       await fetch("/products");
     options:
-      - "Handler `GET` için tanımlı değil"
       - "`fetch` jsdom'da yoktur"
-      - "MSW göreli URL'leri engeller"
-      - "Node ortamında göreli URL çözümlenemez; tam URL kullanın"
+      - "MSW göreli URL'leri hiçbir zaman yakalayamaz"
+      - "jsdom göreli URL'yi çözümleyemez ve `Failed to parse URL` hatası verir"
+      - "İstek `http://localhost:3000/products`'a gider ve hiçbir handler'a uymaz"
     answer: 3
-    explanation: "Testte `fetch`'e tam URL verin (`https://api.shop.test/products`). Göreli URL test ortamına göre `Failed to parse URL` hatası verebilir."
+    explanation: "jsdom'da göreli URL sayfanın adresine göre çözümlenir; Vitest bu adresi `http://localhost:3000/` kabul eder. Handler başka bir adres için tanımlı olduğundan MSW isteği eşleşmeyen istek olarak reddeder. Uygulama kodunda ve handler'da aynı tam URL'yi kullanın."
   - question: "`ProductCard` testinde hangisi mock'lanmalıdır?"
     options:
       - "Kartın içinde kullanılan kendi `PriceTag` component'iniz"
@@ -184,7 +184,7 @@ export async function fetchProducts(): Promise<Product[]> {
 
 > [!WARNING]
 >
-> Testte `fetch("/products")` gibi göreli URL kullanmayın. Node ortamında göreli URL çözümlenemez ve istek başarısız olur. Tam URL kullanın.
+> Testte `fetch("/products")` gibi göreli URL kullanmayın. `vitest@5.1`, jsdom ve MSW 3 ile yapılan denemede istek Vitest'in jsdom için verdiği varsayılan adrese göre `http://localhost:3000/products` olarak çözümlendi. Handler `https://api.shop.test` için tanımlı olduğundan hiçbirine uymadı ve MSW `intercepted a request without a matching request handler` hatası verdi. `environment: "node"`'da ise göreli URL hiç çözümlenemez. Uygulama kodunda ve handler'da aynı tam URL'yi kullanın.
 
 Paketi kurun:[^8]
 

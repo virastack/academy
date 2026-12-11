@@ -1,7 +1,7 @@
 ---
 title: "Auth and fixtures"
 description: "Writing fixtures, storageState, roles and isolation."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/auth-and-fixtures"
 quiz:
   - question: "Why does the `toHaveURL` line before `storageState` matter?"

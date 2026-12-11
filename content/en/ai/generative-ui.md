@@ -1,7 +1,7 @@
 ---
 title: "Generative UI"
 description: "Showing a tool result as a component, with its loading and error states."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/generative-ui"
 quiz:
   - question: "In this lesson's generative UI approach, what does the model produce?"
@@ -38,7 +38,7 @@ In generative UI the model does not produce interface code. It calls a tool, and
 
 > [!NOTE]
 >
-> The code in this guide was run with `ai@7.0.140` and `@ai-sdk/react@4.0.143`; the components were rendered in jsdom with React 19.3. For the tool definition, `stopWhen` and the approval flow, read [Tool calling and structured output](/academy/ai/tool-calling-and-structured-output), and for `useChat` and the route setup read [The AI SDK and streaming chat](/academy/ai/ai-sdk-and-streaming-chat). The `streamUI` and `createStreamableUI` from older tutorials belong to the AI SDK RSC package. The docs mark that package as experimental and recommend AI SDK UI for production.[^3]
+> The code in this guide was run with `ai@7.0.173` and `@ai-sdk/react@4.0.177`; the components were rendered in jsdom with React 19.3. For the tool definition, `stopWhen` and the approval flow, read [Tool calling and structured output](/academy/ai/tool-calling-and-structured-output), and for `useChat` and the route setup read [The AI SDK and streaming chat](/academy/ai/ai-sdk-and-streaming-chat). The `streamUI` and `createStreamableUI` from older tutorials belong to the AI SDK RSC package. The docs mark that package as experimental and recommend AI SDK UI for production.[^3]
 
 ## A tool's journey to the UI
 
@@ -269,16 +269,16 @@ return messages.map((message, index) => (
 | An unrecognized tool | The client does not know this tool | The fallback card in the `default` branch |
 | The stream was cut off mid-way | `stop()` | The `live` flag |
 
-- **`output-error`:** the docs show `part.errorText`.[^1] Without an `onError` on `toUIMessageStream` that text is `An error occurred.`; with one, it is your text.[^4] When the input does not match the schema, `part.input` is the model's raw, invalid input and its type cannot be trusted. Don't pass it to the component.
+- **`output-error`:** the docs show `part.errorText`.[^1] By default the client gets the same error text the model got: the message of the error `execute` threw (`Error: ...`) arrives in `part.errorText` as it is. If you pass `onError` to `toUIMessageStream`, `redactToolErrors` is on by default and your text arrives instead. Without `onError`, `redactToolErrors: true` sends a fixed text: `An error occurred.`[^4] When the input does not match the schema, `part.input` is the model's raw, invalid input and its type cannot be trusted. Don't pass it to the component.
 - **A component crash:** if a persisted output is not the shape the component expects (a `status` value that is no longer in the enum, say), `STATUS[status].toUpperCase()` throws. Without `ToolBoundary` that error takes the whole chat down. With the boundary, only that card becomes "This result cannot be shown." and the message's text stays visible.
 
 > [!DONT]
 >
-> Show the raw error text or the error object to the user. Messages coming from `execute` can carry internal information about the server.
+> Show the raw error text or the error object to the user. A fixed message on the card is not enough either: `part.errorText` still reaches the client in the stream and can be read in the browser's Network tab. That text can carry internal details such as host names or file paths.[^4]
 
 > [!DO]
 >
-> Write a fixed, understandable message per tool ("The order details could not be fetched.") and log the detail on the server.
+> Catch the error inside `execute`, log the detail on the server and rethrow it with a safe message *(see [Tool calling and structured output](/academy/ai/tool-calling-and-structured-output))*. For input that does not match the schema, `execute` never runs, and the error text carries the input the model generated and the schema messages. To hide that too, set `redactToolErrors: true`. Because the redacted text differs from what the model saw, some models can reject the next request; the docs list the options for that.[^4]
 
 ## Persisted messages
 
@@ -319,7 +319,7 @@ The two safeguards complement each other: `validateUIMessages` catches a schema 
 1. [AI SDK: Generative User Interfaces](https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces) *(doc)* — Passing the tool result to a component as props, and rendering `tool-<name>` parts.
 2. [Builder.io: Designing generative UI in an agent-native world](https://www.builder.io/blog/designing-generative-ui-in-an-agent-native-world) *(article)* — Mapping tool calls to components you already have, and the cost of generating code on every request (May 26, 2026).
 3. [AI SDK: RSC Overview](https://ai-sdk.dev/docs/ai-sdk-rsc/overview) *(doc)* — AI SDK RSC's experimental status and the recommendation of AI SDK UI.
-4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Tool part states, the partial input stream and masking the error message.
+4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Tool part states, the partial input stream, the tool error text sent to the client and `redactToolErrors`.
 5. [Cloudscape Design System: Generative AI loading states](https://cloudscape.design/patterns/genai/genai-loading-states/) *(doc)* — The processing and streaming stages, the loading indicator, waits under 1 second and accessibility.
 6. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — An async generator `execute` for preliminary results.
 7. [AI SDK: Chatbot Message Persistence](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence) *(doc)* — Persisting messages, the `messages` option and `validateUIMessages`.

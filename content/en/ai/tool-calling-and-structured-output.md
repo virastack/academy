@@ -1,7 +1,7 @@
 ---
 title: "Tool calling and structured output"
 description: "The model calling a function, structured output with a Zod schema, and user approval."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/tool-calling-and-structured-output"
 quiz:
   - question: "What happens in a route that uses tools if you do not set `stopWhen`?"
@@ -39,7 +39,7 @@ A model does more than produce text. It can do two other things: ask for a funct
 
 > [!NOTE]
 >
-> The code in this guide was run with `ai@7.0.140` and `@ai-sdk/react@4.0.143`. For the route, `useChat` and the streaming setup, read [The AI SDK and streaming chat](/academy/ai/ai-sdk-and-streaming-chat) first. The examples run on an e-commerce order assistant.
+> The code in this guide was run with `ai@7.0.173` and `@ai-sdk/react@4.0.177`. For the route, `useChat` and the streaming setup, read [The AI SDK and streaming chat](/academy/ai/ai-sdk-and-streaming-chat) first. The examples run on an e-commerce order assistant.
 
 Tools fall into three groups, by whether they have an `execute` function and whether they need approval:
 
@@ -134,7 +134,7 @@ In the UI, `tool-error` appears as the `output-error` state. The detail is in th
 
 > [!WARNING]
 >
-> The message of an error you throw inside `execute` goes to the model as it is (`Error: ...`). The UI, on the other hand, gets only `An error occurred.` by default, and you can change that with `toUIMessageStream({ onError })`.[^2] So masking it in the UI does not stop it leaking to the model. Log the error and rethrow it with a generic message:
+> The message of an error you throw inside `execute` goes to the model as it is (`Error: ...`). By default the client gets the same text, so the message reaches the browser.[^2] Passing `onError` to `toUIMessageStream` or setting `redactToolErrors: true` changes only the text sent to the client, not the one sent to the model.[^2] Log the error and rethrow it with a generic message:
 
 ```ts
 execute: async ({ orderId }) => {
@@ -445,13 +445,13 @@ When you choose a model, you can compare tool-calling accuracy on the Berkeley F
 
 1. Add the `getOrderStatus` tool and try it first without `stopWhen`: the tool runs but the response text stays empty. Then add `stopWhen: isStepCount(5)` and see the difference.
 2. Add `toolApproval` for `cancelOrder`, deliberately remove `sendAutomaticallyWhen` and watch why the stream stops after the approval. Then put it back.
-3. Throw an error from inside `execute` and look at what appears in the UI. Then log the error and rethrow it with a generic message.
+3. Throw an error from inside `execute` and look at what arrives in the `errorText` field in the Network tab. Then log the error and rethrow it with a generic message.
 4. Write an `Output.object` that extracts form fields from free text. Produce output that does not match the schema on purpose, catch the `NoObjectGeneratedError` and log `error.text`.
 
 ## Sources
 
 1. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — `tool()`, `inputSchema`, `stopWhen`, error behaviour and `toolApproval`.
-2. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Tool parts and their states in `useChat`, `addToolOutput`, the approval UI and `sendAutomaticallyWhen`.
+2. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Tool parts and their states in `useChat`, `addToolOutput`, the approval UI, `sendAutomaticallyWhen`, the tool error text and `redactToolErrors`.
 3. [Matt Pocock (AI Hero): Tool Calls with Vercel AI SDK](https://www.aihero.dev/tool-calls-with-vercel-ai-sdk) *(article)* — `tool()`, `description` and debugging with `steps`. The page was updated on January 7, 2025.
 4. [AI SDK: Generating Structured Data](https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data) *(doc)* — `Output.object`, `Output.array`, `Output.choice`, streaming and the error types.
 5. [Matt Pocock (AI Hero): Structured Outputs with Vercel AI SDK](https://www.aihero.dev/structured-outputs-with-vercel-ai-sdk) *(article)* — A Zod schema and field hints with `describe`. The page was updated on January 5, 2025.

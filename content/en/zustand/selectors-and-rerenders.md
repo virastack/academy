@@ -1,7 +1,7 @@
 ---
 title: "Selectors and re-renders"
 description: "Atomic selectors, useShallow and custom hooks."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/selectors-and-rerenders"
 quiz:
   - question: "What does this code do in Zustand v5?"

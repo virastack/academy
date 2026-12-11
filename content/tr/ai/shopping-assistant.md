@@ -1,7 +1,7 @@
 ---
 title: "AI alışveriş asistanı"
 description: "Araç çağırma, kullanıcı onayı, prompt injection koruması ve rate limit ile çalışan bir alışveriş asistanı."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/shopping-assistant"
 ---
 
@@ -37,13 +37,14 @@ Başlangıç klasöründeki `CLAUDE.md` kuralları agent'a zaten söylüyor. `da
 src/lib/tools.ts içindeki createTools'u yaz.
 searchProducts: query, maxPrice ve category alsın, src/lib/products.ts'teki findProducts'ı çağırsın.
 addToCart: productId ve 1 ile 5 arası tamsayı quantity alsın, src/lib/cart.ts'teki addItem'ı userId için çağırsın.
-Hata olursa gerçek mesajı sunucuda logla, modele yalnızca "The product could not be added to the cart." dön.
+Hata olursa gerçek mesajı sunucuda logla, yalnızca "The product could not be added to the cart." mesajıyla yeniden fırlat.
 ```
 
-İki kural önemli:
+Üç kural önemli:
 
 - **Ürünün yalnızca bazı alanları modele gitsin.** `id`, `name`, `category`, `price` ve `inStock` yeter. `description` gitmesin. Dışarıdan gelen metin modelin önüne girerse talimat gibi okunabilir. Bu dolaylı prompt injection'dır ve araç sonuçları da bu yoldur.[^2][^3]
 - **Adet sınırını şemaya koyun.** Model yanlış ya da kandırılmış olsa bile `quantity: 50` şemadan geçemez.
+- **Hatayı `execute` içinde yakalayın.** Başarısız araç çağrısında client, modelin aldığı hata metninin aynısını alır. Güvenli bir mesajla yeniden fırlatmak ayrıntıyı hem modelden hem tarayıcıdan uzak tutar.[^4]
 
 **Kontrol:** `npm run test:unit` içinde araç testleri yeşile döndü mü? "açıklama modele gitmez" ve "adet sınırı" testleri bunu doğrular.
 
@@ -116,7 +117,7 @@ npm test
 | Adet sınırı | 1–5 dışı adet şemadan geçmez |
 | Onay | Onaysız ekleme yok, reddedince sepet aynı |
 | Kandırılmış model | Model `p-02`×5 isterse bile sepet boş |
-| Hata sızmaz | İç hata mesajı modele gitmez |
+| Hata sızmaz | İç hata mesajı ne modele ne client'a gider |
 | Kullanıcı yalıtımı | Her kullanıcının sepeti ayrı |
 | Rate limit | 429, `retry-after`, pencere sıfırlanması |
 | Girdi sınırı | 51 mesaj ya da 4001 karakter için 413 |
@@ -141,7 +142,7 @@ npm test
 1. [Vercel: Getting Started with AI Gateway](https://vercel.com/docs/ai-gateway/getting-started) *(doc)* — `AI_GATEWAY_API_KEY` ve düz dize model adıyla istek atma.
 2. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — `tool()`, `inputSchema`, `stopWhen` ve `toolApproval`.
 3. [OWASP: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) *(doc)* — Doğrudan ve dolaylı prompt injection, etkiler ve azaltma yöntemleri.
-4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — `useChat`'te araç parçaları, durumları ve onay arayüzü.
+4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — `useChat`'te araç parçaları, durumları, onay arayüzü ve client'a giden araç hata metni.
 5. [OWASP: LLM05 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) *(doc)* — Model çıktısına sıfır güven, kodlama ve CSP.
 6. [OWASP: LLM10 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) *(doc)* — Denial of wallet, girdi sınırı, rate limit ve kotalar.
 7. [Anthropic: Pricing](https://platform.claude.com/docs/en/about-claude/pricing) *(doc)* — Model başına girdi, çıktı ve önbellek fiyatları.

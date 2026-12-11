@@ -1,7 +1,7 @@
 ---
 title: "Composition over Inheritance"
 description: "Why composition, not inheritance, is used in React."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "principles/composition"
 quiz:
   - question: "What is the recommended way to make a red `DangerButton` in React?"

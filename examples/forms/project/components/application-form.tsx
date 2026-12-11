@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useViraMask } from "@virastack/mask";
+import { maskResolver, useViraMask } from "@virastack/mask";
 import { submitApplication } from "@/app/actions";
 import {
   applicationSchema,
@@ -12,10 +12,16 @@ import {
   type ApplicationField,
   type ApplicationInput,
 } from "@/lib/application-schema";
-import { toInputProps } from "@/lib/mask-input";
 import { ContactStep } from "./contact-step";
 import { PaymentStep } from "./payment-step";
 import { StoreStep } from "./store-step";
+
+const applicationMasks = {
+  // {DE} is a fixed part: it is shown and kept in the value, so only the digits are typed.
+  taxNumber: { mask: "{DE}999999999", inputMode: "numeric" },
+  phone: "phone",
+  iban: { mask: "{DE}99 9999 9999 9999 9999 99", inputMode: "numeric" },
+} as const;
 
 const defaultValues: ApplicationInput = {
   storeName: "",
@@ -35,18 +41,11 @@ export function ApplicationForm() {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm({
-    resolver: zodResolver(applicationSchema),
+    resolver: maskResolver(applicationMasks, zodResolver(applicationSchema)),
     defaultValues,
     mode: "onTouched",
   });
-  const masks = useViraMask({
-    form,
-    schema: {
-      taxNumber: { displayPrefix: "DE", mask: "999999999", allowedChars: /[0-9]/, inputMode: "numeric", type: "tel" },
-      phone: { preset: "phone", displayPrefix: "+", mask: "99 99 99999999" },
-      iban: { displayPrefix: "DE", mask: "99 9999 9999 9999 9999 99", allowedChars: /[0-9]/, inputMode: "numeric", type: "tel" },
-    },
-  });
+  const masks = useViraMask(form, applicationMasks);
 
   const isLastStep = step === steps.length - 1;
 
@@ -100,9 +99,9 @@ export function ApplicationForm() {
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">{steps[step].title}</h2>
 
-        {step === 0 && <StoreStep taxNumber={toInputProps(masks.taxNumber)} />}
-        {step === 1 && <ContactStep phone={toInputProps(masks.phone)} />}
-        {step === 2 && <PaymentStep iban={toInputProps(masks.iban)} />}
+        {step === 0 && <StoreStep taxNumber={masks.taxNumber} />}
+        {step === 1 && <ContactStep phone={masks.phone} />}
+        {step === 2 && <PaymentStep iban={masks.iban} />}
 
         {form.formState.errors.root?.server && (
           <p role="alert" className="text-red-700">

@@ -1,7 +1,7 @@
 ---
 title: "Auth in Next.js"
 description: "Choosing an auth library, signing in, reading the session and redirecting with the proxy."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/auth-in-nextjs"
 quiz:
   - question: "A `better-auth.session_token=forged` cookie is added to the browser by hand and `/dashboard` is opened. What happens?"
@@ -51,7 +51,7 @@ In the previous lessons we saw how a session, a password and OAuth work. In this
 
 > [!NOTE]
 >
-> The code in this lesson was run in a `next@16.4.2` project opened with `create-next-app`, with `better-auth@1.7.10` and `better-sqlite3`. The sign-in, sign-out and redirect flow was tested in Chromium with Playwright, and `next build` finished without errors.
+> The code in this lesson was run in a `next@16.4.6` project opened with `create-next-app`, with `better-auth@1.7.25` and `better-sqlite3`. The sign-in, sign-out and redirect flow was tested in Chromium with Playwright, and `next build` finished without errors.
 
 ## Choosing a library
 

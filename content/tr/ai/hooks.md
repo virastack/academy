@@ -1,7 +1,7 @@
 ---
 title: "Hooks ve izin modları"
 description: "Agent'ı kurala bağlama: format, lint ve test kapısı, tehlikeli işlemleri engelleme ve izin modları."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/hooks"
 quiz:
   - question: "Bu `PreToolUse` script'inde işlemi engelleyip stderr mesajını agent'a iletmek için `?` yerine hangi çıkış kodu yazılır?"

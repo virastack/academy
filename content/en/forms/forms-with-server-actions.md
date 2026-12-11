@@ -1,7 +1,7 @@
 ---
 title: "Forms with Server Actions"
 description: "useActionState, Zod on the server and server errors."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/forms-with-server-actions"
 quiz:
   - question: "Why does the action also return the submitted `values` on error?"
@@ -172,7 +172,7 @@ If you want React to manage the state the action returns and the pending flag, c
 ```tsx
 "use client";
 
-import { startTransition, useActionState, useEffect } from "react";
+import { startTransition, useActionState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema } from "./schema";
@@ -182,21 +182,23 @@ export function ProfileForm() {
   const [state, submitAction, isPending] = useActionState<ProfileState, unknown>(updateProfile, {
     status: "idle",
   });
+  // The action's field error becomes a form error; useMemo keeps the object stable between renders.
+  const serverErrors = useMemo(
+    () =>
+      state.status === "error" && state.fieldErrors.username
+        ? { username: { type: "server", message: state.fieldErrors.username } }
+        : undefined,
+    [state],
+  );
   const {
     register,
     handleSubmit,
-    setError,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(profileSchema),
     defaultValues: { username: "" },
+    errors: serverErrors,
   });
-
-  useEffect(() => {
-    if (state.status === "error" && state.fieldErrors.username) {
-      setError("username", { type: "server", message: state.fieldErrors.username }, { shouldFocus: true });
-    }
-  }, [state, setError]);
 
   return (
     <form onSubmit={handleSubmit((values) => startTransition(() => submitAction(values)))} noValidate>
@@ -213,7 +215,7 @@ export function ProfileForm() {
 Two details:
 
 - **`startTransition` is required.** Because the function is not given to a `<form action>`, you have to call it inside a transition. Forget it and React raises "An async function with useActionState was called outside of a transition", and `isPending` is not updated.[^3]
-- **The `useEffect` is legitimate here.** The React Hook Form documentation treats writing the state the action returned onto the form with `setError` as synchronising with an external source.[^7]
+- **No `useEffect` is needed.** The field errors the action returns reach the form through `useForm`'s `errors` option. The option needs a stable object, since a new one on every render would update the form again and again, which is why `useMemo` is there. When the user edits the field, the server error clears like any other error.[^7]
 
 | | A plain form + `useActionState` | RHF + an action |
 | :-- | :-- | :-- |
@@ -271,7 +273,7 @@ if (fields.length > 0) {
 
 - **Official docs:** Next.js, "How to create forms with Server Actions"; validation, the pending state and optimistic updates.[^1]
 - **Official docs:** React, "useActionState"; the state, the transition and progressive enhancement.[^3]
-- **Official docs:** React Hook Form, "Server Actions / useActionState"; joining the two worlds without building a `useEffect` bridge.[^7]
+- **Official docs:** React Hook Form, "Server Actions"; joining the two worlds without building a `useEffect` bridge.[^7]
 
 ## Sources
 
@@ -281,6 +283,6 @@ if (fields.length > 0) {
 4. [React: Issue #29034](https://github.com/react/react/issues/29034) *(repo)* — The automatic reset after a form action, and keeping the values with `defaultValue`.
 5. [GOV.UK Design System: Validation](https://design-system.service.gov.uk/patterns/validation/) *(doc)* — Always validating on the server, and keeping the values after an error.
 6. [Zod: Migration guide](https://zod.dev/v4/changelog) *(doc)* — The error APIs that changed from Zod 3 to 4.
-7. [React Hook Form: Advanced Usage](https://react-hook-form.com/advanced-usage#ServerActionsuseActionState) *(doc)* — Calling an action from inside `handleSubmit`, and writing the server error with `setError`.
+7. [React Hook Form: Server Actions](https://react-hook-form.com/advanced-usage/server-actions) *(doc)* — Calling an action from inside `handleSubmit`, and writing the server error into the form with the `errors` option.
 8. [React Hook Form: setError](https://react-hook-form.com/docs/useform/seterror) *(doc)* — Server errors, `root` errors and how they are cleared.
 9. [React Hook Form: Form](https://react-hook-form.com/docs/useform/form) *(doc)* — Passing a function to the `action` prop *(7.84+)*.

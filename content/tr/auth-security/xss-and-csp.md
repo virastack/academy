@@ -1,7 +1,7 @@
 ---
 title: "XSS ve CSP"
 description: "dangerouslySetInnerHTML, güvenli olmayan URL'ler ve Content Security Policy."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/xss-and-csp"
 quiz:
   - question: "Bu bileşen sunucuda neden hata verir?"
@@ -44,7 +44,7 @@ Kötü içerik iki yoldan gelir. URL'deki bir parametre sayfaya basılırsa sald
 
 > [!NOTE]
 >
-> Bu dersteki kodlar `next@16.4.2`, `react@19.3.1` ve `isomorphic-dompurify@4.6.0` ile Chromium'da test edildi.
+> Bu dersteki kodlar `next@16.4.6`, `react@19.3.1` ve `isomorphic-dompurify@4.6.0` ile Chromium'da test edildi.
 
 ## React sizi çoğu zaman korur
 
@@ -194,7 +194,7 @@ CSP'yi canlıya doğrudan koymak bir analitik script'ini ya da üçüncü parti 
 
 > [!TIP]
 >
-> Chromium tabanlı tarayıcılarda `require-trusted-types-for 'script'` direktifi, `innerHTML` gibi noktalara düz metin atanmasını tamamen engeller. OWASP bunu DOM XSS'i sınıf olarak ortadan kaldıran az sayıdaki önlemden biri sayar.[^2] [Philippe De Ryck](https://pragmaticwebsecurity.com/about) React'te DOMPurify ile birlikte nasıl kullanılacağını anlatır.[^4]
+> `require-trusted-types-for 'script'` direktifi, `innerHTML` gibi noktalara düz metin atanmasını engeller; değer yalnızca bir Trusted Types politikasından geçerek atanabilir. Chrome 83, Firefox 148 ve Safari 26'dan beri destekleniyor.[^10] OWASP, Trusted Types'ın girdiyi kendisinin temizlemediğini, temizliğin politikanın işi olduğunu ve gevşek bir politikanın korumayı zayıflattığını vurgular.[^2] [Philippe De Ryck](https://pragmaticwebsecurity.com/about) React'te DOMPurify ile birlikte nasıl kullanılacağını anlatır.[^4]
 
 ## Kendin dene
 
@@ -212,7 +212,7 @@ CSP'yi canlıya doğrudan koymak bir analitik script'ini ya da üçüncü parti 
 ## Kaynaklar
 
 1. [MDN: Cross-site scripting (XSS)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS) *(doc)* — XSS türleri, output encoding, tehlikeli DOM API'leri, CSP'nin ikinci savunma olması ve strict CSP'nin engelledikleri.
-2. [OWASP: Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) *(doc)* — Framework açıkları, React 19'un `javascript:` engeli ve sınırı, DOMPurify önerisi ve güncel tutma, Trusted Types.
+2. [OWASP: Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) *(doc)* — Framework açıkları, React 19'un `javascript:` engeli ve sınırı, DOMPurify önerisi ve güncel tutma, Trusted Types'ın sınırları.
 3. [React: Dangerously setting the inner HTML](https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html) *(doc)* — Prop'un riski ve `{ __html }` nesnesini HTML'in üretildiği yerde oluşturma önerisi.
 4. [Philippe De Ryck](https://pragmaticwebsecurity.com/about): [Securing SPAs with Trusted Types](https://auth0.com/blog/securing-spa-with-trusted-types/) *(article)* — 15 Haziran 2021. React'in içeriği temizlememesi, DOMPurify ve Trusted Types politikaları.
 5. [DOMPurify](https://github.com/cure53/DOMPurify) *(repo)* — Kullanım, sunucuda DOM gereksinimi ve jsdom'u güncel tutma uyarısı.
@@ -220,3 +220,4 @@ CSP'yi canlıya doğrudan koymak bir analitik script'ini ya da üçüncü parti 
 7. [Google: CSP Is Dead, Long Live CSP!](https://research.google.com/pubs/pub45542.html) *(research)* — Weichselbaum, Spagnuolo, Lekies ve Janc, ACM CCS 2016. 26.011 politikanın %94,72'sinin atlatılabilmesi ve nonce tabanlı yaklaşım.
 8. [Lukas Weichselbaum](https://research.google/people/lukasweichselbaum/): [Mitigate cross-site scripting (XSS) with a strict CSP](https://web.dev/articles/strict-csp) *(article)* — Son güncelleme 13 Eylül 2024. Nonce, `'strict-dynamic'`, `object-src` ve `base-uri`, Report-Only ile geçiş.
 9. [Next.js: Content Security Policy](https://nextjs.org/docs/app/guides/content-security-policy) *(doc)* — `proxy.ts` ile nonce, otomatik nonce ekleme, dinamik render zorunluluğu ve geliştirmede `'unsafe-eval'`.
+10. [MDN: Content-Security-Policy: require-trusted-types-for directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) *(doc)* — Direktifin engellediği atamalar ve tarayıcı desteği.

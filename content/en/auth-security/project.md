@@ -1,7 +1,7 @@
 ---
 title: "A protected admin panel"
 description: "A small panel with sign-in, role checks and security headers."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/project"
 ---
 
@@ -30,7 +30,7 @@ The working project is on GitHub: [examples/auth-security/project](https://githu
 
 > [!NOTE]
 >
-> The project was written with `next@16.4.2`, `better-auth@1.7.12`, `better-sqlite3@13.0.3` and `isomorphic-dompurify@4.6.0`. The tests were run in Chromium against a production build.
+> The project was written with `next@16.4.6`, `better-auth@1.7.25`, `better-sqlite3@13.0.3` and `isomorphic-dompurify@4.6.0`. The tests were run in Chromium against a production build.
 
 ## Step 1: Set the project up
 
@@ -231,7 +231,7 @@ npm run build
 npm run test:e2e
 ```
 
-In the build output every page should appear as `ƒ` *(dynamic)*. `npm audit` reported a vulnerability in the development tools; `npm audit --omit=dev`, on the other hand, showed zero. Read it with the production packages and the development tools kept apart.
+In the build output every page should appear as `ƒ` *(dynamic)*. `npm audit` reported one moderate vulnerability in the development tools *(`minimatch`, in the ESLint chain)* and counted it as 7 dependent packages; `npm audit --omit=dev`, on the other hand, showed zero. Read it with the production packages and the development tools kept apart.
 
 ## Try it yourself
 

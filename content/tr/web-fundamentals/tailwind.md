@@ -1,7 +1,7 @@
 ---
 title: "Tailwind"
 description: "Utility sınıflarıyla stil ve responsive düzen."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/tailwind"
 quiz:
   - question: "375px genişliğindeki bir telefonda metin nasıl görünür?"

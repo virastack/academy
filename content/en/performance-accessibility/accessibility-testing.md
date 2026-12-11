@@ -1,7 +1,7 @@
 ---
 title: "Accessibility testing"
 description: "Automated scanning and manual checking with a screen reader."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/accessibility-testing"
 quiz:
   - question: "An axe scan found no violations. Which is true?"

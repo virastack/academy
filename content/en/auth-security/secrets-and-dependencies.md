@@ -1,7 +1,7 @@
 ---
 title: "Secret and dependency security"
 description: "Keeping keys away from the client, .env and npm supply chain attacks."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/secrets-and-dependencies"
 quiz:
   - question: "An API key was committed to a public repository. What order does OWASP recommend?"
@@ -12,18 +12,18 @@ quiz:
       - "Add the file to `.gitignore`"
     answer: 2
     explanation: "Deleting the file is not enough; the key stays in old commits. Rewriting history does not fix other copies; revoking the key is the only sure fix. GitHub's push protection catches known key formats at push time."
-  - question: "With this setting, what happens if you try to install `next@16.4.2`, published 6 days ago?"
+  - question: "With this setting you run `npm install better-auth@1.7.25`. `1.7.25` was published 3 days ago, and the newest version older than 7 days is `1.7.18`. What happens?"
     lang: ini
     code: |-
       # .npmrc
       min-release-age=7
     options:
       - "npm asks for confirmation"
-      - "That version is not installed; the matching version older than 7 days (`16.4.1`) comes instead"
+      - "`1.7.18` is installed instead"
       - "It installs; the setting only works in CI"
-      - "The install fails and stops"
-    answer: 1
-    explanation: "Compromised versions are often noticed and removed within a few days; the wait buys you that time. It delays security patches too, so add a package to `min-release-age-exclude` if needed."
+      - "The install stops with an `ETARGET` error"
+    answer: 3
+    explanation: "When you ask for an exact version, npm does not look for a fallback. Had you run `npm install better-auth` without a version, `1.7.18` would have been installed. Compromised versions are often noticed and removed within a few days; the wait buys you that time. It delays security patches too, so add a package to `min-release-age-exclude` if needed."
   - question: "What is a fake package published in advance under a package name an AI made up called?"
     options:
       - "Lockfile drift"
@@ -107,7 +107,7 @@ A compromised version is usually noticed by the community and removed. Waiting a
 min-release-age=7
 ```
 
-Since npm 11.10 this setting leaves the versions published in the last 7 days out of the installation.[^7] In a test, because `next@16.4.2` had been published 6 days earlier it was not installed, and `16.4.1` came instead. In pnpm, `minimumReleaseAge` does the same job.[^8]
+Since npm 11.10 this setting leaves the versions published in the last 7 days out of the installation.[^7] In a test *(npm 11.20)*, running `npm install better-auth` without a version skipped the versions from the last 7 days and installed `1.7.18`. Asking for `better-auth@1.7.25`, published 3 days earlier, by its exact version made npm look for no fallback; the install stopped with an `ETARGET` error. In pnpm, `minimumReleaseAge` does the same job.[^8]
 
 > [!WARNING]
 >

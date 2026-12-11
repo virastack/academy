@@ -1,7 +1,7 @@
 ---
 title: "Custom hook"
 description: "Hook kuralları, mantığı hook'a taşıma ve useSyncExternalStore."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/custom-hooks"
 quiz:
   - question: "`useDebouncedValue` iki farklı component'te çağrılıyor. Hangisi doğru?"

@@ -1,7 +1,7 @@
 ---
 title: "Page Object"
 description: "Collecting locators and flows in page objects."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/page-objects"
 quiz:
   - question: "What is wrong with this Page Object method?"

@@ -1,7 +1,7 @@
 ---
 title: "View Transition ve Activity"
 description: "Geçişleri canlandırma ve gizlenen ekranın state'ini koruma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/view-transitions-and-activity"
 quiz:
   - question: "Buton düz `setIsOpen` çağırıyor. `SizeGuide` açılırken ne olur?"

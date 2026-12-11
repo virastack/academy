@@ -1,7 +1,7 @@
 ---
 title: "Assertions and waiting"
 description: "Auto-waiting, web-first assertions and hydration."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/assertions-and-waiting"
 quiz:
   - question: "The \"Saved\" message appears 100 ms after the click. Why is this line flaky?"

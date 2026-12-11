@@ -1,7 +1,7 @@
 ---
 title: "Narrowing ve type guard"
 description: "Union'ı daraltma, discriminated union ve güvenli tip kontrolü."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/narrowing-and-type-guards"
 quiz:
   - question: "`showStock(0)` ne döndürür?"

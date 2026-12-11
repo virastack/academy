@@ -1,7 +1,7 @@
 ---
 title: "Controlled and uncontrolled forms"
 description: "Who holds the value, FormData and the common mistakes."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/controlled-and-uncontrolled-forms"
 quiz:
   - question: "What happens when the user tries to type in this field?"

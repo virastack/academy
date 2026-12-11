@@ -1,7 +1,7 @@
 ---
 title: "Kurulum ve proje yapısı"
 description: "create-next-app varsayılanları, app klasörü, özel dosyalar ve kodun yeri."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/setup-and-folder-structure"
 quiz:
   - question: "Hangi dosya yeni bir adres açar?"

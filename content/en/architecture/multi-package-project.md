@@ -1,7 +1,7 @@
 ---
 title: "A multi-package project"
 description: "Setting up a shared UI package and two applications inside a monorepo."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/multi-package-project"
 ---
 
@@ -23,7 +23,7 @@ The working project is on GitHub: [examples/architecture/multi-package-project](
 
 > [!NOTE]
 >
-> The project was written with `pnpm@10.28.0`, `turbo@2.11.10`, `next@16.4.2`, `vite@8.3.5` and `vitest@5.0.5`.
+> The project was written with `pnpm@10.28.0`, `turbo@2.11.10`, `next@16.4.6`, `vite@8.3.5` and `vitest@5.0.5`.
 
 ## Step 1: The root directory
 

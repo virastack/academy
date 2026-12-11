@@ -1,7 +1,7 @@
 ---
 title: "Prefetching with Next.js"
 description: "Starting on the server and streaming, HydrationBoundary and who owns the data."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "tanstack-query/prefetch-with-nextjs"
 quiz:
   - question: "Why is a new `QueryClient` created for every request on the server?"

@@ -1,7 +1,7 @@
 ---
 title: "When you need a store"
 description: "The kinds of state, local state, and where Context is not enough."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/when-you-need-a-store"
 quiz:
   - question: "The category filter on a product list should open the same view when the link is shared, and the back button should return to the previous filter. Where should the filter live?"

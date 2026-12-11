@@ -1,7 +1,7 @@
 ---
 title: "Micro frontend"
 description: "Ne zaman gerekir, ne zaman gerekmez? Vite ve Module Federation ile temel kurulum."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/micro-frontend"
 quiz:
   - question: "Tek bir ekip yalnızca build süresini kısaltmak istiyor. Micro frontend doğru araç mıdır?"
@@ -263,7 +263,7 @@ Yalnızca gerçekten tek kopya olması gerekenleri paylaşın, örneğin UI fram
 
 > [!NOTE]
 >
-> Dokümana göre Vite entegrasyonunda tüketilen remote'lar için hot update henüz yok.[^8] Remote'taki değişiklikte host sayfasını yenilemeniz gerekebilir.
+> Vite entegrasyonu remote'lar arası hot update'i destekliyor ama varsayılan olarak kapalı. Host'un `federation()` ayarına `dev: { remoteHmr: true }` ekleyin; iki uygulama da `dev` ile çalışırken remote'taki değişiklik host'a yansır. React veya Vue eklentisiyle derlenen remote'lar framework'ün kendi HMR'ını kullanır, diğerlerinde sayfa tamamen yenilenir.[^8]
 
 ## Mevcut uygulamayı parça parça taşımak
 
@@ -276,7 +276,7 @@ Elinizde büyük bir monolit varsa Mezzalira'nın önerdiği yol *strangler* yak
 ## Kendin dene
 
 1. Yukarıdaki `shell` ve `cart` uygulamalarını oluşturun ve ikisini de `dev` ile çalıştırın. Sepet widget'ının kabukta göründüğünü doğrulayın.
-2. `cart` içindeki butonun metnini değiştirin. Kabuğu yeniden derlemeden, sayfayı yenileyince güncellendiğini görün.
+2. `cart` içindeki butonun metnini değiştirin. Kabuğu yeniden derlemeden, sayfayı yenileyince güncellendiğini görün. Sonra `shell`'in `federation()` ayarına `dev: { remoteHmr: true }` ekleyip yeniden başlatın ve metni tekrar değiştirin: sayfayı yenilemeden değişiyor mu?
 3. `shell` içindeki `shared` ayarından `react` satırını silip tekrar deneyin. Konsol uyarılarına ve ağ sekmesindeki yüklenen bundle boyutlarına bakın.
 4. `tsconfig.json`'daki `paths` ayarını kaldırın ve `TS2307` hatasını görün. Sonra geri ekleyip hatanın gittiğini doğrulayın.
 5. Kendinize sorun: bu uygulamada iki ekibin gerçekten bağımsız deploy etmesi gerekiyor mu? Cevabınız hayırsa bu kurulumu bir modüler monolite çevirin.
@@ -291,7 +291,7 @@ Elinizde büyük bir monolit varsa Mezzalira'nın önerdiği yol *strangler* yak
 5. [Syntax #860: Module Federation Microfrontends with ByteDance's Zack Jackson](https://syntax.fm/show/860/module-federation-microfrontends-with-bytedance-s-zack-jackson/transcript) *(podcast)* — Module Federation'ın yaratıcısından ne zaman değer kattığı, monorepo ile başlama ve tip güvenliği.
 6. [Moraes et al.: Micro Frontend-Based Development (ICEIS 2024)](https://scitepress.org/PublishedPapers/2024/126273) *(research)* — 16 çalışmanın sistematik taraması ve üç yaklaşımın bir vaka çalışmasında karşılaştırılması.
 7. [Module Federation: Quick Start](https://module-federation.io/guide/start/quick-start.html) *(doc)* — Provider/consumer rolleri, `remotes`, `shared` ve manifest.
-8. [Module Federation: Vite entegrasyonu](https://module-federation.io/integrations/build-tool/vite) *(doc)* — Kurulum, `exposes`, `shared` örnekleri ve tarayıcı hedefi notu.
+8. [Module Federation: Vite entegrasyonu](https://module-federation.io/integrations/build-tool/vite) *(doc)* — Kurulum, `exposes`, `shared` örnekleri, `dev.remoteHmr` ile remote'lar arası hot update ve tarayıcı hedefi notu.
 9. [module-federation/vite](https://github.com/module-federation/vite) *(repo)* — Host ve remote yapılandırması, `server.origin`, `type: 'module'`, manifest ve chunk kısıtları.
 10. [freeCodeCamp: How to Build Micro Frontends in React with Vite and Module Federation](https://www.freecodecamp.org/news/how-to-build-micro-frontends-in-react-with-vite-and-module-federation/) *(article)* — `React.lazy` ve `Suspense` deseni. `@originjs/vite-plugin-federation` kullandığı için yapılandırması bu rehberden farklı.
 11. [Module Federation: Type Prompt](https://module-federation.io/guide/basic/type-prompt.html) *(doc)* — Uzak tiplerin otomatik üretimi, `paths` ayarı ve sorun giderme.

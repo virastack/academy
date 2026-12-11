@@ -1,7 +1,7 @@
 ---
 title: "Giriş ve kurulum"
 description: "TypeScript nedir, neden kullanılır ve ilk projede tip kontrolü."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/introduction-and-setup"
 quiz:
   - question: "Vite geliştirme sunucusu açıkken bu satırı kaydediyorsunuz. Ne olur?"
@@ -136,7 +136,7 @@ npm create vite@latest my-store -- --template react-ts
 
 > [!NOTE]
 >
-> Ekim 2026 itibarıyla `create-vite` 9.2 şablonu `typescript` paketini `~6.0.2` olarak kurar; npm'deki son sürüm ise 7.0'dır. Aradaki farkın nedeni aşağıdaki TypeScript 7 bölümünde.
+> Kasım 2026 itibarıyla `create-vite` 9.3 şablonu `typescript` paketini `~7.0.2` olarak kurar; yeni proje doğrudan TypeScript 7 ile başlar. Bu sürümün getirdiklerini aşağıdaki TypeScript 7 bölümünde göreceksiniz.
 
 tsconfig dosyaları derleyiciye hangi dosyaları hangi kurallarla kontrol edeceğini söyler; ayrıntısını [tsconfig ve strict mod](/academy/typescript/tsconfig-and-strict-mode) dersinde göreceksiniz.
 
@@ -200,7 +200,7 @@ Script'ler ve küçük araçlar için idealdir. React uygulamasında ise bu işi
 
 8 Temmuz 2026'da yayımlanan TypeScript 7, derleyicinin Go diline taşınmış **native** sürümüdür. Tam build'lerde tipik olarak 8–12 kat hız sağlar; kurulumu ve `tsc` komutu aynı kalır.[^10] `strict` artık varsayılan olarak açıktır.
 
-TypeScript 7 henüz bir JavaScript API'si sunmuyor. TypeScript'i kütüphane olarak kullanan araçlar *(typescript-eslint, Vue, Svelte gibi)* şimdilik 6.0 ile çalışır; bunun için `@typescript/typescript6` paketi yayımlandı.[^10] Vite şablonunun hâlâ 6.0 kurmasının nedeni budur. Next.js ise `next build` sırasında projedeki `tsc` komutunu kullandığı için TypeScript 7 ile doğrudan çalışır.[^8]
+Kararlı TypeScript 7.0 bir JavaScript API'si sunmuyor; yeni API 7.1 beta ile gelmeye başladı.[^10][^11] TypeScript'i kütüphane olarak kullanan araçlar *(typescript-eslint, Vue, Svelte gibi)* şimdilik 6.0 ile çalışır; bunun için `@typescript/typescript6` paketi yayımlandı.[^10] Vite şablonu lint için TypeScript API'sine dayanmayan `oxlint`'i kullanır ve doğrudan 7.0 kurar. Next.js ise `next build` sırasında projedeki `tsc` komutunu kullandığı için TypeScript 7 ile doğrudan çalışır.[^8]
 
 Yeni başlıyorsanız bu ayrım sizi çok etkilemez: 6.0'da temiz derlenen kod 7.0'da da aynı şekilde derlenir.[^10]
 
@@ -214,9 +214,9 @@ Yeni başlıyorsanız bu ayrım sizi çok etkilemez: 6.0'da temiz derlenen kod 7
 ## Detaylı öğrenmek için
 
 - **Resmi doküman:** TypeScript Handbook'un "The Basics" bölümü; statik tip kontrolü, `tsc` ve tiplerin silinmesi.[^2]
-- **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un çevrimiçi okunabilen Total TypeScript Essentials kitabının "TypeScript In The Development Pipeline" bölümü.[^11]
-- **Kitap:** [Dan Vanderkam](https://danvk.org/)'ın Effective TypeScript kitabı *(2. baskı, 2024, 83 madde)*.[^12]
-- **Konuşma:** Anders Hejlsberg'in TypeScript'in Go'ya taşınmasını anlattığı "A 10x faster TypeScript" videosu *(Microsoft Developer, 2025, 14 dk)*.[^13]
+- **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un çevrimiçi okunabilen Total TypeScript Essentials kitabının "TypeScript In The Development Pipeline" bölümü.[^12]
+- **Kitap:** [Dan Vanderkam](https://danvk.org/)'ın Effective TypeScript kitabı *(2. baskı, 2024, 83 madde)*.[^13]
+- **Konuşma:** Anders Hejlsberg'in TypeScript'in Go'ya taşınmasını anlattığı "A 10x faster TypeScript" videosu *(Microsoft Developer, 2025, 14 dk)*.[^14]
 - **Alıştırma:** Bu derste denediğiniz her örnek TypeScript Playground'da çalışır.[^4]
 
 ## Kaynaklar
@@ -231,6 +231,7 @@ Yeni başlıyorsanız bu ayrım sizi çok etkilemez: 6.0'da temiz derlenen kod 7
 8. [Next.js: TypeScript](https://nextjs.org/docs/app/api-reference/config/typescript) *(doc)* — `next build` sırasında tip kontrolü, `ignoreBuildErrors` ve TypeScript 7 ile kullanım.
 9. [Node.js: Modules — TypeScript](https://nodejs.org/api/typescript.html) *(doc)* — Type stripping'in varsayılan olduğu sürümler, desteklenmeyen söz dizimi ve tip kontrolü yapılmaması.
 10. [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) *(article)* — Native derleyici, 8–12 kat hız, yeni varsayılanlar ve `@typescript/typescript6` ile araç uyumluluğu.
-11. [Matt Pocock](https://www.mattpocock.com/): [TypeScript In The Development Pipeline](https://www.totaltypescript.com/books/total-typescript-essentials/typescript-in-the-development-pipeline) *(article)* — Tarayıcının TypeScript'i çalıştıramaması, Vite'ın tip kontrolü yapmaması ve CI'da `tsc --noEmit`.
-12. [Dan Vanderkam](https://danvk.org/): [Effective TypeScript](https://effectivetypescript.com/) *(article)* — 83 maddelik kitap ve TypeScript yazılarının yer aldığı blog.
-13. [Anders Hejlsberg: A 10x faster TypeScript](https://www.youtube.com/watch?v=pNlq-EVld70) *(video)* — Yaklaşık 14 dakika. Derleyicinin Go ile native'e taşınma kararı ve ilk ölçümler.
+11. [Announcing TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) *(article)* — 20 Ekim 2026. `typescript/sync` ve `typescript/async` gibi giriş noktalarıyla gelen yeni API.
+12. [Matt Pocock](https://www.mattpocock.com/): [TypeScript In The Development Pipeline](https://www.totaltypescript.com/books/total-typescript-essentials/typescript-in-the-development-pipeline) *(article)* — Tarayıcının TypeScript'i çalıştıramaması, Vite'ın tip kontrolü yapmaması ve CI'da `tsc --noEmit`.
+13. [Dan Vanderkam](https://danvk.org/): [Effective TypeScript](https://effectivetypescript.com/) *(article)* — 83 maddelik kitap ve TypeScript yazılarının yer aldığı blog.
+14. [Anders Hejlsberg: A 10x faster TypeScript](https://www.youtube.com/watch?v=pNlq-EVld70) *(video)* — Yaklaşık 14 dakika. Derleyicinin Go ile native'e taşınma kararı ve ilk ölçümler.

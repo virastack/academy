@@ -1,7 +1,7 @@
 ---
 title: "Çoklu paket projesi"
 description: "Monorepo içinde ortak UI paketi ve iki uygulama kurma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/multi-package-project"
 ---
 
@@ -23,7 +23,7 @@ Projenin çalışan hali GitHub'da: [examples/architecture/multi-package-project
 
 > [!NOTE]
 >
-> Proje `pnpm@10.28.0`, `turbo@2.11.10`, `next@16.4.2`, `vite@8.3.5` ve `vitest@5.0.5` ile yazıldı.
+> Proje `pnpm@10.28.0`, `turbo@2.11.10`, `next@16.4.6`, `vite@8.3.5` ve `vitest@5.0.5` ile yazıldı.
 
 ## Adım 1: Kök dizin
 

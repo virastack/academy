@@ -1,7 +1,7 @@
 ---
 title: "Navigation and prefetching"
 description: "Partial Prefetching, instant navigation, preserved state and useLinkStatus."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/navigation-and-prefetching"
 quiz:
   - question: "With Partial Prefetching on, which one counts as URL data and should be read inside `<Suspense>`?"
@@ -33,7 +33,7 @@ quiz:
       - "Hydration duplicates the heading"
       - "Next.js renders the page twice"
     answer: 1
-    explanation: "Next.js does not remove the page you left; it hides it with `<Activity>`, keeping the last three routes. The hidden page stays in the DOM. Use visibility-aware queries such as `getByRole` and `getByLabel`."
+    explanation: "Next.js does not remove the page you left; it hides it with `<Activity>`, keeping the last three routes. The hidden page stays in the DOM. Use `getByRole`, which leaves hidden elements out by default; add `.filter({ visible: true })` to others such as `getByLabel` and `locator()`."
 ---
 
 ## The three parts of fast navigation
@@ -132,7 +132,7 @@ export function SortMenu() {
 
 > [!WARNING]
 >
-> A hidden page stays in the DOM with `display: none`. In an end-to-end test, `page.locator("h1")` can find two headings. That is exactly what happened in this guide's project application. Use the `getByRole` and `getByLabel` queries, which respect visibility.[^8] Playwright itself is in the [Playwright](/academy/playwright) guide.
+> A hidden page stays in the DOM with `display: none`. In an end-to-end test, `page.locator("h1")` can find two headings. That is exactly what happened in this guide's project application. Only `getByRole` leaves hidden elements out by default. `getByLabel`, `getByPlaceholder` and `locator()` can also match a hidden element; add `.filter({ visible: true })` to them.[^8] Playwright itself is in the [Playwright](/academy/playwright) guide.
 
 ## Feedback on a slow network
 

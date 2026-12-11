@@ -1,7 +1,7 @@
 ---
 title: "Component ve kod organizasyonu"
 description: "Component'leri bölme, ortak kodu ayırma ve sınırları koruma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/component-organization"
 quiz:
   - question: "Her yeni ihtiyaç için bir boolean prop eklenen bu component'e dersin önerdiği alternatif hangisi?"

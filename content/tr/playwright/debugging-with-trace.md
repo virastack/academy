@@ -1,7 +1,7 @@
 ---
 title: "Trace ile hata ayıklama"
 description: "UI Mode, Inspector, trace ve kırılgan testler."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/debugging-with-trace"
 quiz:
   - question: "Yerelde düşen bir test için trace neden yok?"

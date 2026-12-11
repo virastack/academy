@@ -1,7 +1,7 @@
 ---
 title: "Parallel agents"
 description: "Running several agents at once with git worktree, without overwriting each other's files."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/parallel-agents"
 quiz:
   - question: "How do two agents work in parallel in the same repo without overwriting each other's files?"

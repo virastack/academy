@@ -1,7 +1,7 @@
 ---
 title: "Proje yapısını düzenleme"
 description: "Dağınık bir e-ticaret projesini feature-based yapıya taşıma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/restructure-project"
 ---
 
@@ -24,7 +24,7 @@ Başlangıç ve çözüm GitHub'da: [examples/architecture/restructure-project](
 
 > [!NOTE]
 >
-> Proje `next@16.4.2`, `eslint@9.39.5` ve `@playwright/test@1.64.1` ile yazıldı. Testler Chromium'da production build üzerinde çalıştırıldı.
+> Proje `next@16.4.6`, `eslint@9.39.5` ve `@playwright/test@1.64.1` ile yazıldı. Testler Chromium'da production build üzerinde çalıştırıldı.
 
 ## Adım 1: Önce testi çalıştırın
 

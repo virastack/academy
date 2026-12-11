@@ -1,7 +1,7 @@
 ---
 title: "React Hook Form ile Zod"
 description: "Resolver, input ve output tipleri, alanlar arası kural."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/react-hook-form-with-zod"
 quiz:
   - question: "Şemada `nickname` için kural yoksa alan boş gönderildiğinde ne olur?"
@@ -48,10 +48,6 @@ quiz:
 ```command
 npm install react-hook-form zod @hookform/resolvers
 ```
-
-> [!WARNING]
->
-> `@hookform/resolvers` 6.0.0 *(19 Ekim 2026)* npm 10'da `ERESOLVE unable to resolve dependency tree` hatası verebilir. Paket desteklediği her doğrulama kütüphanesini isteğe bağlı peer olarak listeler ve npm 10 bunların arasındaki bir sürüm çakışmasını çözemez. Node.js 24 ile gelen npm 11 ve pnpm sorunsuz kurar. npm 10'da kalmanız gerekiyorsa `--legacy-peer-deps` geçici bir çözümdür.[^3]
 
 ## zodResolver
 

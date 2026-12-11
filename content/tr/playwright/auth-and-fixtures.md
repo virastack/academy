@@ -1,7 +1,7 @@
 ---
 title: "Auth ve fixture"
 description: "Fixture yazmak, storageState, roller ve izolasyon."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/auth-and-fixtures"
 quiz:
   - question: "`storageState`'ten önceki `toHaveURL` satırı neden önemlidir?"

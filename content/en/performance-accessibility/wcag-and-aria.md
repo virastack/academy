@@ -1,7 +1,7 @@
 ---
 title: "WCAG and ARIA"
 description: "The rules to aim for, and ARIA where HTML is not enough."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/wcag-and-aria"
 quiz:
   - question: "What does this `aria-label` do?"

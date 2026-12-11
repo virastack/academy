@@ -1,7 +1,7 @@
 ---
 title: "Monorepo"
 description: "Shared packages and a common UI library with a pnpm workspace and Turborepo."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/monorepo"
 quiz:
   - question: "What does the `workspace:*` protocol give you?"

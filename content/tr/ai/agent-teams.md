@@ -1,7 +1,7 @@
 ---
 title: "Agent takımı kurmak"
 description: "Spec, frontend, test ve inceleme rollerinde subagent'larla hat kurma, hata döngüsü, lead özeti ve agent teams."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/agent-teams"
 quiz:
   - question: "Bu rolde `tools` alanı ne sağlar?"
@@ -23,10 +23,10 @@ quiz:
     options:
       - "Agent'lar konuşmaları değil dosyaları paylaşır; böylece her biri temiz bir bağlamla başlar"
       - "Dosyalar daha hızlı okunur"
-      - "Subagent'lar birbirine mesaj atamadığı için zorunludur"
+      - "Subagent'lar sonucu lead'e döndüremediği için zorunludur"
       - "Dosyalar otomatik commit edilir"
     answer: 0
-    explanation: "Lead her işçiye amacı, çıktı biçimini, kullanacağı araçları ve sınırları açıkça vermeli. Tur sınırı (\"en fazla 3 tur\") da döngünün sonsuza gitmesini önler."
+    explanation: "Her rol kendi context penceresinde çalışır ve önceki rolün konuşmasını görmez. İş `SPEC.md` ve `test-report.md` üzerinden devredilince her rol yalnızca ihtiyacı olan çıktıyı okur ve temiz bir bağlamla başlar. Subagent'lar sonucu lead'e döndürür; dosya bir zorunluluk değil, bağlamı temiz tutan bir tercihtir."
   - question: "Anthropic'in ölçümüne göre çoğu kodlama işi neden çoklu agent sistemine uygun değildir?"
     options:
       - "Modeller birbirini anlamaz"
@@ -116,11 +116,11 @@ Tur sınırı döngünün sonsuza gitmesini önler. İnceleyiciye *"yalnızca do
 
 ## Agent teams
 
-Subagent'lar yalnızca lead'e rapor verir. [!claudeCode]'un **agent teams** özelliğinde ise her üye ayrı bir oturumdur, ortak bir görev listesinden iş alır ve **birbirine doğrudan mesaj atar**.[^5]
+Subagent'lar sonucu kendilerini başlatan agent'a döner. Agent teams açık bir oturumda Claude subagent'lara ad verebilir; ad verilen subagent'lar `SendMessage` ile birbirine de mesaj atabilir, ama işi yine lead yönetir.[^2] [!claudeCode]'un **agent teams** özelliğinde ise her üye ayrı bir oturumdur, ortak bir görev listesinden iş alır ve **birbirine doğrudan mesaj atar**.[^5]
 
 | | Subagent | Agent teams |
 | :-- | :-- | :-- |
-| **İletişim** | Sonucu lead'e döner | Üyeler birbiriyle konuşur |
+| **İletişim** | Sonucu lead'e döner; agent teams açıkken ad verilenler birbirine mesaj atabilir | Üyeler birbiriyle doğrudan konuşur |
 | **Koordinasyon** | Lead yönetir | Ortak görev listesi |
 | **Token** | Daha az | Her üye ayrı oturum, çok daha fazla |
 | **En iyi olduğu iş** | Sonucun yettiği odaklı işler | Tartışma ve karşılıklı kontrol gerektiren işler |
@@ -165,7 +165,7 @@ Bulgularını birbirine sorgulatıp bana tek liste ver.
 ## Kaynaklar
 
 1. [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) *(article)* — Erik Schluntz ve Barry Zhang, 19 Aralık 2024. Workflow ile agent farkı ve beş temel desen.
-2. [Claude Code: Subagents](https://code.claude.com/docs/en/sub-agents) *(doc)* — Subagent dosyası, `tools` alanı ve subagent'ları zincirleme.
+2. [Claude Code: Subagents](https://code.claude.com/docs/en/sub-agents) *(doc)* — Subagent dosyası, `tools` alanı, subagent'ları zincirleme ve ad verilen subagent'lara `SendMessage` ile mesaj.
 3. [Anthropic: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) *(article)* — 13 Haziran 2025. Lead ve işçi agent'lar, görev tarifi, token maliyeti ve uygun olmayan işler.
 4. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Bağımsız inceleyici ve inceleyiciyi doğruluğu etkileyen bulgularla sınırlamak.
 5. [Claude Code: Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams) *(doc)* — Agent teams'i açma, subagent'larla farkı, kullanım örnekleri ve sınırlamalar.

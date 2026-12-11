@@ -1,7 +1,7 @@
 ---
 title: "AI shopping assistant"
 description: "A shopping assistant that works with tool calling, user approval, prompt injection protection and rate limiting."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/shopping-assistant"
 ---
 
@@ -37,13 +37,14 @@ The `CLAUDE.md` in the starter folder already tells the agent the rules. There a
 Write createTools in src/lib/tools.ts.
 searchProducts should take query, maxPrice and category, and call findProducts in src/lib/products.ts.
 addToCart should take productId and an integer quantity between 1 and 5, and call addItem in src/lib/cart.ts for userId.
-On an error, log the real message on the server and return only "The product could not be added to the cart." to the model.
+On an error, log the real message on the server and rethrow it with only "The product could not be added to the cart." as the message.
 ```
 
-Two rules matter:
+Three rules matter:
 
 - **Only some of a product's fields should go to the model.** `id`, `name`, `category`, `price` and `inStock` are enough. `description` should not go. Text that comes from outside can be read as an instruction once it gets in front of the model. That is indirect prompt injection, and tool results are one of its paths.[^2][^3]
 - **Put the quantity limit in the schema.** Even if the model is wrong or has been tricked, `quantity: 50` cannot get past the schema.
+- **Catch the error inside `execute`.** For a failed tool call, the client gets the same error text the model got. Rethrowing with a safe message keeps the detail away from both the model and the browser.[^4]
 
 **Check:** did the tool tests in `npm run test:unit` turn green? The "the description does not go to the model" and "the quantity limit" tests verify that.
 
@@ -116,7 +117,7 @@ The unit tests run first, then the end-to-end ones. If the browser cannot be fou
 | The quantity limit | A quantity outside 1–5 does not get past the schema |
 | Approval | No adding without approval, and the cart is unchanged on a refusal |
 | A tricked model | Even if the model asks for `p-02`×5, the cart stays empty |
-| Errors do not leak | An internal error message does not go to the model |
+| Errors do not leak | An internal error message reaches neither the model nor the client |
 | User isolation | Every user's cart is separate |
 | The rate limit | The 429, the `retry-after` and the window resetting |
 | The input limit | A 413 for 51 messages or 4001 characters |
@@ -141,7 +142,7 @@ The unit tests run first, then the end-to-end ones. If the browser cannot be fou
 1. [Vercel: Getting Started with AI Gateway](https://vercel.com/docs/ai-gateway/getting-started) *(doc)* — `AI_GATEWAY_API_KEY` and making a request with a plain string model name.
 2. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — `tool()`, `inputSchema`, `stopWhen` and `toolApproval`.
 3. [OWASP: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) *(doc)* — Direct and indirect prompt injection, the impacts and the mitigations.
-4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Tool parts in `useChat`, their states and the approval UI.
+4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Tool parts in `useChat`, their states, the approval UI and the tool error text sent to the client.
 5. [OWASP: LLM05 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) *(doc)* — Zero trust in model output, encoding and CSP.
 6. [OWASP: LLM10 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) *(doc)* — Denial of wallet, input limits, rate limiting and quotas.
 7. [Anthropic: Pricing](https://platform.claude.com/docs/en/about-claude/pricing) *(doc)* — The input, output and cache prices per model.

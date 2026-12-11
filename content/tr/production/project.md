@@ -1,7 +1,7 @@
 ---
 title: "Sipariş panelini yayına hazırlama"
 description: "Ortam doğrulama, log, hata ekranları, feature flag, Docker ve CI ile bir paneli canlıya hazırlamak."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/project"
 ---
 
@@ -223,7 +223,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
 }
 ```
 
-`error` prop'u `unknown`'dır. `instanceof Error` yerine alanın kendisini kontrol edin; Suspense içinden gelen sunucu hatası bu kontrolden geçmeyebilir.
+`error` prop'u `unknown`'dır. Server Component hatası bir `Error` örneği olarak gelir, ama bu dosyada bileşenin adı `Error` olduğu için `instanceof Error` global sınıfa değil bileşenin kendisine bakar ve hep `false` döner. Bu yüzden `getDigest` alanın kendisini kontrol eder.[^6]
 
 Kök layout'taki hatalar için `global-error.tsx` kendi `<html>` ve `<body>` etiketlerini çizer. Global stiller burada yüklü değildir:[^6]
 

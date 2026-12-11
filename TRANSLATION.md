@@ -261,7 +261,7 @@ Two forms, picked by what the code means:
 | T.C. kimlik numarası | dropped; the Luhn card-number check leads instead |
 | Vergi numarası *(10 digits)* | VAT number |
 | IBAN `TR` + 24 digits | IBAN `DE` + 20 digits *(mod-97 is country-independent)* |
-| Telefon: 10 digits starting with 5 | international format, mask `+49 30 12345678` |
+| Telefon: 10 digits starting with 5 | international E.164 format, `+493012345678` *(the plain `phone` preset)* |
 
 The sources stay as they are; only the examples and the messages change.
 

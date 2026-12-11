@@ -1,7 +1,7 @@
 ---
 title: "Clean Code and the basic principles"
 description: "DRY, KISS and YAGNI: when they help and when they are overdone."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "principles/clean-code"
 quiz:
   - question: "According to “The Pragmatic Programmer”, what is DRY really about?"

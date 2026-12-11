@@ -1,7 +1,7 @@
 ---
 title: "Deploy seçenekleri"
 description: "Node.js sunucusu, Docker, statik çıktı ve platform adaptörleri."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/deployment-options"
 quiz:
   - question: "`output: \"standalone\"` ile build alıp bu komutla başlattınız; görseller ve CSS 404 veriyor. Sebebi nedir?"

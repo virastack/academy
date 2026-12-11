@@ -1,7 +1,7 @@
 ---
 title: "Custom hooks"
 description: "The rules of hooks, moving logic into a hook, and useSyncExternalStore."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/custom-hooks"
 quiz:
   - question: "`useDebouncedValue` is called in two different components. Which is true?"

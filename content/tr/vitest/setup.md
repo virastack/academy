@@ -1,7 +1,7 @@
 ---
 title: "Kurulum"
 description: "Vitest, jsdom ve React Testing Library kurulumu."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/setup"
 quiz:
   - question: "Testi çalıştırınca bu hatayı alıyorsunuz. Sebebi nedir?"

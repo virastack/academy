@@ -1,7 +1,7 @@
 ---
 title: "Renk, kontrast ve hareket"
 description: "Okunabilir renkler, yakınlaştırma ve azaltılmış hareket."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/color-contrast-and-motion"
 quiz:
   - question: "Normal boyutlu metin için hesaplanan kontrast oranı 4.499:1. WCAG 1.4.3 (AA) karşılanır mı?"

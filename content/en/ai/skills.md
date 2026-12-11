@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 description: "Turning repeated work into a skill and using ready-made frontend skills."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/skills"
 quiz:
   - question: "How is a skill different from a rule file (`AGENTS.md`)?"

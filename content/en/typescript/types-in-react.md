@@ -1,7 +1,7 @@
 ---
 title: "Types in React"
 description: "Props, children, event, hook and context types."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/types-in-react"
 quiz:
   - question: "With `product` being a `Product`, what happens on the last line?"

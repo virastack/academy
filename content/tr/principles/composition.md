@@ -1,7 +1,7 @@
 ---
 title: "Composition over Inheritance"
 description: "React'te neden kalıtım değil composition kullanılır."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "principles/composition"
 quiz:
   - question: "React'te kırmızı bir `DangerButton` yapmanın önerilen yolu hangisi?"

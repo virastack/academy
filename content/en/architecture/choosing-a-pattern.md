@@ -1,7 +1,7 @@
 ---
 title: "Choosing a pattern"
 description: "FSD, DDD, component-driven and Atomic Design: which one answers which question."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/choosing-a-pattern"
 quiz:
   - question: "Which pattern answers \"where does code go, and who imports whom?\""

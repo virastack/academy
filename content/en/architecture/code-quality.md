@@ -1,7 +1,7 @@
 ---
 title: "Code quality and team standards"
 description: "ESLint, Prettier, commit rules and automated checks in CI."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/code-quality"
 quiz:
   - question: "With Husky and lint-staged installed, why should the same checks also run in CI?"

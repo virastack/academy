@@ -1,7 +1,7 @@
 ---
 title: "CSRF, CORS and the security headers"
 description: "Preventing CSRF with SameSite, what CORS does, and the basic HTTP security headers."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/csrf-cors-and-headers"
 quiz:
   - question: "You opened CORS on your API only to `https://partner.example.com`. What happens to a plain form `POST` from an attacker's site?"
@@ -52,7 +52,7 @@ When the browser makes a request to a site, it adds that site's cookies by itsel
 
 > [!NOTE]
 >
-> The code in this lesson was tested in Chromium with `next@16.4.2`. The attacker page ran on `127.0.0.1:4000` and the application on `localhost:3123`; the browser counts those two as different sites.
+> The code in this lesson was tested in Chromium with `next@16.4.6`. The attacker page ran on `127.0.0.1:4000` and the application on `localhost:3123`; the browser counts those two as different sites.
 
 ## SameSite: the first defence
 

@@ -1,7 +1,7 @@
 ---
 title: "Feature flag ve yayın stratejisi"
 description: "Flags SDK, yüzdeli açılış, canary ve blue-green."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/feature-flags-and-release-strategy"
 quiz:
   - question: "Kullanıcıların %10'una özelliği bu satırla açmanın sorunu nedir?"

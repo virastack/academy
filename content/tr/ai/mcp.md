@@ -1,7 +1,7 @@
 ---
 title: "MCP"
 description: "MCP nedir? Figma, Playwright ve Next.js DevTools gibi sunucuları agent'a bağlama."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/mcp"
 quiz:
   - question: "Agent'ın bir Figma çerçevesini kendisi okuyabilmesi için hangisi gerekir?"

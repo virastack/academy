@@ -1,7 +1,7 @@
 ---
 title: "MCP"
 description: "What is MCP? Connecting servers like Figma, Playwright and Next.js DevTools to an agent."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/mcp"
 quiz:
   - question: "What does the agent need to be able to read a Figma frame by itself?"

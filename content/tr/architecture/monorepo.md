@@ -1,7 +1,7 @@
 ---
 title: "Monorepo"
 description: "pnpm workspace ve Turborepo ile paylaşılan paketler ve ortak UI kütüphanesi."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/monorepo"
 quiz:
   - question: "`workspace:*` protokolü ne sağlar?"

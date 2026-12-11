@@ -1,7 +1,7 @@
 ---
 title: "Çok dilli sayfa ve CI hattı"
 description: "Mevcut bir sayfayı iki dile çevirip lint, tip ve test kontrollerini CI'a bağlama."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/multilingual-ci-project"
 ---
 
@@ -23,7 +23,7 @@ Başlangıç ve çözüm GitHub'da: [examples/architecture/multilingual-ci-proje
 
 > [!NOTE]
 >
-> Proje `next@16.4.2`, `next-intl@4.14.9`, `pnpm@10.28.0`, `vitest@5.0.5` ve `@playwright/test@1.64.1` ile yazıldı. `cacheComponents` açık bırakıldı.
+> Proje `next@16.4.6`, `next-intl@4.14.9`, `pnpm@10.28.0`, `vitest@5.0.5` ve `@playwright/test@1.64.1` ile yazıldı. `cacheComponents` açık bırakıldı.
 
 ## Adım 1: Metinleri çıkarın
 

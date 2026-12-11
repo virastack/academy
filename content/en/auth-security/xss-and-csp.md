@@ -1,7 +1,7 @@
 ---
 title: "XSS and CSP"
 description: "dangerouslySetInnerHTML, unsafe URLs and Content Security Policy."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/xss-and-csp"
 quiz:
   - question: "Why does this component fail on the server?"
@@ -44,7 +44,7 @@ Malicious content arrives two ways. If a parameter in the URL is printed onto th
 
 > [!NOTE]
 >
-> The code in this lesson was tested in Chromium with `next@16.4.2`, `react@19.3.1` and `isomorphic-dompurify@4.6.0`.
+> The code in this lesson was tested in Chromium with `next@16.4.6`, `react@19.3.1` and `isomorphic-dompurify@4.6.0`.
 
 ## React protects you most of the time
 
@@ -194,7 +194,7 @@ Putting a CSP straight into production can break an analytics script or a third-
 
 > [!TIP]
 >
-> In Chromium-based browsers, the `require-trusted-types-for 'script'` directive blocks plain text being assigned to points such as `innerHTML` entirely. OWASP counts it among the few measures that remove DOM XSS as a class.[^2] [Philippe De Ryck](https://pragmaticwebsecurity.com/about) explains how to use it together with DOMPurify in React.[^4]
+> The `require-trusted-types-for 'script'` directive blocks plain text being assigned to points such as `innerHTML`; a value can only get there through a Trusted Types policy. It has been supported since Chrome 83, Firefox 148 and Safari 26.[^10] OWASP stresses that Trusted Types does not clean the input itself, that cleaning is the policy's job, and that a loose policy weakens the protection.[^2] [Philippe De Ryck](https://pragmaticwebsecurity.com/about) explains how to use it together with DOMPurify in React.[^4]
 
 ## Try it yourself
 
@@ -212,7 +212,7 @@ Putting a CSP straight into production can break an analytics script or a third-
 ## Sources
 
 1. [MDN: Cross-site scripting (XSS)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS) *(doc)* — The kinds of XSS, output encoding, the dangerous DOM APIs, CSP being a second defence, and what a strict CSP blocks.
-2. [OWASP: Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) *(doc)* — The framework holes, React 19's `javascript:` block and its limit, the DOMPurify recommendation and keeping it current, and Trusted Types.
+2. [OWASP: Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) *(doc)* — The framework holes, React 19's `javascript:` block and its limit, the DOMPurify recommendation and keeping it current, and the limits of Trusted Types.
 3. [React: Dangerously setting the inner HTML](https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html) *(doc)* — The prop's risk and the advice to create the `{ __html }` object where the HTML is produced.
 4. [Philippe De Ryck](https://pragmaticwebsecurity.com/about): [Securing SPAs with Trusted Types](https://auth0.com/blog/securing-spa-with-trusted-types/) *(article)* — June 15, 2021. React not cleaning the content, DOMPurify and the Trusted Types policies.
 5. [DOMPurify](https://github.com/cure53/DOMPurify) *(repo)* — The usage, the DOM requirement on the server and the warning about keeping jsdom current.
@@ -220,3 +220,4 @@ Putting a CSP straight into production can break an analytics script or a third-
 7. [Google: CSP Is Dead, Long Live CSP!](https://research.google.com/pubs/pub45542.html) *(research)* — Weichselbaum, Spagnuolo, Lekies and Janc, ACM CCS 2016. 94.72% of 26,011 policies being bypassable, and the nonce-based approach.
 8. [Lukas Weichselbaum](https://research.google/people/lukasweichselbaum/): [Mitigate cross-site scripting (XSS) with a strict CSP](https://web.dev/articles/strict-csp) *(article)* — Last updated September 13, 2024. The nonce, `'strict-dynamic'`, `object-src` and `base-uri`, and the migration with Report-Only.
 9. [Next.js: Content Security Policy](https://nextjs.org/docs/app/guides/content-security-policy) *(doc)* — The nonce with `proxy.ts`, the automatic nonce insertion, dynamic rendering being required, and `'unsafe-eval'` in development.
+10. [MDN: Content-Security-Policy: require-trusted-types-for directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) *(doc)* — The assignments the directive blocks, and browser support.

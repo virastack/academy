@@ -1,7 +1,7 @@
 ---
 title: "Error handling"
 description: "Expected errors, error.tsx and retry, catchError and notFound."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/error-handling"
 quiz:
   - question: "If the product does not exist, what is shown?"
@@ -136,7 +136,7 @@ export default function ProductsError({
 Three details:[^4]
 
 - `retry()` **fetches the segment's data again** and re-renders it. It became stable in 16.3. The `reset()` in older examples only clears the error state and does not refetch.
-- The type of `error` is `unknown`. Narrow it before reading `message` or `digest`. The documentation gives the `instanceof Error` example, but a server error thrown inside Suspense may not pass that check; checking for the field itself, as in `"digest" in error`, is safer *(see [Error monitoring](/academy/production/error-monitoring))*.
+- The type of `error` is `unknown`. Narrow it before reading `message` or `digest`. An error from a Server Component is an `Error` instance, and the documentation recommends narrowing with `instanceof Error`. If you name the component `Error`, that name shadows the global class and the check always returns `false`; pick a name like `ProductsError` *(see [Error monitoring](/academy/production/error-monitoring))*.
 - In production, Server Component errors arrive with a generic message so that no detail leaks. `error.digest` lets you find the matching entry in the server logs.
 
 To catch errors in the root layout there is `app/global-error.tsx`. Because it replaces the root layout, it writes its own `<html>` and `<body>` tags.[^1]

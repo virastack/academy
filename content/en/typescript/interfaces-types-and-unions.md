@@ -1,7 +1,7 @@
 ---
 title: "Interface, type and union"
 description: "Object shapes, type aliases, unions and literal types."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/interfaces-types-and-unions"
 quiz:
   - question: "What happens on the last line?"

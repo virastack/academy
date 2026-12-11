@@ -1,7 +1,7 @@
 ---
 title: "CI'da çalıştırma"
 description: "GitHub Actions, sharding ve kırılgan testler."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/running-in-ci"
 quiz:
   - question: "`if: ${{ !cancelled() }}` neden var?"

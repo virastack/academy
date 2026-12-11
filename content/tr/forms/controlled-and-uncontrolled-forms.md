@@ -1,7 +1,7 @@
 ---
 title: "Controlled ve uncontrolled formlar"
 description: "Değeri kimin tuttuğu, FormData ve yaygın hatalar."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/controlled-and-uncontrolled-forms"
 quiz:
   - question: "Kullanıcı bu alana yazmaya çalışınca ne olur?"

@@ -1,7 +1,7 @@
 ---
 title: "AI SDK ve streaming sohbet"
 description: "useChat, streamText, model sağlayıcısı seçimi ve akan yanıtı arayüze yansıtma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/ai-sdk-and-streaming-chat"
 quiz:
   - question: "Kullanıcı Gönder'e bastı, istek gitti ama modelden henüz ilk parça gelmedi. `useChat`'in `status` değeri nedir?"
@@ -35,14 +35,14 @@ quiz:
       - "`error.stack`"
       - "`error.message`"
     answer: 1
-    explanation: "Hata mesajları sunucuya ait iç bilgiler taşıyabilir. `onError` verilmezse client'a `An error occurred.` gider; client'ta hata `error` nesnesinde görünür ve `regenerate()` ile yeniden denenebilir."
+    explanation: "Hata mesajları sunucuya ait iç bilgiler taşıyabilir. `onError` verilmezse akış hatalarında client'a `An error occurred.` gider; client'ta hata `error` nesnesinde görünür ve `regenerate()` ile yeniden denenebilir."
 ---
 
 Yapay zekâ yanıtının tamamını beklemek yerine, model ürettikçe parça parça göstermek sohbet arayüzünün temelidir: kullanıcı yanıtı hazır olur olmaz görmeye başlar.[^1] AI SDK bu işi ikiye böler. Server'da `streamText` modeli çağırır, client'ta `useChat` gelen akışı mesaj durumuna çevirir.[^1]
 
 > [!NOTE]
 >
-> Bu rehberdeki kodlar `ai@7.0.140` ve `@ai-sdk/react@4.0.143` ile çalıştırıldı; ikisi de 15 Ekim 2026'da npm'deki `latest` sürümdü.[^2] Eski öğreticilerdeki `input`, `handleSubmit` ve `append` gibi alanlar `useChat`'in döndürdüğü nesnede artık yok. Karşılıkları rehberin sonundaki tabloda.
+> Bu rehberdeki kodlar `ai@7.0.173` ve `@ai-sdk/react@4.0.177` ile çalıştırıldı; ikisi de 17 Kasım 2026'da npm'deki `latest` sürümdü.[^2] Eski öğreticilerdeki `input`, `handleSubmit` ve `append` gibi alanlar `useChat`'in döndürdüğü nesnede artık yok. Karşılıkları rehberin sonundaki tabloda.
 
 | Parça | Nerede | Ne yapar |
 | --- | --- | --- |
@@ -202,7 +202,7 @@ export default function Chat() {
 
 ### Hata mesajı
 
-Server'da bir hata olursa client'a varsayılan olarak gizlenmiş bir mesaj gider: `An error occurred.`[^1] Kendi mesajınızı `toUIMessageStream` içindeki `onError` ile verin:
+Akış sırasında server'da bir hata olursa client'a varsayılan olarak gizlenmiş bir mesaj gider: `An error occurred.`[^1] Başarısız araç çağrıları bunun dışındadır: client, modelin aldığı hata metninin aynısını alır *(bkz. [Tool Calling ve Structured Output](/academy/ai/tool-calling-and-structured-output))*.[^1] Kendi mesajınızı `toUIMessageStream` içindeki `onError` ile verin. Bu fonksiyon, `redactToolErrors: false` demediğiniz sürece araç hatalarının client'a giden metnini de değiştirir:[^1]
 
 ```ts
 toUIMessageStream({

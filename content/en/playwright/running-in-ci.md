@@ -1,7 +1,7 @@
 ---
 title: "Running in CI"
 description: "GitHub Actions, sharding and flaky tests."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/running-in-ci"
 quiz:
   - question: "Why is `if: ${{ !cancelled() }}` there?"

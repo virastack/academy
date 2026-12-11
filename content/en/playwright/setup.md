@@ -1,7 +1,7 @@
 ---
 title: "Setup"
 description: "Adding Playwright, the configuration and webServer."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/setup"
 quiz:
   - question: "With `npm run dev` running in a terminal, what happens when you run `npx playwright test` locally?"

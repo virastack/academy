@@ -1,7 +1,7 @@
 ---
 title: "Hooks and permission modes"
 description: "Binding the agent to rules: format, lint and test gates, blocking dangerous commands, and permission modes."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/hooks"
 quiz:
   - question: "In this `PreToolUse` script, which exit code replaces `?` to block the action and pass the stderr message to the agent?"

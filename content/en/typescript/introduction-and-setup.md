@@ -1,7 +1,7 @@
 ---
 title: "Introduction and setup"
 description: "What TypeScript is, why it is used and type checking in a first project."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/introduction-and-setup"
 quiz:
   - question: "You save this line while the Vite dev server is running. What happens?"
@@ -136,7 +136,7 @@ The template comes with `src/main.tsx` and `src/App.tsx` ready, and three tsconf
 
 > [!NOTE]
 >
-> As of October 2026 the `create-vite` 9.2 template installs the `typescript` package as `~6.0.2`, while the latest release on npm is 7.0. The reason for the gap is in the TypeScript 7 section below.
+> As of November 2026 the `create-vite` 9.3 template installs the `typescript` package as `~7.0.2`, so a new project starts on TypeScript 7 directly. What that release brings is in the TypeScript 7 section below.
 
 The tsconfig files tell the compiler which files to check and under which rules; the detail is in [tsconfig and strict mode](/academy/typescript/tsconfig-and-strict-mode).
 
@@ -200,7 +200,7 @@ It is ideal for scripts and small tools. In a React application, Vite or Next.js
 
 TypeScript 7, released on July 8, 2026, is the **native** version of the compiler, ported to the Go language. It is typically 8 to 12 times faster on a full build; installing it and the `tsc` command stay the same.[^10] `strict` is now on by default.
 
-TypeScript 7 does not offer a JavaScript API yet. Tools that use TypeScript as a library *(typescript-eslint, Vue and Svelte among them)* work with 6.0 for now, and the `@typescript/typescript6` package was published for that.[^10] That is why the Vite template still installs 6.0. Next.js, on the other hand, uses the project's own `tsc` command during `next build`, so it works with TypeScript 7 directly.[^8]
+Stable TypeScript 7.0 does not offer a JavaScript API; the new API started arriving with the 7.1 beta.[^10][^11] Tools that use TypeScript as a library *(typescript-eslint, Vue and Svelte among them)* work with 6.0 for now, and the `@typescript/typescript6` package was published for that.[^10] The Vite template lints with `oxlint`, which does not rely on the TypeScript API, and installs 7.0 directly. Next.js, on the other hand, uses the project's own `tsc` command during `next build`, so it works with TypeScript 7 directly.[^8]
 
 If you are just starting out, the split barely affects you: code that compiles cleanly on 6.0 compiles the same way on 7.0.[^10]
 
@@ -214,9 +214,9 @@ If you are just starting out, the split barely affects you: code that compiles c
 ## Going deeper
 
 - **Official docs:** the "The Basics" chapter of the TypeScript Handbook; static type checking, `tsc` and erased types.[^2]
-- **Book:** the "TypeScript In The Development Pipeline" chapter of [Matt Pocock](https://www.mattpocock.com/)'s Total TypeScript Essentials, readable online.[^11]
-- **Book:** [Dan Vanderkam](https://danvk.org/)'s Effective TypeScript *(2nd edition, 2024, 83 items)*.[^12]
-- **Talk:** Anders Hejlsberg's "A 10x faster TypeScript" on porting the compiler to Go *(Microsoft Developer, 2025, 14 min)*.[^13]
+- **Book:** the "TypeScript In The Development Pipeline" chapter of [Matt Pocock](https://www.mattpocock.com/)'s Total TypeScript Essentials, readable online.[^12]
+- **Book:** [Dan Vanderkam](https://danvk.org/)'s Effective TypeScript *(2nd edition, 2024, 83 items)*.[^13]
+- **Talk:** Anders Hejlsberg's "A 10x faster TypeScript" on porting the compiler to Go *(Microsoft Developer, 2025, 14 min)*.[^14]
 - **Practice:** every example in this lesson runs in the TypeScript Playground.[^4]
 
 ## Sources
@@ -231,6 +231,7 @@ If you are just starting out, the split barely affects you: code that compiles c
 8. [Next.js: TypeScript](https://nextjs.org/docs/app/api-reference/config/typescript) *(doc)* — Type checking during `next build`, `ignoreBuildErrors` and use with TypeScript 7.
 9. [Node.js: Modules — TypeScript](https://nodejs.org/api/typescript.html) *(doc)* — The versions where type stripping is the default, the unsupported syntax and the absence of type checking.
 10. [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) *(article)* — The native compiler, the 8–12x speed-up, the new defaults and tool compatibility through `@typescript/typescript6`.
-11. [Matt Pocock](https://www.mattpocock.com/): [TypeScript In The Development Pipeline](https://www.totaltypescript.com/books/total-typescript-essentials/typescript-in-the-development-pipeline) *(article)* — The browser not being able to run TypeScript, Vite not type checking, and `tsc --noEmit` in CI.
-12. [Dan Vanderkam](https://danvk.org/): [Effective TypeScript](https://effectivetypescript.com/) *(article)* — The 83-item book, and a blog of TypeScript writing.
-13. [Anders Hejlsberg: A 10x faster TypeScript](https://www.youtube.com/watch?v=pNlq-EVld70) *(video)* — About 14 minutes. The decision to go native with Go, and the first measurements.
+11. [Announcing TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) *(article)* — October 20, 2026. The new API, with entry points such as `typescript/sync` and `typescript/async`.
+12. [Matt Pocock](https://www.mattpocock.com/): [TypeScript In The Development Pipeline](https://www.totaltypescript.com/books/total-typescript-essentials/typescript-in-the-development-pipeline) *(article)* — The browser not being able to run TypeScript, Vite not type checking, and `tsc --noEmit` in CI.
+13. [Dan Vanderkam](https://danvk.org/): [Effective TypeScript](https://effectivetypescript.com/) *(article)* — The 83-item book, and a blog of TypeScript writing.
+14. [Anders Hejlsberg: A 10x faster TypeScript](https://www.youtube.com/watch?v=pNlq-EVld70) *(video)* — About 14 minutes. The decision to go native with Go, and the first measurements.

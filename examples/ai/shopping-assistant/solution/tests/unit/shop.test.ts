@@ -101,8 +101,10 @@ describe('approval and authorization', () => {
     await chat.addToolApprovalResponse({ id: toolPart(chat, 'addToCart').approval.id, approved: true });
     await waitFor(() => toolPart(chat, 'addToCart').state === 'output-error' && chat.status === 'ready');
     expect(getCart('u3')).toEqual([]);
-    // The server's internal error message must not reach the model
+    // The server's internal error message must reach neither the model nor the client
     expect(JSON.stringify(model.doStreamCalls[1].prompt)).not.toContain('Product not found');
+    expect(toolPart(chat, 'addToCart').errorText).toContain('The product could not be added to the cart.');
+    expect(toolPart(chat, 'addToCart').errorText).not.toContain('Product not found');
   });
 
   it('the cart is private to the user', async () => {

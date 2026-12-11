@@ -1,7 +1,7 @@
 ---
 title: "Mock"
 description: "vi.fn, vi.mock and mocking an API with MSW."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/mock"
 quiz:
   - question: "Why does this mock not work?"
@@ -17,17 +17,17 @@ quiz:
       - "`trackEvent` is not exported"
     answer: 0
     explanation: "`vi.mock` runs before the imports. That is why the factory cannot use other variables from the file; write the call at the top level."
-  - question: "Why does this line fail in a test?"
+  - question: "With the lesson's setup (`environment: \"jsdom\"`, handlers for `https://api.shop.test`, `onUnhandledFrame: \"error\"`), why does this line fail in a test?"
     lang: ts
     code: |-
       await fetch("/products");
     options:
-      - "There is no handler for `GET`"
       - "`fetch` does not exist in jsdom"
-      - "MSW blocks relative URLs"
-      - "A relative URL cannot be resolved in Node; use a full URL"
+      - "MSW can never intercept relative URLs"
+      - "jsdom cannot resolve a relative URL and throws `Failed to parse URL`"
+      - "The request goes to `http://localhost:3000/products` and matches no handler"
     answer: 3
-    explanation: "Give `fetch` a full URL in tests (`https://api.shop.test/products`). A relative URL can fail with `Failed to parse URL`, depending on the test environment."
+    explanation: "In jsdom a relative URL is resolved against the page's address, which Vitest sets to `http://localhost:3000/`. The handler is defined for a different address, so MSW rejects the request as unhandled. Use the same full URL in the application code and in the handler."
   - question: "In a `ProductCard` test, which one should be mocked?"
     options:
       - "Your own `PriceTag` component used inside the card"
@@ -184,7 +184,7 @@ export async function fetchProducts(): Promise<Product[]> {
 
 > [!WARNING]
 >
-> Do not use a relative URL such as `fetch("/products")` in a test. In the Node environment a relative URL cannot be resolved and the request fails. Use the full URL.
+> Do not use a relative URL such as `fetch("/products")` in a test. In a run with `vitest@5.1`, jsdom and MSW 3, the request was resolved against the default address Vitest gives jsdom, as `http://localhost:3000/products`. The handler is defined for `https://api.shop.test`, so nothing matched and MSW reported `intercepted a request without a matching request handler`. With `environment: "node"`, a relative URL cannot be resolved at all. Use the same full URL in the application code and in the handler.
 
 Install the package:[^8]
 

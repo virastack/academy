@@ -1,7 +1,7 @@
 ---
 title: "Domain odaklı frontend"
 description: "DDD'den frontend'e ne alınır: ortak dil ve bağlam sınırları."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/domain-driven-frontend"
 quiz:
   - question: "Tasarımda \"sipariş\", API'de `purchase`, kodda `Txn` deniyor. DDD'nin hangi fikri bu sorunu hedefler?"

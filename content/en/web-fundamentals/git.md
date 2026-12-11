@@ -1,7 +1,7 @@
 ---
 title: "Git"
 description: "Version control with commits, branches and a remote."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/git"
 quiz:
   - question: "`.env` is now in `.gitignore`. What does Git do?"

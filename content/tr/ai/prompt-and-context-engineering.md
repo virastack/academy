@@ -1,7 +1,7 @@
 ---
 title: "Prompt ve context engineering"
 description: "İyi istek yazma, doğru bağlam verme, CLAUDE.md/AGENTS.md ve proje kural dosyaları."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/prompt-and-context-engineering"
 quiz:
   - question: "20.000 token'ı aşan bir log yapıştırıp onunla ilgili soru soracaksınız. Hangi sıralama önerilir?"

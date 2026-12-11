@@ -1,7 +1,7 @@
 ---
 title: "The first test and locators"
 description: "getByRole, strict mode, filtering and within()."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/first-test-and-locators"
 quiz:
   - question: "When this line runs, what happens on the page?"

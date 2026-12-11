@@ -1,7 +1,7 @@
 ---
 title: "Kod kalitesi ve ekip standartları"
 description: "ESLint, Prettier, commit kuralları ve CI ile otomatik kontrol."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/code-quality"
 quiz:
   - question: "Husky ve lint-staged kurulu olduğu hâlde aynı kontroller neden CI'da da çalışmalıdır?"

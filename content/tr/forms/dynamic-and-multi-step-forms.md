@@ -1,7 +1,7 @@
 ---
 title: "Dinamik alanlar ve çok adımlı formlar"
 description: "useFieldArray, Controller ve adım adım doğrulama."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/dynamic-and-multi-step-forms"
 quiz:
   - question: "`useFieldArray` listesinde key için doğru değer nedir?"
@@ -271,7 +271,7 @@ export default function Page() {
 
 - **Resmi doküman:** "useFieldArray"; tüm işlemler, kurallar ve örnekler.[^2]
 - **Resmi doküman:** "Controller"; controlled bileşenleri bağlamak.[^4]
-- **Resmi doküman:** "Advanced Usage"; sihirbaz formlar ve FormProvider performansı.[^7]
+- **Resmi doküman:** "Multi-step forms"; tek formla ve sayfa başına bir formla sihirbaz akışları.[^7]
 
 ## Kaynaklar
 
@@ -281,7 +281,7 @@ export default function Page() {
 4. [React Hook Form: Controller](https://react-hook-form.com/docs/usecontroller/controller) *(doc)* — `render`, `field`, `fieldState`, `onBlur`, `ref` ve `undefined` kuralı.
 5. [React Hook Form: FormProvider](https://react-hook-form.com/docs/formprovider) *(doc)* — Form nesnesini Context'le paylaşmak.
 6. [React Hook Form: useFormState](https://react-hook-form.com/docs/useformstate) *(doc)* — Belirli bir alanın durumuna abone olmak.
-7. [React Hook Form: Advanced Usage](https://react-hook-form.com/advanced-usage#WizardFormFunnel) *(doc)* — Sihirbaz form ve FormProvider performansı.
+7. [React Hook Form: Multi-step forms](https://react-hook-form.com/advanced-usage/multi-step-forms) *(doc)* — Tek formla ya da sayfa başına bir formla sihirbaz akışları.
 8. [React Hook Form: trigger](https://react-hook-form.com/docs/useform/trigger) *(doc)* — Seçili alanları doğrulamak ve `shouldFocus`.
 9. [React Hook Form: useForm](https://react-hook-form.com/docs/useform#shouldUnregister) *(doc)* — `shouldUnregister` ve unmount olan alanların değeri.
 10. [Next.js: Caching](https://nextjs.org/docs/app/getting-started/caching#random-values-and-timestamps) *(doc)* — `crypto.randomUUID()` gibi rastgele değerlerin önceden render'da açıkça ele alınması ve Suspense ile istek anına bırakılması.

@@ -1,7 +1,7 @@
 ---
 title: "İş takibi"
 description: "Jira, ticket yazma, backlog, önceliklendirme ve estimation."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "glossary/work-tracking"
 ---
 

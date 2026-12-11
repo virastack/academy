@@ -1,7 +1,7 @@
 ---
 title: "Generative UI"
 description: "Tool sonucunu component olarak gösterme, yükleme ve hata durumları."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/generative-ui"
 quiz:
   - question: "Bu dersteki generative UI yaklaşımında model ne üretir?"
@@ -38,7 +38,7 @@ Generative UI'da model arayüz kodu üretmez. Bir aracı çağırır, aracın d�
 
 > [!NOTE]
 >
-> Bu rehberdeki kodlar `ai@7.0.140` ve `@ai-sdk/react@4.0.143` ile çalıştırıldı; bileşenler jsdom'da React 19.3 ile render edildi. Araç tanımı, `stopWhen` ve onay akışı için [Tool Calling ve Structured Output](/academy/ai/tool-calling-and-structured-output), `useChat` ve route kurulumu için [AI SDK ve Streaming Sohbet](/academy/ai/ai-sdk-and-streaming-chat) rehberine bakın. Eski öğreticilerdeki `streamUI` ve `createStreamableUI` AI SDK RSC paketine aittir. Doküman o paketi deneysel olarak işaretliyor ve production için AI SDK UI'yı öneriyor.[^3]
+> Bu rehberdeki kodlar `ai@7.0.173` ve `@ai-sdk/react@4.0.177` ile çalıştırıldı; bileşenler jsdom'da React 19.3 ile render edildi. Araç tanımı, `stopWhen` ve onay akışı için [Tool Calling ve Structured Output](/academy/ai/tool-calling-and-structured-output), `useChat` ve route kurulumu için [AI SDK ve Streaming Sohbet](/academy/ai/ai-sdk-and-streaming-chat) rehberine bakın. Eski öğreticilerdeki `streamUI` ve `createStreamableUI` AI SDK RSC paketine aittir. Doküman o paketi deneysel olarak işaretliyor ve production için AI SDK UI'yı öneriyor.[^3]
 
 ## Bir aracın arayüze yolculuğu
 
@@ -180,7 +180,7 @@ export function MessageParts({ message, live }: { message: GenMessage; live: boo
             }
 
           default:
-            // Bu istemcinin tanımadığı araçlar sessizce kaybolmasın.
+            // Bu client'ın tanımadığı araçlar sessizce kaybolmasın.
             return isToolUIPart(part) ? (
               <pre key={i} data-ui="unknown-tool">
                 {getToolName(part)}
@@ -269,16 +269,16 @@ return messages.map((message, index) => (
 | Tanınmayan araç | Client bu aracı bilmiyor | `default` koldaki yedek kart |
 | Akış yarıda kesildi | `stop()` | `live` bayrağı |
 
-- **`output-error`:** Doküman `part.errorText`'i gösteriyor.[^1] `toUIMessageStream`'e `onError` vermezseniz bu metin `An error occurred.` olur, verirseniz sizin metniniz gelir.[^4] Şemaya uymayan girdide `part.input` modelin ham, geçersiz girdisidir ve tipine güvenilmemelidir. Bileşene vermeyin.
+- **`output-error`:** Doküman `part.errorText`'i gösteriyor.[^1] Client varsayılan olarak modelin aldığı hata metninin aynısını alır: `execute`'un fırlattığı hatanın mesajı (`Error: ...`) olduğu gibi `part.errorText`'e gelir. `toUIMessageStream`'e `onError` verirseniz `redactToolErrors` varsayılan olarak açılır ve sizin metniniz gelir. `onError` olmadan `redactToolErrors: true` metni `An error occurred.` yapar.[^4] Şemaya uymayan girdide `part.input` modelin ham, geçersiz girdisidir ve tipine güvenilmemelidir. Bileşene vermeyin.
 - **Bileşen çökmesi:** Kayıtlı çıktı bileşenin beklediği şekilde değilse (ör. `status` enum'unda artık olmayan bir değer) `STATUS[status].toUpperCase()` hata fırlatır. `ToolBoundary` olmadan bu hata tüm sohbeti düşürür. Sınır varsa yalnızca o kart "This result cannot be shown." olur ve mesajın metni görünmeye devam eder.
 
 > [!DONT]
 >
-> Ham hata metnini ya da hata nesnesini kullanıcıya göstermeyin. `execute`'tan gelen mesajlar sunucuya ait iç bilgiler taşıyabilir.
+> Ham hata metnini ya da hata nesnesini kullanıcıya göstermeyin. Kartta sabit bir mesaj göstermek de yetmez: `part.errorText` akışla client'a yine ulaşır ve tarayıcının Ağ sekmesinde okunur. Bu metin sunucu adı, dosya yolu gibi iç bilgiler taşıyabilir.[^4]
 
 > [!DO]
 >
-> Araç başına sabit, anlaşılır bir mesaj yazın ("The order details could not be fetched.") ve ayrıntıyı sunucuda loglayın.
+> `execute` içinde hatayı yakalayın, ayrıntıyı sunucuda loglayın ve güvenli bir mesajla yeniden fırlatın *(bkz. [Tool Calling ve Structured Output](/academy/ai/tool-calling-and-structured-output))*. Şemaya uymayan girdide `execute` hiç çalışmaz ve hata metni modelin ürettiği girdiyi ve şema mesajlarını taşır. Bunu da gizlemek için `redactToolErrors: true` verin. Gizlenen metin modelin gördüğünden farklı olduğu için bazı modeller sonraki isteği reddedebilir; doküman bunun için seçenekleri listeliyor.[^4]
 
 ## Kaydedilen mesajlar
 
@@ -319,7 +319,7 @@ export async function loadValidated(stored: unknown[]): Promise<GenMessage[]> {
 1. [AI SDK: Generative User Interfaces](https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces) *(doc)* — Araç sonucunun bileşene prop olarak geçmesi ve `tool-<ad>` parçalarının render edilmesi.
 2. [Builder.io: Designing generative UI in an agent-native world](https://www.builder.io/blog/designing-generative-ui-in-an-agent-native-world) *(article)* — Araç çağrılarını hazır bileşenlere eşleme ve her istekte kod üretmenin maliyeti (26 Mayıs 2026).
 3. [AI SDK: RSC Overview](https://ai-sdk.dev/docs/ai-sdk-rsc/overview) *(doc)* — AI SDK RSC'nin deneysel durumu ve AI SDK UI önerisi.
-4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Araç parçası durumları, kısmi girdi akışı ve hata mesajı maskeleme.
+4. [AI SDK: Chatbot Tool Usage](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) *(doc)* — Araç parçası durumları, kısmi girdi akışı, client'a giden araç hata metni ve `redactToolErrors`.
 5. [Cloudscape Design System: Generative AI loading states](https://cloudscape.design/patterns/genai/genai-loading-states/) *(doc)* — İşleme ve akış aşamaları, yükleme göstergesi, 1 saniyeden kısa beklemeler ve erişilebilirlik.
 6. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — Ara sonuçlar için async generator `execute`.
 7. [AI SDK: Chatbot Message Persistence](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence) *(doc)* — Mesajları kaydetme, `messages` seçeneği ve `validateUIMessages`.

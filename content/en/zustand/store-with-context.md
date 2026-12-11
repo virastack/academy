@@ -1,7 +1,7 @@
 ---
 title: "A store with Context"
 description: "Initialising from props, reuse, testing and Next.js."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/store-with-context"
 quiz:
   - question: "Why is a module-level store created with `create` a problem in Next.js?"

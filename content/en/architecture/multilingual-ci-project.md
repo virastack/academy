@@ -1,7 +1,7 @@
 ---
 title: "A multilingual page and a CI pipeline"
 description: "Translating an existing page into two languages and tying the lint, type and test checks to CI."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/multilingual-ci-project"
 ---
 
@@ -23,7 +23,7 @@ The starter and the solution are on GitHub: [examples/architecture/multilingual-
 
 > [!NOTE]
 >
-> The project was written with `next@16.4.2`, `next-intl@4.14.9`, `pnpm@10.28.0`, `vitest@5.0.5` and `@playwright/test@1.64.1`. `cacheComponents` was left on.
+> The project was written with `next@16.4.6`, `next-intl@4.14.9`, `pnpm@10.28.0`, `vitest@5.0.5` and `@playwright/test@1.64.1`. `cacheComponents` was left on.
 
 ## Step 1: Extract the text
 

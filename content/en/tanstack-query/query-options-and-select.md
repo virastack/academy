@@ -1,7 +1,7 @@
 ---
 title: "queryOptions and select"
 description: "Query factories, typed cache reads and reducing renders by selecting data."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "tanstack-query/query-options-and-select"
 quiz:
   - question: "Why does TkDodo recommend `queryOptions` over a custom hook for sharing query settings?"

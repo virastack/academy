@@ -1,7 +1,7 @@
 ---
 title: "The slice pattern"
 description: "Splitting the store into small stores or into slices."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/slice-pattern"
 quiz:
   - question: "\"Add to cart\" both updates the cart list and opens the cart drawer. Which structure fits better?"

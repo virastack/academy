@@ -1,7 +1,7 @@
 ---
 title: "Error monitoring"
 description: "onRequestError, the error code, Sentry and useful alerts."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/error-monitoring"
 quiz:
   - question: "In production a Server Component throws. What does the user see in `error.tsx`?"
@@ -12,7 +12,7 @@ quiz:
       - "Only the HTTP 500 code"
     answer: 0
     explanation: "A server error reaches the browser without detail; the real message is hidden so it cannot leak sensitive information. Show the `digest` and support can find the same error in the logs."
-  - question: "Why did this narrowing fall short in the lesson's project?"
+  - question: "In this `app/error.tsx`, why is `digest` always `undefined` for an error from a Server Component?"
     lang: tsx
     code: |-
       export default function Error({ error }: { error: unknown }) {
@@ -21,11 +21,11 @@ quiz:
       }
     options:
       - "The `error` prop is always a `string`"
-      - "A server error thrown inside Suspense arrived as an object with `message`, `stack` and `digest` that did not pass `instanceof Error`"
-      - "`instanceof` does not work in TypeScript"
+      - "Inside the file, the name `Error` refers to the component itself; `instanceof` checks against this function, not the global `Error` class"
+      - "Server Component errors do not arrive as `Error` instances"
       - "`digest` only exists on client errors"
     answer: 1
-    explanation: "In Next.js 16 `error` is `unknown`. Instead of `instanceof Error`, check that the field exists and has the right type: `\"digest\" in error && typeof error.digest === \"string\"`."
+    explanation: "According to the Next.js docs, Server Component errors arrive as `Error` instances. Give the component another name such as `ErrorPage`, or check that the field exists and has the right type: `\"digest\" in error && typeof error.digest === \"string\"`."
   - question: "Which situation is most worth an alert?"
     options:
       - "Every new occurrence of a known error"
@@ -93,7 +93,7 @@ In Next.js 16 the `error` prop's type is `unknown`; you have to narrow it before
 
 > [!WARNING]
 >
-> Do not narrow it with `error instanceof Error`. In this guide's project, a server error thrown inside Suspense reached the browser as an object with `message`, `stack` and `digest` fields that did **not** pass the `instanceof Error` check. Check the field's presence and type, as above.
+> The documentation says Server Component errors arrive as an `Error` instance and can be narrowed with `instanceof Error`.[^1] But when the component is named `Error`, as in the documentation's example, the `Error` inside the file is no longer the global class; it is **the component itself**. In a production build with `next@16.4.6`, an error thrown inside Suspense was a real `Error` instance, yet `error instanceof Error` returned `false` in the component named `Error`. Give the component another name *(`ErrorPage`)*, or check the field's presence and type, as above.
 
 `global-error.tsx` catches the errors in the root layout. Because it replaces the root layout, it has to render its own `<html>` and `<body>` tags, and your global styles are not loaded there.[^1]
 

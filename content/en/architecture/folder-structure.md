@@ -1,7 +1,7 @@
 ---
 title: "Folder structure and naming"
 description: "A feature-based structure, file naming and import rules."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/folder-structure"
 quiz:
   - question: "This import works on macOS but fails with \"Module not found\" in CI. Why?"
@@ -62,7 +62,7 @@ src/
 ├── features/        # the feature modules
 ├── components/      # shared components (ui/, layout/, shared/)
 ├── hooks/           # shared hooks
-├── lib/             # configured library instances (the API client, date-fns)
+├── lib/             # configured library instances (api.ts, query-client.ts)
 ├── helpers/         # pure functions with no package imports
 ├── schemas/
 ├── stores/
@@ -71,10 +71,12 @@ src/
 ├── config/
 ├── providers/
 ├── styles/
+├── assets/          # files imported by code (URL-served ones go to public/)
+├── test/            # the test setup and helpers
 └── env.ts
 ```
 
-Before opening a new folder, look at whether it fits one of the existing ones.[^7]
+The rule asks for folders to be created only from this tree. Before opening a new folder, look at whether it fits one of the existing ones.[^7]
 
 The real decision is that the project code sits **outside** the routing folder:
 
@@ -92,14 +94,16 @@ Next.js has no opinion on the structure; it asks you to stay consistent with the
 features/cart/
 ├── api/          # the request functions and API hooks
 ├── components/
+├── constants/
+├── helpers/
 ├── hooks/
+├── icons/
 ├── schemas/      # the Zod schemas
 ├── stores/
-├── types/
-└── index.ts
+└── types/
 ```
 
-Alongside these there can be `constants/`, `data/` and `helpers/` too.[^7] Not every feature needs all of them; only open the folder you need.[^3]
+On Next.js, `actions/` is added for Server Actions. The rule defines no `index.ts` at the feature root.[^7] Not every feature needs all of them; only open the folder you need.[^7][^3]
 
 The test file sits next to the file it tests (`cart-summary.test.tsx`). The end-to-end tests, on the other hand, stay in the project root, because they are not tied to the `src/` structure.[^1]
 
@@ -151,11 +155,11 @@ Combine the features in the page:
 
 ```tsx
 // app/products/[id]/page.tsx
-import { ProductDetail } from '@/features/products'
-import { AddToCartButton } from '@/features/cart'
+import { ProductDetail } from '@/features/products/components/product-detail'
+import { AddToCartButton } from '@/features/cart/components/add-to-cart-button'
 ```
 
-Every feature exports the parts it opens to the outside through the `index.ts` at its root (see the `index.ts` section below).
+This example imports the files by their direct path. The pros and cons of a root `index.ts` are below.
 
 There is no import from inside `features/products` to `features/cart`. You will see how to enforce this rule with ESLint in the [Component and code organisation](/academy/architecture/component-organization) guide.
 

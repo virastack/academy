@@ -1,7 +1,7 @@
 ---
 title: "Server ve Client Components"
 description: "'use client' sınırı, composition, serileştirme ve server-only."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/server-and-client-components"
 quiz:
   - question: "Server Component'ten Client Component'e hangi prop geçemez?"

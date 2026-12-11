@@ -1,7 +1,7 @@
 ---
 title: "Kurulum ve araçlar"
 description: "Framework mü Vite mi, Strict Mode, lint kuralları ve AI ile React yazmak."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/setup-and-tooling"
 quiz:
   - question: "Development'ta bir Effect'in iki kez çalıştığını görüyorsunuz. Doğru yaklaşım hangisi?"
@@ -26,14 +26,21 @@ quiz:
       - "`create-react-app`"
     answer: 1
     explanation: "React ekibi yeni uygulamaya bir framework ile başlamayı önerir; SEO, ilk yükleme ve sunucu verisi önemliyse Next.js ya da React Router framework modu. Vite yalnızca tarayıcıda çalışan SPA için, Expo mobil için; `create-react-app` artık kullanılmıyor."
-  - question: "Uygulama çalışıyor ama render sırasında state değiştiriliyor ve bir component başka bir component'in içinde tanımlanmış. Bu hataları hangisi yakalar?"
+  - question: "Vite şablonunda, ayarına dokunmadan `npm run lint` çalıştırıyorsunuz. Oxlint bu component için ne raporlar?"
+    code: |-
+      export function ProductCard({ title }: { title: string }) {
+        const [count, setCount] = useState(0);
+        setCount(count + 1);
+        const Header = () => <h2>{title} ({count})</h2>;
+        return <Header />;
+      }
     options:
-      - "Vite şablonundaki Oxlint, varsayılan ayarıyla"
-      - "React DevTools'un Profiler sekmesi"
-      - "TypeScript'in `strict` modu"
-      - "`eslint-plugin-react-hooks`'un `recommended` preset'i"
-    answer: 3
-    explanation: "Vite şablonundaki Oxlint yalnızca `rules-of-hooks` kuralını açar. `eslint-plugin-react-hooks`'un `recommended` preset'i React Compiler analizine dayanan kurallarla render'da state değiştirmeyi ve component içinde component tanımlamayı yakalar."
+      - "Hiçbir şey; şablon ayarı yalnızca `rules-of-hooks` kuralını açar"
+      - "Bir `rules-of-hooks` hatası"
+      - "İki uyarı: render sırasında `setState` ve render sırasında component tanımlama"
+      - "Yalnızca TypeScript tip hatası"
+    answer: 2
+    explanation: "Şablon ayarı açıkça yalnızca birkaç kural yazar, ama Oxlint `correctness` kategorisini varsayılan olarak açar. `react/set-state-in-render` ve `react/static-components` bu kategoriden gelir ve uyarı olarak raporlanır. Hook'lar koşulsuz çağrıldığı için `rules-of-hooks` hata vermez."
 ---
 
 ## Bu rehber ne anlatıyor
@@ -107,9 +114,9 @@ createRoot(document.getElementById("root")!).render(
 
 React'in kuralları *(Rules of React)* çoğu zaman hata vermeden bozulur; uygulama çalışır ama yanlış davranır. Bu yüzden lint şarttır.
 
-Vite şablonundaki Oxlint yalnızca `rules-of-hooks` kuralını açar.[^6] React ekibinin kendi eklentisi `eslint-plugin-react-hooks` ise `recommended` preset'inde React Compiler'ın analizine dayanan kuralları da içerir: render sırasında state değiştirme, Effect içinde senkron `setState`, render'da `ref` okuma, component içinde component tanımlama gibi hataları yakalar. Bu kurallar compiler'ı kullanmasanız da çalışır.[^8]
+Vite şablonundaki Oxlint ayarı açıkça yalnızca `rules-of-hooks` gibi birkaç kural yazar, ama Oxlint `correctness` kategorisindeki kuralları varsayılan olarak açar.[^6][^8] Bu kategorideki React kuralları render sırasında state değiştirme, Effect içinde senkron `setState`, render'da `ref` okuma ve component içinde component tanımlama gibi hataları uyarı olarak işaretler. React ekibinin kendi eklentisi `eslint-plugin-react-hooks` de `recommended` preset'inde React Compiler'ın analizine dayanan aynı türden kuralları içerir. Bu kurallar compiler'ı kullanmasanız da çalışır.[^9]
 
-[Kod Kalitesi](/academy/architecture/code-quality) rehberindeki [!eslint] kurulumuna eklentiyi ekleyin:
+ESLint kullanan bir projede eklentiyi [Kod Kalitesi](/academy/architecture/code-quality) rehberindeki [!eslint] kurulumuna ekleyin:
 
 ```command
 npm install -D eslint-plugin-react-hooks
@@ -123,11 +130,11 @@ import { defineConfig } from "eslint/config";
 export default defineConfig([reactHooks.configs.flat.recommended]);
 ```
 
-`recommended` preset'i yeni kurallar eklendikçe güncellenir; kuralları tek tek açmak yerine onu kullanın.[^9]
+`recommended` preset'i yeni kurallar eklendikçe güncellenir; kuralları tek tek açmak yerine onu kullanın.[^10]
 
 ## React Compiler ve DevTools
 
-**React Compiler**, memoization'ı build sırasında otomatik ekler. Vite şablonunda build hızına etkisi yüzünden kapalı gelir.[^6] Vite'ta açmak için:[^10]
+**React Compiler**, memoization'ı build sırasında otomatik ekler. Vite şablonunda build hızına etkisi yüzünden kapalı gelir.[^6] Vite'ta açmak için:[^11]
 
 ```command
 npm install -D babel-plugin-react-compiler @rolldown/plugin-babel
@@ -146,11 +153,11 @@ export default defineConfig({
 
 Compiler'ın ne yaptığını ve `memo`/`useMemo` ile ilişkisini [React'te render performansı](/academy/performance-accessibility/render-performance) dersi anlatıyor.
 
-**React Developer Tools** tarayıcı eklentisidir. **Components** sekmesinde ağacı, props'u ve state'i görür, değerleri canlı değiştirirsiniz. **Profiler** sekmesi render sürelerini ölçer.[^11]
+**React Developer Tools** tarayıcı eklentisidir. **Components** sekmesinde ağacı, props'u ve state'i görür, değerleri canlı değiştirirsiniz. **Profiler** sekmesi render sürelerini ölçer.[^12]
 
 ## AI ile React yazarken
 
-Model'ler eski React kodunu çok gördüğü için eski kalıpları önerebilir. React ekibinin react.dev'i yazarken kullandığı agent skill'i bile modele *"kendi bilgine şüpheyle yaklaş; çoğu zaman eski ya da yanlış React kalıplarıyla eğitildin"* der.[^12] Sık görülen eski öneriler:
+Model'ler eski React kodunu çok gördüğü için eski kalıpları önerebilir. React ekibinin react.dev'i yazarken kullandığı agent skill'i bile modele *"kendi bilgine şüpheyle yaklaş; çoğu zaman eski ya da yanlış React kalıplarıyla eğitildin"* der.[^13] Sık görülen eski öneriler:
 
 | Eski öneri | Bugün |
 | :-- | :-- |
@@ -162,22 +169,22 @@ Model'ler eski React kodunu çok gördüğü için eski kalıpları önerebilir.
 
 Üç şey işe yarar:
 
-- **Güncel dokümanı bağlama verin.** react.dev, agent'lar için bir `llms.txt` dizini sunar ve her sayfanın sonuna `.md` eklediğinizde düz Markdown döner *(ör. `react.dev/learn/you-might-not-need-an-effect.md`)*.[^13]
+- **Güncel dokümanı bağlama verin.** react.dev, agent'lar için bir `llms.txt` dizini sunar ve her sayfanın sonuna `.md` eklediğinizde düz Markdown döner *(ör. `react.dev/learn/you-might-not-need-an-effect.md`)*.[^14]
 - **Lint'i bekçi yapın.** Yukarıdaki kurallar AI'ın yazdığı kodu da denetler. Agent'a *"commit'ten önce `npm run lint` çalıştır"* deyin.
 - **Kurallarınızı skill'e yazın.** Proje kurallarını ve Vercel'in `react-best-practices` gibi hazır skill'lerini [Skills](/academy/ai/skills) dersi anlatıyor.
 
 ## Kendin dene
 
 - `my-shop` projesini kurun, `App.tsx`'te bir metni değiştirin ve sayfanın yenilenmeden güncellendiğini görün.
-- `eslint-plugin-react-hooks`'u ekleyin. `App.tsx`'e bir component'in içinde ikinci bir component tanımlayın ve lint'in ne dediğini okuyun.
+- `App.tsx`'te bir component'in içinde ikinci bir component tanımlayıp kullanın. `npm run lint` hangi kuralla uyarıyor?
 - React DevTools'u kurun, Components sekmesinde `App`'i seçip state'ini değiştirin.
 - Bir AI aracına *"Vite ile React projesi kur"* deyin. Önerdiği komutu bu dersle karşılaştırın.
 
 ## Detaylı öğrenmek için
 
-- **Resmi doküman:** React'in Türkçe dokümanı; "Hızlı Başlangıç" ve "React'te Düşünmek" sayfaları ilk okuma için en iyi yer.[^14]
+- **Resmi doküman:** React'in Türkçe dokümanı; "Hızlı Başlangıç" ve "React'te Düşünmek" sayfaları ilk okuma için en iyi yer.[^15]
 - **Resmi doküman:** "Creating a React App" ve "Build a React App from Scratch" sayfaları; framework ile Vite arasındaki farkı anlatır.[^3][^4]
-- **Video:** React Conf 2025'teki "React and AI" paneli; React ekibi ve araç geliştiricileri AI ile React yazmayı tartışıyor *(1. gün yayını)*.[^15]
+- **Video:** React Conf 2025'teki "React and AI" paneli; React ekibi ve araç geliştiricileri AI ile React yazmayı tartışıyor *(1. gün yayını)*.[^16]
 - **Yazı:** [Kent C. Dodds](https://kentcdodds.com/)'un React'e başlamadan bilinmesi gereken JavaScript listesi.[^2]
 
 ## Kaynaklar
@@ -189,11 +196,12 @@ Model'ler eski React kodunu çok gördüğü için eski kalıpları önerebilir.
 5. [React Blog: Sunsetting Create React App](https://react.dev/blog/2025/02/14/sunsetting-create-react-app) *(doc)* — 14 Şubat 2025. CRA'nın yeni projeler için bırakılması ve geçiş yolları.
 6. [Vite: create-vite templates](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) *(repo)* — `react-ts` şablonu; Oxlint ayarı ve React Compiler'ın neden kapalı geldiği. create-vite 9.3 ile kontrol edildi.
 7. [React: StrictMode](https://react.dev/reference/react/StrictMode) *(doc)* — Development'ta çift render, Effect ve ref callback'lerinin yeniden çalıştırılması.
-8. [React: eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks) *(doc)* — Recommended kurallar ve React Compiler destekli lint'ler.
-9. [React: eslint-plugin-react-hooks README](https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/README.md) *(repo)* — Flat config kurulumu ve `recommended` preset'ini kullanma önerisi.
-10. [React: React Compiler Installation](https://react.dev/learn/react-compiler/installation) *(doc)* — Vite için `reactCompilerPreset` ve `@rolldown/plugin-babel` kurulumu.
-11. [React: React Developer Tools](https://react.dev/learn/react-developer-tools) *(doc)* — Tarayıcı eklentisi, Components ve Profiler sekmeleri.
-12. [React: react.dev react-expert skill](https://github.com/reactjs/react.dev/blob/main/.claude/skills/react-expert/SKILL.md) *(repo)* — React dokümanının agent skill'i; modelin eski React kalıplarına şüpheyle yaklaşması uyarısı.
-13. [React: Add llms.txt to react.dev](https://github.com/reactjs/react.dev/pull/8267) *(repo)* — react.dev'e `llms.txt` eklenmesi; sayfaların `.md` olarak sunulması.
-14. [React: Türkçe doküman](https://tr.react.dev/learn) *(doc)* — React dokümanının topluluk tarafından çevrilen Türkçe sürümü.
-15. [React: React Conf 2025, React and AI Panel](https://www.youtube.com/watch?v=zyVRg2QR6LA&t=18741s) *(video)* — 1. gün yayını. Lee Robinson moderatörlüğünde React ve AI paneli.
+8. [Oxc: Configuring Oxlint](https://oxc.rs/docs/guide/usage/linter/config.html) *(doc)* — `correctness` kategorisinin varsayılan olarak açık olması ve `plugins` alanı.
+9. [React: eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks) *(doc)* — Recommended kurallar ve React Compiler destekli lint'ler.
+10. [React: eslint-plugin-react-hooks README](https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/README.md) *(repo)* — Flat config kurulumu ve `recommended` preset'ini kullanma önerisi.
+11. [React: React Compiler Installation](https://react.dev/learn/react-compiler/installation) *(doc)* — Vite için `reactCompilerPreset` ve `@rolldown/plugin-babel` kurulumu.
+12. [React: React Developer Tools](https://react.dev/learn/react-developer-tools) *(doc)* — Tarayıcı eklentisi, Components ve Profiler sekmeleri.
+13. [React: react.dev react-expert skill](https://github.com/reactjs/react.dev/blob/main/.claude/skills/react-expert/SKILL.md) *(repo)* — React dokümanının agent skill'i; modelin eski React kalıplarına şüpheyle yaklaşması uyarısı.
+14. [React: Add llms.txt to react.dev](https://github.com/reactjs/react.dev/pull/8267) *(repo)* — react.dev'e `llms.txt` eklenmesi; sayfaların `.md` olarak sunulması.
+15. [React: Türkçe doküman](https://tr.react.dev/learn) *(doc)* — React dokümanının topluluk tarafından çevrilen Türkçe sürümü.
+16. [React: React Conf 2025, React and AI Panel](https://www.youtube.com/watch?v=zyVRg2QR6LA&t=18741s) *(video)* — 1. gün yayını. Lee Robinson moderatörlüğünde React ve AI paneli.

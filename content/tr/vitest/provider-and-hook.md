@@ -1,7 +1,7 @@
 ---
 title: "Provider ve hook"
 description: "Sepet Provider'ı, renderWithProviders ve renderHook."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/provider-and-hook"
 quiz:
   - question: "`CartProvider`'ın `initialItems` prop'u testlerde ne sağlar?"

@@ -1,7 +1,7 @@
 ---
 title: "How the web works"
 description: "The browser, HTTP request/response and DevTools."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/how-the-web-works"
 quiz:
   - question: "When this address is opened, which part of the URL is never sent to the server?"

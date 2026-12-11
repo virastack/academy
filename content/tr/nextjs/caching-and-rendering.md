@@ -1,7 +1,7 @@
 ---
 title: "Cache ve render modeli"
 description: "Cache Components, use cache, cacheLife, cacheTag ve statik kabuk."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/caching-and-rendering"
 quiz:
   - question: "Bu kodun sorunu ve çözümü nedir?"

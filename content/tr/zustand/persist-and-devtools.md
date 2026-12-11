@@ -1,7 +1,7 @@
 ---
 title: "Persist ve devtools"
 description: "Kalıcı state, migration, hydration ve Redux DevTools."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/persist-and-devtools"
 quiz:
   - question: "Sayfa yenilenince sepetteki ürünler kalsın ama çekmecenin açık olup olmadığı saklanmasın. Hangisi?"

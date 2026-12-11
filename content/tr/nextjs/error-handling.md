@@ -1,7 +1,7 @@
 ---
 title: "Hata yönetimi"
 description: "Beklenen hatalar, error.tsx ve retry, catchError ve notFound."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/error-handling"
 quiz:
   - question: "Ürün yoksa ne görünür?"
@@ -136,7 +136,7 @@ export default function ProductsError({
 Üç ayrıntı:[^4]
 
 - `retry()`, segmentin verisini **yeniden çekip** tekrar render eder. 16.3'te kararlı hâle geldi. Eski örneklerdeki `reset()` yalnızca hata durumunu temizler, veriyi tekrar çekmez.
-- `error` tipi `unknown`'dır. `message` ya da `digest` okumadan önce daraltın. Doküman `instanceof Error` örneğini verir, ama Suspense içinde fırlatılan bir sunucu hatası bu kontrolden geçmeyebilir; `"digest" in error` gibi alanın kendisini kontrol etmek daha güvenlidir *(bkz. [Hata izleme](/academy/production/error-monitoring))*.
+- `error` tipi `unknown`'dır. `message` ya da `digest` okumadan önce daraltın. Server Component'ten gelen hata bir `Error` örneğidir ve doküman `instanceof Error` ile daraltmayı önerir. Bileşene `Error` adını verirseniz bu ad global sınıfı gölgeler ve kontrol hep `false` döner; `ProductsError` gibi bir ad seçin *(bkz. [Hata izleme](/academy/production/error-monitoring))*.
 - Production'da Server Component hataları genel bir mesajla gelir; ayrıntı sızmasın diye. `error.digest`, sunucu loglarındaki kaydı bulmanızı sağlar.
 
 Kök layout'taki hataları yakalamak için `app/global-error.tsx` var. Kök layout'un yerini aldığı için kendi `<html>` ve `<body>` etiketlerini yazar.[^1]

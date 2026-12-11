@@ -1,7 +1,7 @@
 ---
 title: "Using it with TanStack Query"
 description: "Driving a query from a filter, and deriving state."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/with-tanstack-query"
 quiz:
   - question: "When the filter panel calls `setCategory(\"shoes\")`, what happens to the product list?"

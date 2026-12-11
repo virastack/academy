@@ -1,7 +1,7 @@
 ---
 title: "Server Actions ile form"
 description: "useActionState, sunucuda Zod ve sunucu hatası."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/forms-with-server-actions"
 quiz:
   - question: "Action hata durumunda neden gönderilen `values`'ı da döndürüyor?"
@@ -172,7 +172,7 @@ Action'ın döndürdüğü durumu ve bekleme bilgisini React yönetsin istiyorsa
 ```tsx
 "use client";
 
-import { startTransition, useActionState, useEffect } from "react";
+import { startTransition, useActionState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema } from "./schema";
@@ -182,21 +182,23 @@ export function ProfileForm() {
   const [state, submitAction, isPending] = useActionState<ProfileState, unknown>(updateProfile, {
     status: "idle",
   });
+  // Action'ın alan hatası formun hatası olur; useMemo nesneyi render'lar arasında sabit tutar.
+  const serverErrors = useMemo(
+    () =>
+      state.status === "error" && state.fieldErrors.username
+        ? { username: { type: "server", message: state.fieldErrors.username } }
+        : undefined,
+    [state],
+  );
   const {
     register,
     handleSubmit,
-    setError,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(profileSchema),
     defaultValues: { username: "" },
+    errors: serverErrors,
   });
-
-  useEffect(() => {
-    if (state.status === "error" && state.fieldErrors.username) {
-      setError("username", { type: "server", message: state.fieldErrors.username }, { shouldFocus: true });
-    }
-  }, [state, setError]);
 
   return (
     <form onSubmit={handleSubmit((values) => startTransition(() => submitAction(values)))} noValidate>
@@ -213,7 +215,7 @@ export function ProfileForm() {
 İki ayrıntı:
 
 - **`startTransition` şart.** Fonksiyon `<form action>`'a verilmediği için onu bir transition içinde çağırmalısınız. Unutursanız React "An async function with useActionState was called outside of a transition" hatası verir ve `isPending` güncellenmez.[^3]
-- **`useEffect` burada meşru.** React Hook Form dokümanı, action'ın döndürdüğü durumu `setError` ile forma yazmayı dış bir kaynağı senkronlamak olarak görür.[^7]
+- **`useEffect` gerekmez.** Action'ın döndürdüğü alan hataları `useForm`'un `errors` seçeneğiyle forma girer. Seçenek sabit bir nesne ister; her render'da yeni bir nesne formu tekrar tekrar günceller, bu yüzden `useMemo` var. Kullanıcı alanı düzenleyince sunucu hatası diğer hatalar gibi temizlenir.[^7]
 
 | | Doğal form + `useActionState` | RHF + action |
 | :-- | :-- | :-- |
@@ -271,7 +273,7 @@ if (fields.length > 0) {
 
 - **Resmi doküman:** Next.js, "How to create forms with Server Actions"; doğrulama, bekleme durumu ve iyimser güncelleme.[^1]
 - **Resmi doküman:** React, "useActionState"; durum, transition ve progressive enhancement.[^3]
-- **Resmi doküman:** React Hook Form, "Server Actions / useActionState"; iki dünyayı `useEffect` köprüsü kurmadan birleştirmek.[^7]
+- **Resmi doküman:** React Hook Form, "Server Actions"; iki dünyayı `useEffect` köprüsü kurmadan birleştirmek.[^7]
 
 ## Kaynaklar
 
@@ -281,6 +283,6 @@ if (fields.length > 0) {
 4. [React: Issue #29034](https://github.com/react/react/issues/29034) *(repo)* — Form action sonrası otomatik sıfırlama ve değerleri `defaultValue` ile korumak.
 5. [GOV.UK Design System: Validation](https://design-system.service.gov.uk/patterns/validation/) *(doc)* — Sunucuda her zaman doğrulamak ve hata sonrası değerleri korumak.
 6. [Zod: Migration guide](https://zod.dev/v4/changelog) *(doc)* — Zod 3'ten 4'e değişen hata API'leri.
-7. [React Hook Form: Advanced Usage](https://react-hook-form.com/advanced-usage#ServerActionsuseActionState) *(doc)* — `handleSubmit` içinden action çağırmak ve sunucu hatasını `setError` ile yazmak.
+7. [React Hook Form: Server Actions](https://react-hook-form.com/advanced-usage/server-actions) *(doc)* — `handleSubmit` içinden action çağırmak ve sunucu hatasını `errors` seçeneğiyle forma yazmak.
 8. [React Hook Form: setError](https://react-hook-form.com/docs/useform/seterror) *(doc)* — Sunucu hatası, `root` hataları ve temizlenmeleri.
 9. [React Hook Form: Form](https://react-hook-form.com/docs/useform/form) *(doc)* — `action` prop'una fonksiyon vermek *(7.84+)*.

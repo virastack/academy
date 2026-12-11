@@ -1,7 +1,7 @@
 ---
 title: "Feature-Sliced Design"
 description: "A frontend architecture with layers, slices and a one-way import rule."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/feature-sliced-design"
 quiz:
   - question: "In FSD, which import is allowed for the `features/add-to-cart` slice?"
@@ -35,7 +35,7 @@ quiz:
     explanation: "A slice exposes a public API, and outside code reaches it only through there. Use named re-exports; write relative imports inside a slice and absolute imports between slices."
 ---
 
-In the [Folder structure and naming](/academy/architecture/folder-structure) guide we saw arranging by feature. **Feature-Sliced Design** *(FSD)* adds rules on top of that: which layer a piece of code belongs to and what it can import. This guide covers FSD's model briefly, and shows its adaptation to Next.js and its use in [!virastack] Start.
+In the [Folder structure and naming](/academy/architecture/folder-structure) guide we saw arranging by feature. **Feature-Sliced Design** *(FSD)* adds rules on top of that: which layer a piece of code belongs to and what it can import. This guide covers FSD's model briefly, shows its adaptation to Next.js, and compares it with the structure of [!virastack] Start.
 
 ## The layers
 
@@ -90,9 +90,9 @@ If a slice holds both client and server-only modules, you are advised to put the
 
 ## In ViraStack Start
 
-[!virastack] Start's templates (Next.js and TanStack Start) come with a "Feature-Sliced" structure. According to ViraStack AI's architecture rule, code starts under `features/<feature>/` first. Every feature holds segments such as `api`, `components`, `hooks`, `schemas`, `stores` and `types`, plus an `index.ts` *(the public API)*. Features do not import each other, and from the outside they are reached only through `index.ts`. The route files only load the data and render a feature component.[^5]
+[!virastack] Start's templates *(Next.js and TanStack Start)* follow ViraStack AI's architecture rule. Code starts under `features/<feature>/` and moves to the shared folders under `src/` when a second feature needs it. A feature creates only the subfolders it needs: `api`, `components`, `constants`, `helpers`, `hooks`, `icons`, `schemas`, `stores`, `types`, plus `actions` on Next.js. Features do not import each other. Imports flow one way: shared folders, then features, then routes. The route files only load the data, set the metadata and render feature components.[^5]
 
-The difference from FSD's full model is this: there are no `pages`, `widgets` or `entities` layers, and the shared code sits in flat folders under `src/`. So Start uses FSD's **slice and public API** idea in a simplified form. Because FSD can be adopted incrementally, that partial use is legitimate; the layer rule can be added if the team and the code grow.[^1] This comparison is this guide's own reading.
+The rule does not mention FSD. What they share are feature slices, slices not importing each other, and a one-way import flow. Start has no FSD **layers** *(`pages`, `widgets`, `entities`)* and no **public API** file per slice; the shared code sits in flat folders under `src/`.[^5] Because FSD can be adopted incrementally, the layer rule can be added later if the team and the code grow.[^1] This comparison is this guide's own reading.
 
 ## When you don't need it
 

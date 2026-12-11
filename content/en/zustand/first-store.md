@@ -1,21 +1,26 @@
 ---
 title: "Your first store"
 description: "create, set, get, and reaching the store from outside React."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/first-store"
 quiz:
-  - question: "After `setTheme(\"dark\")`, what is `user`?"
+  - question: "After `setSort(\"price\")`, what is `filters`?"
     lang: ts
     code: |-
-      // state: { user: { name: "Ada", theme: "light" } }
-      setTheme: (theme) => set({ user: { theme } }),
+      type FilterState = {
+        filters: { category?: string; sort?: "price" | "name" };
+        setSort: (sort: "price" | "name") => void;
+      };
+
+      // state: { filters: { category: "audio", sort: "name" } }
+      setSort: (sort) => set({ filters: { sort } }),
     options:
-      - "TypeScript does not compile this line"
-      - "`{ theme: \"dark\" }`; `name` is lost"
+      - "It throws an error"
+      - "`{ sort: \"price\" }`; `category` is lost"
       - "Nothing changes"
-      - "`{ name: \"Ada\", theme: \"dark\" }`"
+      - "`{ category: \"audio\", sort: \"price\" }`"
     answer: 1
-    explanation: "`set` only merges one level deep. The `user` object is replaced as a whole, so `name` is lost. Copy the nested object yourself: `set((state) => ({ user: { ...state.user, theme } }))`."
+    explanation: "The fields are optional, so TypeScript does not object. But `set` only merges one level deep; the `filters` object is replaced as a whole, so `category` is lost. Copy the nested object yourself: `set((state) => ({ filters: { ...state.filters, sort } }))`."
   - question: "In a store without middleware, what does this action do?"
     lang: ts
     code: |-
@@ -130,7 +135,7 @@ type ProfileState = {
 
 const useProfileStore = create<ProfileState>()((set) => ({
   user: { name: "Ada", theme: "light" },
-  // ❌ set({ user: { theme } }) deletes the name field
+  // ❌ set({ user: { theme } }) does not compile; without types it would delete name
   setTheme: (theme) => set((state) => ({ user: { ...state.user, theme } })),
 }));
 ```

@@ -1,7 +1,7 @@
 ---
 title: "Giriş"
 description: "Frontend test nedir? Hangi araçlar kullanılır?"
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/introduction"
 quiz:
   - question: "Bir açılır menünün ekranın dışına taşıp taşmadığını (layout) test etmek istiyorsunuz. Hangisi uygundur?"

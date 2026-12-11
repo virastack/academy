@@ -1,7 +1,7 @@
 ---
 title: "Actions ve async güncellemeler"
 description: "Form action'ı, useActionState, useFormStatus ve useOptimistic."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/actions"
 quiz:
   - question: "Form gönderilirken `pending` ne olur?"

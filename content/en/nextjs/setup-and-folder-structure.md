@@ -1,7 +1,7 @@
 ---
 title: "Setup and project structure"
 description: "The create-next-app defaults, the app folder, the special files and where code goes."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/setup-and-folder-structure"
 quiz:
   - question: "Which file creates a new address?"

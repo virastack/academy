@@ -1,7 +1,7 @@
 ---
 title: "Masking and regex"
 description: "The displayed value, the raw value and @virastack/mask."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/masking-and-regex"
 quiz:
   - question: "What does this test return?"
@@ -24,24 +24,23 @@ quiz:
       - "`<input type=\"number\" />`"
     answer: 1
     explanation: "Phone, card and IBAN numbers are strings of digits. GOV.UK dropped `type=\"number\"`: screen readers do not recognise it, the mouse wheel changes the value, and long numbers can be rounded. Use a text field with a numeric keyboard."
-  - question: "In a form with `zodResolver`, why do `@virastack/mask`'s own validators not run?"
+  - question: "In a form with `zodResolver`, the schema does not run the card number's Luhn check. What makes the mask's own error (`card.invalid`) show up?"
     options:
-      - "The mask does not write the raw value to the form"
-      - "The validators attach through `register`'s `validate` rule, and `register` rules do not run when there is a resolver"
-      - "The validators only run on the server"
-      - "The package is incompatible with Zod"
+      - "By registering the field again with `register(\"card\", { validate })`"
+      - "By wrapping the resolver as `maskResolver(masks, zodResolver(schema))`"
+      - "By setting `mode: \"onChange\"`"
+      - "It cannot; the mask's checks only run on the server"
     answer: 1
-    explanation: "With a resolver, write every rule into the schema against the raw value. `z.creditCard()` covers cards, `z.iban()` covers IBANs, and a short checksum function covers the Turkish ID number."
+    explanation: "With a resolver, RHF does not run `register` rules. `maskResolver` runs the schema first, then adds the mask's check on the fields the schema did not reject; the message is a key such as `card.invalid`."
 ---
 
 ## The displayed value and the raw value
 
-A user who types `493012345678` into a phone field wants to see `+49 30 12345678` on screen; it is easier to read and to check. The server, meanwhile, expects `493012345678` with no spaces. A **mask** separates those two values:
+A user who types `4111111111111111` into a card field wants to see `4111 1111 1111 1111` on screen; it is easier to read and to check. The server, meanwhile, expects `4111111111111111` with no spaces. A **mask** separates those two values:
 
 | | Displayed value | Raw value |
 | :-- | :-- | :-- |
-| Phone | `+49 30 12345678` | `493012345678` |
-| IBAN | `DE89 3704 0044 0532 0130 00` | `89370400440532013000` |
+| IBAN | `DE89 3704 0044 0532 0130 00` | `DE89370400440532013000` |
 | Card | `4111 1111 1111 1111` | `4111111111111111` |
 
 A good mask does three things: it never lets a disallowed character be typed, it adds the separators itself, and it keeps the cursor in the right place. Ignoring the separators rather than making the user type them is GOV.UK's advice too: characters such as spaces and hyphens should not be a cause of errors.[^1]
@@ -61,8 +60,8 @@ You check the raw value's format with a regular expression. Forms need only a fe
 | `?` | Optional | `([.,]\d{1,2})?`: the decimal part may be there |
 
 ```ts
-const vatNumber = /^\d{9}$/; // 9 digits after the DE country code
-const mobilePhone = /^\d{8,15}$/; // 8 to 15 digits, country code included
+const vatNumber = /^DE\d{9}$/; // DE and 9 digits
+const mobilePhone = /^\+\d{8,15}$/; // + and 8 to 15 digits, country code included
 const price = /^\d+([.,]\d{1,2})?$/; // 249 or 249.90
 ```
 
@@ -96,55 +95,52 @@ npm install @virastack/mask
 ```tsx
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useViraMask } from "@virastack/mask";
+import { maskResolver, useViraMask } from "@virastack/mask";
 import { paymentSchema, type PaymentValues } from "./payment-schema";
+
+const paymentMasks = {
+  card: "card",
+  iban: { mask: "{DE}99 9999 9999 9999 9999 99", inputMode: "numeric" },
+  phone: "phone",
+  vatNumber: { mask: "{DE}999999999", inputMode: "numeric" },
+} as const;
 
 export function PaymentForm() {
   const form = useForm<PaymentValues>({
-    resolver: zodResolver(paymentSchema),
+    resolver: maskResolver(paymentMasks, zodResolver(paymentSchema)),
     defaultValues: { card: "", iban: "", phone: "", vatNumber: "" },
     mode: "onTouched",
   });
 
-  const masks = useViraMask({
-    form,
-    schema: {
-      card: "card",
-      iban: { displayPrefix: "DE", mask: "99 9999 9999 9999 9999 99", allowedChars: /[0-9]/ },
-      phone: { preset: "phone", displayPrefix: "+", mask: "99 99 99999999" },
-      vatNumber: { displayPrefix: "DE", mask: "999999999", allowedChars: /[0-9]/ },
-    },
-  });
+  const masks = useViraMask(form, paymentMasks);
 
   return (
     <form onSubmit={form.handleSubmit(savePayment)} noValidate>
       <label htmlFor="phone">Mobile phone</label>
-      <input id="phone" {...masks.phone} autoComplete="tel" />
+      <input id="phone" {...masks.phone} />
       {/* the same pattern for card, iban and vatNumber */}
     </form>
   );
 }
 ```
 
-You give `useViraMask` the form and which mask each field uses. For every field it returns an object holding the `ref`, the `name`, the `value` and the event handlers, which you spread onto the input. Do not `register` the field separately as well.[^4]
+You give `useViraMask` the form first, then which mask each field uses. For every field it returns an object holding the `ref`, the `name`, the `defaultValue`, the event handlers, the `inputMode` and the `autoComplete`, which you spread onto the input. Do not `register` the field separately as well.[^5]
 
-**The ready-made masks:** `card`, `expiry`, `cvv`, `tckn`, `phone`, `iban`, `taxNumber`, `date`, `zipCode`, `currency`, `numeric`, `alpha` and others. Each one brings the right `inputMode` and the characters it allows. To change a ready-made mask, pass an object: the default phone mask is `(999) 999-9999`, and above it was turned into an international layout. A `9` stands for one digit, and `displayPrefix` is shown on screen without going into the value.[^4]
+**The ready-made masks:** `phone`, `iban`, `card`, `cvv`, `expiry`, `tckn`, `vkn`, `plate`, `fullName`, `currency`, `number` and `date`. Each one brings the right `inputMode`, the characters it allows and its own check. `phone`, `iban`, `currency` and `number` take `country: "TR"` for the Turkish layout. The plain `"phone"` is the international E.164 format *(`+493012345678`)*; there is no US default. A ready-made mask takes no `mask` next to it. For a pattern of your own, pass only `mask`: a `9` is a digit, an `a` is a letter, and `{...}` is a fixed part that also goes into the value; other characters are defined with `tokens`.[^5]
 
 When the form is submitted, the values that arrive are raw:
 
 ```ts
-{ card: "4111111111111111", iban: "89370400440532013000", phone: "493012345678", vatNumber: "123456789" }
+{ card: "4111111111111111", iban: "DE89370400440532013000", phone: "+493012345678", vatNumber: "DE123456789" }
 ```
 
-The `iban` and `taxNumber` presets that come with the package carry Turkish layouts and checks, so the example above passes its own mask for those two fields.[^4]
-
-> [!WARNING]
->
-> In version 1.1.1 the mask object also holds a `rawValue` field. Spread the object straight onto an input and React warns in development: "React does not recognize the `rawValue` prop on a DOM element". To avoid the warning, pull the field out: `const { rawValue, ...phoneProps } = masks.phone;`.
+The `iban` preset accepts any country, so the user would type `DE` too. The example above passes its own pattern instead: the `{DE}` fixed part is shown and kept in the value, so the raw IBAN starts with `DE`. A schema rule such as `/^\d{20}$/` that expects digits only rejects it.[^5]
 
 ## The validation lives in Zod
 
-`@virastack/mask` has validators of its own too *(Luhn, IBAN, and the Turkish ID and tax number)*. They attach to the field through `register`'s `validate` rule. As you saw in the [React Hook Form with Zod](/academy/forms/react-hook-form-with-zod) lesson, `register` rules **do not run** when there is a resolver. Write every rule into the schema, against the raw value:[^5]
+The ready-made masks run checks of their own too *(Luhn, the IBAN checksum, the Turkish ID number)* and report an error as a key such as `card.invalid`. Those checks attach through `register`. As you saw in the [React Hook Form with Zod](/academy/forms/react-hook-form-with-zod) lesson, `register` rules **do not run** when there is a resolver.[^6] That is why the form above wraps its resolver in `maskResolver`: the schema runs first, and the mask's check is added on the fields the schema did not reject. Turning the keys into messages is up to you.[^7]
+
+A request that reaches the server does not go through the mask. Write the rules into the schema too, against the raw value:
 
 ```ts
 // payment-schema.ts
@@ -153,42 +149,41 @@ import { z } from "zod";
 /** The number of digits an EU VAT number has after its country code. */
 const vatLengths: Record<string, number> = { DE: 9, FR: 11, NL: 12, IT: 11 };
 
-export function isValidVatNumber(country: string, digits: string) {
-  const length = vatLengths[country];
-  return length !== undefined && digits.length === length;
+export function isValidVatNumber(value: string) {
+  const length = vatLengths[value.slice(0, 2)];
+  const digits = value.slice(2);
+  return length !== undefined && /^\d+$/.test(digits) && digits.length === length;
 }
 
 export const paymentSchema = z.object({
   card: z.creditCard("The card number is invalid; check the number."),
   iban: z
     .string()
-    .regex(/^\d{20}$/, "An IBAN must have 20 digits after DE.")
-    .refine((digits) => z.iban().validate(`DE${digits}`), "The IBAN is invalid; check the number."),
-  phone: z.string().regex(/^\d{8,15}$/, "Enter the phone number with its country code."),
-  vatNumber: z
-    .string()
-    .refine((digits) => isValidVatNumber("DE", digits), "A VAT number must be 9 digits after DE."),
+    .regex(/^DE\d{20}$/, "An IBAN must have 20 digits after DE.")
+    .refine((value) => z.iban().validate(value), "The IBAN is invalid; check the number."),
+  phone: z.string().regex(/^\+\d{8,15}$/, "Enter the phone number with its country code."),
+  vatNumber: z.string().refine(isValidVatNumber, "A VAT number must be 9 digits after DE."),
 });
 
 export type PaymentValues = z.infer<typeof paymentSchema>;
 ```
 
-- **The card:** `z.creditCard()` arrived with Zod 4.5; it checks for 12 to 19 digits and runs the Luhn check.[^6]
-- **The IBAN:** `z.iban()` arrived with Zod 4.6; it expects the electronic format, with the country code, no spaces and uppercase. The raw value gets `DE` prepended and is checked with `.validate()`.[^7]
+- **The card:** `z.creditCard()` arrived with Zod 4.5; it checks for 12 to 19 digits and runs the Luhn check.[^8]
+- **The IBAN:** `z.iban()` arrived with Zod 4.6; it expects the electronic format, with the country code, no spaces and uppercase. The mask's raw value is in exactly that format, so `.validate()` checks it as it is.[^9]
 - **The VAT number:** Zod has no ready-made format for it, and the arithmetic check differs per country, so the schema checks the length for the country and leaves the real confirmation to the tax authority's own service. Input such as `abc` cannot get through the mask, but not every request that reaches the server goes through a mask; the schema checks it anyway.
 
-When you do not keep more than one rule for the same field, RHF shows the first message: with an 8-digit VAT number the user sees "must be 9 digits", not a checksum error.
+When more than one rule fails for the same field, RHF shows the first message: with a 16-digit card number that fails the Luhn check the user sees the schema's message, not the mask's. With `maskResolver` too, the schema's message comes first; the mask's key only shows on a field the schema let through.
 
 > [!NOTE]
 >
-> Functions the package exports, such as `validateIBAN`, can be used in the browser. Because the package is marked `"use client"`, you cannot call them in a Server Action or in a schema that runs on the server. In a schema shared with the server, use a function of your own or one of Zod's formats.
+> The package's root entry ships the hook, so it is marked `"use client"`. In a Server Action or a schema shared with the server, import functions such as `isValidIBAN`, `isValidCard` and `parseMasked` from `@virastack/mask/server`.[^5]
 
 ## Try it yourself
 
-- Set the phone mask up and show the value written into the form with `form.watch("phone")`. Is it the same as the displayed value?
+- Set the IBAN mask up and show the value written into the form with `form.watch("iban")`. Is it the same as the displayed value?
 - Paste letters and spaces into the IBAN field. What happens?
-- Delete the VAT `refine` from the schema and add it back with `register("vatNumber", { validate: ... })`. Does it run while there is a resolver?
-- Write a length table for another country and bind it to the `vatNumber` mask.
+- Replace `z.creditCard()` in the schema with `z.string()` and type `4111111111111112`. Which error shows? What changes when you remove `maskResolver` and keep only `zodResolver`?
+- Add the length for another country to the table and give the `vatNumber` mask that country's fixed part, such as `{FR}`.
 - Make a price field `type="number"`; run the mouse wheel over it and try typing `e`.
 
 ## Going deeper
@@ -202,7 +197,9 @@ When you do not keep more than one rule for the same field, RHF shows the first 
 1. [GOV.UK Design System: Validation](https://design-system.service.gov.uk/patterns/validation/) *(doc)* — Not treating characters such as spaces and hyphens as errors.
 2. [MDN: Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) *(doc)* — Anchors, character sets and repetition counts.
 3. [GOV.UK Technology: Why the GOV.UK Design System team changed the input type for numbers](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/) *(article)* — February 24, 2020. The accessibility and data problems with `type="number"`, and `inputmode="numeric"`.
-4. [ViraStack: Mask](https://virastack.com/mask/) *(doc)* — `useViraMask`, the ready-made masks, the raw value and a custom mask.
-5. [React Hook Form: useForm](https://react-hook-form.com/docs/useform#resolver) *(doc)* — The built-in rules not running while there is a resolver.
-6. [Zod: Zod 4.5](https://zod.dev/blog/zod-4-5) *(doc)* — August 28, 2026. `z.creditCard()`.
-7. [Zod: Zod 4.6](https://zod.dev/blog/zod-4-6) *(doc)* — September 9, 2026. `z.iban()` and `.validate()`.
+4. [ViraStack: Mask](https://virastack.com/mask/) *(doc)* — `useViraMask`, the ready-made masks and the raw value.
+5. [ViraStack Mask: Upgrading from v1 to v2](https://virastack.com/mask/docs/upgrade) *(doc)* — `useViraMask(form, schema)`, the returned fields, the 2.x presets, `country: "TR"`, the IBAN raw value with its country code, and `@virastack/mask/server`.
+6. [React Hook Form: useForm](https://react-hook-form.com/docs/useform#resolver) *(doc)* — The built-in rules not running while there is a resolver.
+7. [ViraStack Mask: Validation](https://virastack.com/mask/docs/validation) *(doc)* — Error keys and `maskResolver`.
+8. [Zod: Zod 4.5](https://zod.dev/blog/zod-4-5) *(doc)* — August 28, 2026. `z.creditCard()`.
+9. [Zod: Zod 4.6](https://zod.dev/blog/zod-4-6) *(doc)* — September 9, 2026. `z.iban()` and `.validate()`.

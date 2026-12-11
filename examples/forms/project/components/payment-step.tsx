@@ -1,13 +1,13 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import type { ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function PaymentStep({ iban }: { iban: MaskInputProps }) {
+export function PaymentStep({ iban }: { iban: MaskField }) {
   const { register } = useFormContext<ApplicationInput>();
 
   return (

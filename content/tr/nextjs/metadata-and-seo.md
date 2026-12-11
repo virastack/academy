@@ -1,7 +1,7 @@
 ---
 title: "Metadata ve SEO"
 description: "metadata, generateMetadata, OG görseli, sitemap, robots ve JSON-LD."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/metadata-and-seo"
 quiz:
   - question: "`/products` sayfasının başlığı nedir?"

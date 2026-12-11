@@ -1,7 +1,7 @@
 ---
 title: "Ortam değişkenleri"
 description: "Yapılandırmayı koddan ayırmak, NEXT_PUBLIC_ ve Zod ile doğrulama."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/environment-variables"
 quiz:
   - question: "Tek bir Docker imajını önizlemede ve canlıda farklı `NEXT_PUBLIC_API_URL` değerleriyle çalıştırıyorsunuz. Tarayıcıdaki değer ne olur?"

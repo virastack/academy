@@ -1,7 +1,7 @@
 ---
 title: "Korumalı yönetim paneli"
 description: "Giriş, rol kontrolü ve güvenlik başlıklarıyla küçük bir panel."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/project"
 ---
 
@@ -30,7 +30,7 @@ Projenin çalışan hali GitHub'da: [examples/auth-security/project](https://git
 
 > [!NOTE]
 >
-> Proje `next@16.4.2`, `better-auth@1.7.12`, `better-sqlite3@13.0.3` ve `isomorphic-dompurify@4.6.0` ile yazıldı. Testler Chromium'da production build üzerinde çalıştırıldı.
+> Proje `next@16.4.6`, `better-auth@1.7.25`, `better-sqlite3@13.0.3` ve `isomorphic-dompurify@4.6.0` ile yazıldı. Testler Chromium'da production build üzerinde çalıştırıldı.
 
 ## Adım 1: Projeyi kurun
 
@@ -231,7 +231,7 @@ npm run build
 npm run test:e2e
 ```
 
-Build çıktısında bütün sayfalar `ƒ` *(dinamik)* görünmeli. `npm audit` geliştirme araçlarındaki bir açığı raporladı; `npm audit --omit=dev` ise sıfır açık gösterdi. Production'a giden paketlerle geliştirme araçlarını ayırarak okuyun.
+Build çıktısında bütün sayfalar `ƒ` *(dinamik)* görünmeli. `npm audit`, geliştirme araçlarında *(ESLint zincirindeki `minimatch`)* orta seviye bir açık raporladı ve bunu bağımlı 7 paket olarak saydı; `npm audit --omit=dev` ise sıfır açık gösterdi. Production'a giden paketlerle geliştirme araçlarını ayırarak okuyun.
 
 ## Kendin dene
 

@@ -1,7 +1,7 @@
 ---
 title: "CSRF, CORS ve güvenlik başlıkları"
 description: "SameSite ile CSRF önlemi, CORS'un ne yaptığı ve temel HTTP güvenlik başlıkları."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/csrf-cors-and-headers"
 quiz:
   - question: "API'nizde CORS'u yalnızca `https://partner.example.com`'a açtınız. Saldırganın sitesindeki sıradan bir form `POST`'u ne olur?"
@@ -52,7 +52,7 @@ Tarayıcı bir siteye istek atarken o sitenin cookie'lerini kendiliğinden ekler
 
 > [!NOTE]
 >
-> Bu dersteki kodlar `next@16.4.2` ile Chromium'da test edildi. Saldırgan sayfa `127.0.0.1:4000`'de, uygulama `localhost:3123`'te çalıştı; tarayıcı bu ikisini farklı site sayar.
+> Bu dersteki kodlar `next@16.4.6` ile Chromium'da test edildi. Saldırgan sayfa `127.0.0.1:4000`'de, uygulama `localhost:3123`'te çalıştı; tarayıcı bu ikisini farklı site sayar.
 
 ## SameSite: İlk savunma
 

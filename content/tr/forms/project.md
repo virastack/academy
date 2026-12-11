@@ -1,7 +1,7 @@
 ---
 title: "Satıcı başvuru formu"
 description: "Çok adımlı, maskeli ve sunucuda doğrulanan form."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/project"
 ---
 
@@ -12,9 +12,9 @@ Bir pazaryeri için satıcı başvuru formu yazacaksınız. Form:
 - Üç adımdan oluşur: mağaza, iletişim ve ödeme. "Next" yalnızca o adımın alanlarını doğrular ve ilk hatalı alana odaklanır.
 - Kullanıcı geri dönünce önceki adımların değerlerini korur.
 - Mağaza adımında 1 ile 3 arasında örnek ürün ister; satır eklenir ve silinir.
-- VAT numarası, telefon ve IBAN alanlarını maskeyle biçimlendirir; forma yalnızca rakamları yazar.
+- VAT numarası, telefon ve IBAN alanlarını maskeyle biçimlendirir; forma ayırıcısız ham değeri yazar.
 - IBAN'ın sağlamasını Zod ile kontrol eder; fiyatı `249.90` ya da `249,90` biçiminde kabul eder.
-- Hata mesajlarını alana `aria-describedby` ile bağlar; mesaj gelince düzen kaymaz.
+- Hata mesajlarını alana `aria-describedby` ile bağlar ve göründükleri an `role="alert"` ile duyurur; mesaj gelince düzen kaymaz.
 - Başvuruyu bir Server Action'a gönderir. Sunucu aynı şemayla tekrar doğrular; daha önce kullanılmış bir e-posta için alan hatası döndürür ve form o alanın adımına geri döner.
 
 Amaç tasarım değil, derslerdeki parçaların birlikte çalışmasıdır. Her parçanın hangi dersten geldiği:
@@ -23,8 +23,8 @@ Amaç tasarım değil, derslerdeki parçaların birlikte çalışmasıdır. Her 
 | :-- | :-- | :-- |
 | Şema, `z.input`/`z.output`, özel mesajlar | `lib/application-schema.ts` | Zod ile şema ve doğrulama |
 | `zodResolver`, `mode: "onTouched"` | `components/application-form.tsx` | React Hook Form ile Zod |
-| `Field`, `aria-invalid`, `aria-describedby`, ayrılmış hata alanı | `components/field.tsx` | Hata gösterimi ve erişilebilirlik |
-| `useViraMask`, ham değer, IBAN sağlaması | `application-form.tsx`, `application-schema.ts` | Maskeleme ve regex |
+| `Field`, `aria-invalid`, `aria-describedby`, `role="alert"`, ayrılmış hata alanı | `components/field.tsx` | Hata gösterimi ve erişilebilirlik |
+| `useViraMask`, `maskResolver`, ham değer, IBAN sağlaması | `application-form.tsx`, `application-schema.ts` | Maskeleme ve regex |
 | `useFieldArray`, `FormProvider`, `trigger` ile adımlar | `store-step.tsx`, `application-form.tsx` | Dinamik alanlar ve çok adımlı formlar |
 | Server Action, `setError`, hatanın adımına dönmek | `app/actions.ts`, `application-form.tsx` | Server Actions ile form |
 
@@ -41,10 +41,6 @@ npx create-next-app@latest seller-application --yes
 ```command
 npm install react-hook-form zod @hookform/resolvers @virastack/mask
 ```
-
-> [!WARNING]
->
-> `@hookform/resolvers` 6.0.0 npm 10'da `ERESOLVE` hatası verebilir. Node.js 24 ile gelen npm 11'i ya da pnpm'i kullanın *(bkz. [React Hook Form ile Zod](/academy/forms/react-hook-form-with-zod))*.
 
 `public/` altındaki örnek SVG'leri silin. `app/layout.tsx` ve `app/globals.css`'i sadeleştirin:
 
@@ -107,7 +103,7 @@ const productSchema = z.object({
 
 export const applicationSchema = z.object({
   storeName: z.string().trim().min(2, "The store name must be at least 2 characters."),
-  taxNumber: z.string().regex(/^\d{9}$/, "A VAT number must be 9 digits after DE."),
+  taxNumber: z.string().regex(/^DE\d{9}$/, "A VAT number must be 9 digits after DE."),
   category: z.enum(["fashion", "electronics", "home"], { error: "Choose a category." }),
   products: z
     .array(productSchema)
@@ -115,12 +111,12 @@ export const applicationSchema = z.object({
     .max(3, "You can add at most 3 products."),
   contactName: z.string().trim().min(2, "The full name must be at least 2 characters."),
   email: z.email("Enter the email address as name@example.com."),
-  phone: z.string().regex(/^\d{8,15}$/, "Enter the phone number with its country code."),
-  // Maske yalnızca rakamları saklar; ülke kodunu ekleyip IBAN sağlamasını yapıyoruz.
+  phone: z.string().regex(/^\+\d{8,15}$/, "Enter the phone number with its country code."),
+  // Maske DE ülke kodunu değerde tutar; IBAN sağlaması değerin kendisiyle yapılır.
   iban: z
     .string()
-    .regex(/^\d{20}$/, "An IBAN must have 20 digits after DE.")
-    .refine((value) => z.iban().validate(`DE${value}`), "The IBAN is invalid; check the number."),
+    .regex(/^DE\d{20}$/, "An IBAN must have 20 digits after DE.")
+    .refine((value) => z.iban().validate(value), "The IBAN is invalid; check the number."),
   acceptTerms: z.boolean().refine((value) => value, "Accept the terms to continue."),
 });
 
@@ -141,7 +137,7 @@ export const stepOf = (field: ApplicationField) =>
 Üç karar:
 
 - **Dönüşüm yok.** Fiyat şemada metin olarak kalır. `handleSubmit`'in verdiği değer sunucuda aynı şemayla tekrar doğrulanabilir. Sayıya çevirme sunucuda, doğrulamadan sonra yapılır *(bkz. [Server Actions ile form](/academy/forms/forms-with-server-actions))*.
-- **IBAN sağlaması ham değerle.** Maske forma `DE`'siz 20 rakam yazar; kontrol `DE` eklenerek `z.iban()` ile yapılır.[^4]
+- **IBAN sağlaması ham değerle.** Maske forma `DE` ile başlayan, boşluksuz değeri yazar *(`DE89370400440532013000`)*; `z.iban()` onu olduğu gibi kontrol eder.[^4]
 - **Adımlar şemanın yanında.** `steps` hangi alanın hangi adımda olduğunu söyler. `as const satisfies` listeyi daraltır ve alan adlarının şemada olduğunu derlemede kontrol eder; `stepOf` bir alanın adımını bulur.
 
 ## Adım 3: Server Action
@@ -216,9 +212,9 @@ export async function submitApplication(values: unknown): Promise<ApplicationRes
 
 Action girdiyi `unknown` alır; tipini şema garanti eder. `z.flattenError` her alan için bir mesaj listesi verir; ilkini döndürüyoruz.[^5] Gerçek bir uygulamada action'ın başında oturum ve yetki kontrolü de olmalı.[^6]
 
-## Adım 4: Field ve maske yardımcısı
+## Adım 4: Field ve maskeli alanlar
 
-`Field`, [Hata gösterimi ve erişilebilirlik](/academy/forms/errors-and-accessibility) dersindeki component'in aynısıdır:
+`Field`, [Hata gösterimi ve erişilebilirlik](/academy/forms/errors-and-accessibility) dersindeki component'tir; tek fark hata mesajındadır. O derste mesajlar hata özetiyle birlikte kullanılıyordu. Bu formda özet yok, bu yüzden dersteki kurala göre her mesaj göründüğü an okunsun diye `role="alert"` taşır:
 
 ```tsx
 // components/field.tsx
@@ -264,28 +260,16 @@ export function Field({ name, label, description, children }: FieldProps) {
         </p>
       )}
       {/* Space is reserved for the error so the buttons do not shift when a message arrives. */}
+      {/* The form has no error summary, so each message is announced with role="alert" when it appears. */}
       <p id={errorId} className="min-h-5 text-sm text-red-700">
-        {error?.message}
+        {error && <span role="alert">{error.message}</span>}
       </p>
     </div>
   );
 }
 ```
 
-`@virastack/mask` 1.1.1, maske nesnesinde bir `rawValue` alanı da döndürür. Nesneyi input'a doğrudan yayınca React geliştirme modunda uyarı verir. Küçük bir yardımcı bu alanı ayırır:[^7]
-
-```ts
-// lib/mask-input.ts
-import type { MaskField } from "@virastack/mask";
-
-export type MaskInputProps = Omit<MaskField, "rawValue">;
-
-/** `rawValue` bir HTML özelliği değil; input'a yaymadan önce ayırıyoruz. */
-export function toInputProps({ rawValue, ...props }: MaskField): MaskInputProps {
-  void rawValue;
-  return props;
-}
-```
+Maskeli alanlar adımlara `useViraMask`'ın döndürdüğü nesneyle gelir. Tipi paketin `MaskField`'ıdır; her anahtarı geçerli bir input özelliği olduğu için nesne input'a doğrudan yayılır.[^7]
 
 ## Adım 5: Mağaza adımı
 
@@ -296,13 +280,13 @@ Mağaza adı, maskeli VAT numarası, kategori ve dinamik ürün listesi:[^8]
 "use client";
 
 import { useFieldArray, useFormContext, useFormState } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import { categories, type ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function StoreStep({ taxNumber }: { taxNumber: MaskInputProps }) {
+export function StoreStep({ taxNumber }: { taxNumber: MaskField }) {
   const { register, control } = useFormContext<ApplicationInput>();
   const { fields, append, remove } = useFieldArray({ control, name: "products" });
   const { errors } = useFormState({ control, name: "products" });
@@ -393,13 +377,13 @@ export function StoreStep({ taxNumber }: { taxNumber: MaskInputProps }) {
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import type { ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function ContactStep({ phone }: { phone: MaskInputProps }) {
+export function ContactStep({ phone }: { phone: MaskField }) {
   const { register } = useFormContext<ApplicationInput>();
 
   return (
@@ -420,7 +404,7 @@ export function ContactStep({ phone }: { phone: MaskInputProps }) {
           />
         )}
       </Field>
-      <Field name="phone" label="Mobile phone" description="Example: +49 30 12345678">
+      <Field name="phone" label="Mobile phone" description="Example: +493012345678">
         {(a11y) => <input {...phone} {...a11y} autoComplete="tel" className={inputClass} />}
       </Field>
     </>
@@ -433,13 +417,13 @@ export function ContactStep({ phone }: { phone: MaskInputProps }) {
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import type { MaskInputProps } from "@/lib/mask-input";
+import type { MaskField } from "@virastack/mask";
 import type { ApplicationInput } from "@/lib/application-schema";
 import { Field } from "./field";
 
 const inputClass = "rounded border border-gray-400 px-3 py-2 aria-invalid:border-red-700";
 
-export function PaymentStep({ iban }: { iban: MaskInputProps }) {
+export function PaymentStep({ iban }: { iban: MaskField }) {
   const { register } = useFormContext<ApplicationInput>();
 
   return (
@@ -466,7 +450,7 @@ Telefonun açıklaması, kullanıcıya beklenen biçimi placeholder yerine kalı
 import { useState, useTransition } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useViraMask } from "@virastack/mask";
+import { maskResolver, useViraMask } from "@virastack/mask";
 import { submitApplication } from "@/app/actions";
 import {
   applicationSchema,
@@ -475,10 +459,16 @@ import {
   type ApplicationField,
   type ApplicationInput,
 } from "@/lib/application-schema";
-import { toInputProps } from "@/lib/mask-input";
 import { ContactStep } from "./contact-step";
 import { PaymentStep } from "./payment-step";
 import { StoreStep } from "./store-step";
+
+const applicationMasks = {
+  // {DE} sabit bir parçadır: ekranda görünür ve değerde kalır; kullanıcı yalnızca rakamları yazar.
+  taxNumber: { mask: "{DE}999999999", inputMode: "numeric" },
+  phone: "phone",
+  iban: { mask: "{DE}99 9999 9999 9999 9999 99", inputMode: "numeric" },
+} as const;
 
 const defaultValues: ApplicationInput = {
   storeName: "",
@@ -498,18 +488,11 @@ export function ApplicationForm() {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm({
-    resolver: zodResolver(applicationSchema),
+    resolver: maskResolver(applicationMasks, zodResolver(applicationSchema)),
     defaultValues,
     mode: "onTouched",
   });
-  const masks = useViraMask({
-    form,
-    schema: {
-      taxNumber: { displayPrefix: "DE", mask: "999999999", allowedChars: /[0-9]/, inputMode: "numeric", type: "tel" },
-      phone: { preset: "phone", displayPrefix: "+", mask: "99 99 99999999" },
-      iban: { displayPrefix: "DE", mask: "99 9999 9999 9999 9999 99", allowedChars: /[0-9]/, inputMode: "numeric", type: "tel" },
-    },
-  });
+  const masks = useViraMask(form, applicationMasks);
 
   const isLastStep = step === steps.length - 1;
 
@@ -563,9 +546,9 @@ export function ApplicationForm() {
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">{steps[step].title}</h2>
 
-        {step === 0 && <StoreStep taxNumber={toInputProps(masks.taxNumber)} />}
-        {step === 1 && <ContactStep phone={toInputProps(masks.phone)} />}
-        {step === 2 && <PaymentStep iban={toInputProps(masks.iban)} />}
+        {step === 0 && <StoreStep taxNumber={masks.taxNumber} />}
+        {step === 1 && <ContactStep phone={masks.phone} />}
+        {step === 2 && <PaymentStep iban={masks.iban} />}
 
         {form.formState.errors.root?.server && (
           <p role="alert" className="text-red-700">
@@ -598,7 +581,7 @@ export function ApplicationForm() {
 Adım adım:
 
 - **`defaultValues`.** `category` boş başlar ama şemadaki enum `""`'yu kabul etmez. Cast, formun başlangıçta seçimsiz olmasına izin verir; gönderimde şema boş seçimi reddeder.
-- **Maskeler.** `useViraMask` üç alanı forma kendisi kaydeder. Telefon maskesi uluslararası biçim için `displayPrefix: "+"` ve `99 99 99999999` ile verildi.[^7]
+- **Maskeler.** Maske şeması component'in dışında durur, çünkü `useForm`'dan önce gerekir. `useViraMask(form, şema)` üç alanı forma kendisi kaydeder. Resolver varken RHF maskenin kontrollerini atlar; `maskResolver` onları Zod şemasından sonra çalıştırır. Düz `"phone"` hazır maskesi uluslararası E.164 biçimini kullanır: `+493012345678`. VAT ve IBAN'daki `{DE}` sabit parçası değere de yazılır.[^7]
 - **`goNext`.** `trigger` yalnızca mevcut adımın alanlarını doğrular ve ilk hatalı alana odaklanır.[^9]
 - **`onSubmit`.** `handleSubmit` tüm şemayı doğrular ve action'ı bir transition içinde çağırır; `isPending` buton metnini değiştirir. `await`'ten sonraki state güncellemeleri de `startTransition` ile sarılır.[^10]
 - **Sunucu hatası.** Her alan hatası `setError` ile alana yazılır. Form, hatalı alanların en erken adımına döner; `root.server` genel mesajı gösterir.[^11]
@@ -666,7 +649,7 @@ Testlerin nasıl yazıldığı Playwright rehberinde anlatılıyor.
 4. [Zod: Zod 4.6](https://zod.dev/blog/zod-4-6) *(doc)* — 9 Eylül 2026. `z.iban()` ve `.validate()`.
 5. [Zod: Formatting errors](https://zod.dev/error-formatting) *(doc)* — `z.flattenError`.
 6. [Next.js: How to create forms with Server Actions](https://nextjs.org/docs/app/guides/forms) *(doc)* — Server Action ile doğrulama ve yetki kontrolü.
-7. [ViraStack: Mask](https://virastack.com/mask/) *(doc)* — `useViraMask`, hazır maskeler ve özel maske.
+7. [ViraStack Mask: Upgrading from v1 to v2](https://virastack.com/mask/docs/upgrade) *(doc)* — `useViraMask(form, şema)`, dönen alanlar, `maskResolver`, `phone` hazır maskesi ve sabit parçalar.
 8. [React Hook Form: useFieldArray](https://react-hook-form.com/docs/usefieldarray) *(doc)* — `fields`, `append`, `remove` ve `field.id`.
 9. [React Hook Form: trigger](https://react-hook-form.com/docs/useform/trigger) *(doc)* — Seçili alanları doğrulamak ve `shouldFocus`.
 10. [React: useTransition](https://react.dev/reference/react/useTransition) *(doc)* — Async transition ve `await` sonrası güncellemeler.

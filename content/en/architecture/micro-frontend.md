@@ -1,7 +1,7 @@
 ---
 title: "Micro frontend"
 description: "When you need it, when you don't, and a basic setup with Vite and Module Federation."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/micro-frontend"
 quiz:
   - question: "A single team only wants shorter build times. Are micro frontends the right tool?"
@@ -263,7 +263,7 @@ Share only what really has to be a single copy, the UI framework for example. A 
 
 > [!NOTE]
 >
-> According to the documentation, there is no hot update yet for consumed remotes in the Vite integration.[^8] You may have to reload the host page on a change in the remote.
+> The Vite integration supports hot updates across remotes, but it is off by default. Add `dev: { remoteHmr: true }` to the host's `federation()` config; while both apps run with `dev`, a change in the remote reaches the host. Remotes built with the React or Vue plugin use the framework's own HMR, and the others fall back to a full page reload.[^8]
 
 ## Moving an existing application piece by piece
 
@@ -276,7 +276,7 @@ If you have a large monolith, the route Mezzalira recommends is the *strangler* 
 ## Try it yourself
 
 1. Create the `shell` and `cart` applications above and run both with `dev`. Confirm that the cart widget appears in the shell.
-2. Change the text of the button inside `cart`. See it updated on a page reload, without recompiling the shell.
+2. Change the text of the button inside `cart`. See it updated on a page reload, without recompiling the shell. Then add `dev: { remoteHmr: true }` to the `federation()` config of `shell`, restart it and change the text again: does it change without a page reload?
 3. Delete the `react` line from the `shared` setting inside `shell` and try again. Look at the console warnings and the loaded bundle sizes in the network tab.
 4. Remove the `paths` setting from `tsconfig.json` and see the `TS2307` error. Then add it back and confirm the error is gone.
 5. Ask yourself: do two teams in this application really need to deploy independently? If your answer is no, turn this setup into a modular monolith.
@@ -291,7 +291,7 @@ If you have a large monolith, the route Mezzalira recommends is the *strangler* 
 5. [Syntax #860: Module Federation Microfrontends with ByteDance's Zack Jackson](https://syntax.fm/show/860/module-federation-microfrontends-with-bytedance-s-zack-jackson/transcript) *(podcast)* — From Module Federation's creator: when it adds value, starting with a monorepo, and type safety.
 6. [Moraes et al.: Micro Frontend-Based Development (ICEIS 2024)](https://scitepress.org/PublishedPapers/2024/126273) *(research)* — A systematic review of 16 studies and a comparison of three approaches in a case study.
 7. [Module Federation: Quick Start](https://module-federation.io/guide/start/quick-start.html) *(doc)* — The provider/consumer roles, `remotes`, `shared` and the manifest.
-8. [Module Federation: the Vite integration](https://module-federation.io/integrations/build-tool/vite) *(doc)* — The setup, the `exposes` and `shared` examples and the browser target note.
+8. [Module Federation: the Vite integration](https://module-federation.io/integrations/build-tool/vite) *(doc)* — The setup, the `exposes` and `shared` examples, hot updates across remotes with `dev.remoteHmr`, and the browser target note.
 9. [module-federation/vite](https://github.com/module-federation/vite) *(repo)* — The host and remote configuration, `server.origin`, `type: 'module'`, the manifest and the chunk constraints.
 10. [freeCodeCamp: How to Build Micro Frontends in React with Vite and Module Federation](https://www.freecodecamp.org/news/how-to-build-micro-frontends-in-react-with-vite-and-module-federation/) *(article)* — The `React.lazy` and `Suspense` pattern. Because it uses `@originjs/vite-plugin-federation`, its configuration differs from this guide's.
 11. [Module Federation: Type Prompt](https://module-federation.io/guide/basic/type-prompt.html) *(doc)* — The automatic generation of the remote types, the `paths` setting and troubleshooting.

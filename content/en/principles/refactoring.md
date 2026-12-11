@@ -1,7 +1,7 @@
 ---
 title: "Refactoring"
 description: "Improving code in small steps while preserving its behaviour."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "principles/refactoring"
 quiz:
   - question: "By Fowler's definition, which of these is not refactoring?"

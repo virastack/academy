@@ -40,8 +40,9 @@ export function Field({ name, label, description, children }: FieldProps) {
         </p>
       )}
       {/* Space is reserved for the error so the buttons do not shift when a message arrives. */}
+      {/* The form has no error summary, so each message is announced with role="alert" when it appears. */}
       <p id={errorId} className="min-h-5 text-sm text-red-700">
-        {error?.message}
+        {error && <span role="alert">{error.message}</span>}
       </p>
     </div>
   );

@@ -1,7 +1,7 @@
 ---
 title: "The AI SDK and streaming chat"
 description: "useChat, streamText, choosing a model provider and reflecting a streaming response in the UI."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/ai-sdk-and-streaming-chat"
 quiz:
   - question: "The user pressed Send and the request went out, but no part has arrived from the model yet. What is `useChat`'s `status`?"
@@ -35,14 +35,14 @@ quiz:
       - "`error.stack`"
       - "`error.message`"
     answer: 1
-    explanation: "Error messages can carry the server's internal details. Without `onError`, the client gets `An error occurred.`; on the client the error shows up in the `error` object and can be retried with `regenerate()`."
+    explanation: "Error messages can carry the server's internal details. Without `onError`, the client gets `An error occurred.` for stream errors; on the client the error shows up in the `error` object and can be retried with `regenerate()`."
 ---
 
 Showing the AI's response piece by piece as the model produces it, instead of waiting for the whole thing, is the foundation of a chat interface: the user starts seeing the answer the moment any of it is ready.[^1] The AI SDK splits that job in two. On the server, `streamText` calls the model; on the client, `useChat` turns the incoming stream into message state.[^1]
 
 > [!NOTE]
 >
-> The code in this guide was run with `ai@7.0.140` and `@ai-sdk/react@4.0.143`; both were the `latest` version on npm on October 15, 2026.[^2] Fields from older tutorials such as `input`, `handleSubmit` and `append` no longer exist on the object `useChat` returns. Their equivalents are in the table at the end of the guide.
+> The code in this guide was run with `ai@7.0.173` and `@ai-sdk/react@4.0.177`; both were the `latest` version on npm on November 17, 2026.[^2] Fields from older tutorials such as `input`, `handleSubmit` and `append` no longer exist on the object `useChat` returns. Their equivalents are in the table at the end of the guide.
 
 | Part | Where | What it does |
 | --- | --- | --- |
@@ -202,7 +202,7 @@ export default function Chat() {
 
 ### The error message
 
-If something goes wrong on the server, a masked message goes to the client by default: `An error occurred.`[^1] Give your own message with `onError` inside `toUIMessageStream`:
+If something goes wrong on the server during the stream, a masked message goes to the client by default: `An error occurred.`[^1] Failed tool calls are the exception: the client gets the same error text the model got *(see [Tool calling and structured output](/academy/ai/tool-calling-and-structured-output))*.[^1] Give your own message with `onError` inside `toUIMessageStream`. Unless you set `redactToolErrors: false`, this function also changes the tool error text sent to the client:[^1]
 
 ```ts
 toUIMessageStream({

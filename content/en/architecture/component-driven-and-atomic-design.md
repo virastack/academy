@@ -1,7 +1,7 @@
 ---
 title: "Component-driven and Atomic Design"
 description: "Building an interface from the bottom up and classifying the shared UI parts."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/component-driven-and-atomic-design"
 quiz:
   - question: "In Atomic Design, which stage is a search form made of a label, an input and a button?"

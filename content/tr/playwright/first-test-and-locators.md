@@ -1,7 +1,7 @@
 ---
 title: "İlk test ve locator'lar"
 description: "getByRole, strict mod, filtreleme ve within()."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "playwright/first-test-and-locators"
 quiz:
   - question: "Bu satır çalıştığında sayfada ne olur?"

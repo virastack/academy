@@ -1,7 +1,7 @@
 ---
 title: "Basic types and inference"
 description: "Primitive types, arrays, function types, any and unknown, with type inference."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/basic-types-and-inference"
 quiz:
   - question: "Which types does TypeScript give these two variables, in order?"

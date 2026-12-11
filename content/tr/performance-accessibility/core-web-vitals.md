@@ -1,7 +1,7 @@
 ---
 title: "Core Web Vitals"
 description: "LCP, INP ve CLS'nin ne anlama geldiği."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/core-web-vitals"
 quiz:
   - question: "Bir sayfanın INP değeri 75. persentilde 300 ms. Hangi banttadır?"

@@ -1,7 +1,7 @@
 ---
 title: "Sorgular"
 description: "getBy, queryBy, findBy ve sorgu önceliği."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/queries"
 quiz:
   - question: "Mesaj ekranda yokken bu satır ne yapar?"
@@ -195,8 +195,8 @@ Metin sorguları varsayılan olarak **tam eşleşme** ve **büyük/küçük harf
 | Kod | Sonuç |
 | --- | --- |
 | `getByText("Mechanical Keyboard")` | Yalnızca tam olarak bu metni bulur. |
-| `getByText("klavye")` | Bulamaz. Eşleşme tam değil. |
-| `getByText(/klavye/i)` | Bulur. Regex kısmi ve büyük/küçük harf duyarsız eşleşir. |
+| `getByText("keyboard")` | Bulamaz. Eşleşme tam değil. |
+| `getByText(/keyboard/i)` | Bulur. Regex kısmi ve büyük/küçük harf duyarsız eşleşir. |
 
 Metin sık değişiyorsa `/add to cart/i` gibi regex kullanabilirsiniz. Regex büyük/küçük harf farkından doğan kırılmaları azaltır. Çok geniş bir regex ise yanlış elemanı da yakalayabilir. Rol sorgusuyla birlikte kullanıp `name` ile daraltın.
 

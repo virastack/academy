@@ -1,7 +1,7 @@
 ---
 title: "Security and cost"
 description: "Prompt injection, protecting the API key, rate limiting and token cost."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/security-and-cost"
 quiz:
   - question: "If this Markdown from a model's output is rendered with `react-markdown` on default settings, what happens?"
@@ -44,7 +44,7 @@ In an application with an AI feature, two things burn you: an attacker steers th
 
 > [!NOTE]
 >
-> The code in this guide was run with `ai@7.0.140`, `next@16.4.1` and `react-markdown@10.1.0` on Node 22. The prices were taken from Anthropic's pricing page as of October 15, 2026. Prices change, so look at the page before you bake any into your code.[^1]
+> The code in this guide was run with `ai@7.0.173`, `next@16.4.6` and `react-markdown@10.1.0` on Node 22. The prices were taken from Anthropic's pricing page as of November 17, 2026. Prices change, so look at the page before you bake any into your code.[^1]
 
 ## Prompt injection
 
@@ -267,7 +267,7 @@ Two details relate directly to cost:[^15]
 - On most models, only input that is not read from the cache counts towards ITPM (`cache_read_input_tokens` does not count). Prompt caching lowers both the bill and the pressure on the limit.
 - OTPM counts the real output. The `max_tokens` value does not affect OTPM.
 
-Hitting a spend limit is different. That `429` (`enforced_spend_limit_reached`) carries no `retry-after` and retrying does not help.[^15]
+Hitting a spend limit is different. The `429` you get when your tier's monthly spend cap is reached (`enforced_spend_limit_reached`) carries no `retry-after` and retrying does not help. When a limit you set yourself in the Console is reached, requests are rejected with HTTP `400` and `invalid_request_error` instead.[^15]
 
 The AI SDK retries automatically on transient errors like a `429`. `maxRetries` defaults to 2. This was tried with a mock model:
 
@@ -283,14 +283,15 @@ So with the defaults, one user request can turn into up to three provider calls.
 
 ### What you are paying for
 
-The charge has three parts: input tokens, output tokens and cache operations. Output is usually several times more expensive than input. The prices per 1 million tokens, taken from Anthropic's pricing page as of October 15, 2026:[^1]
+The charge has three parts: input tokens, output tokens and cache operations. Output is usually several times more expensive than input. The prices per 1 million tokens, taken from Anthropic's pricing page as of November 17, 2026:[^1]
 
 | Model | Input | Output | Cache read |
 | --- | --- | --- | --- |
-| Haiku 5.5 | $0.10 | $0.50 | |
+| Haiku 5.5 | $0.10 | $0.50 | $0.01 |
 | Sonnet 5.5 | $2 | $10 | $0.10 |
 | Opus 5.5 | $4 | $20 | $0.20 |
-| Fable 5.1 / Mythos 5.1 | $10 | $50 | |
+| Fable 5.2 / Mythos 5.2 | $8 | $40 | $0.20 |
+| Fable 5.1 / Mythos 5.1 | $10 | $50 | $0.25 |
 
 The Haiku 5.5 price is for prompts of 100,000 tokens and under. For longer prompts, input becomes $0.50 and output $2.50. On the Batch API the prices drop by 50%.[^1]
 
@@ -364,9 +365,9 @@ Put a limit on the input side too. Check the number of messages and the total ch
 
 You can cache long inputs that repeat (the system prompt, the tool list, a document). According to Anthropic:[^16]
 
-- The shortest input that can be cached is 512 tokens for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.1 and Mythos 5.1.
+- The shortest input that can be cached is 512 tokens for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, Mythos 5.2, Fable 5.1 and Mythos 5.1.
 - The default lifetime is 5 minutes, optionally 1 hour.
-- A cache hit costs 0.1× the base input price. On Opus 5.5 and Sonnet 5.5 it is 0.05×.
+- A cache hit costs 0.1× the base input price. On Opus 5.5 and Sonnet 5.5 it is 0.05×, and on Fable and Mythos 5.1 and 5.2 it is 0.025×.
 - A write costs 1.25× for the 5-minute cache and 2× for the 1-hour one.
 - A change you make in the tools, the system prompt or the messages invalidates the cache of the levels after it.
 
@@ -413,7 +414,7 @@ Token usage and cost appear in the request logs too.[^12]
 
 > [!TIP]
 >
-> Define a spend limit in the provider's dashboard as well. Even if the limits in your code fail, the bill stays under a ceiling. But when that limit is reached you get a `429` and your application stops. Set the alarm below the limit.
+> Define a spend limit in the provider's dashboard as well. Even if the limits in your code fail, the bill stays under a ceiling. But on Anthropic, when that limit is reached, requests are rejected with HTTP `400` and your application stops.[^15] Set the alarm below the limit.
 
 ## Try it yourself
 

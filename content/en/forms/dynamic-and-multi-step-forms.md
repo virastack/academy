@@ -1,7 +1,7 @@
 ---
 title: "Dynamic fields and multi-step forms"
 description: "useFieldArray, Controller and validating step by step."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/dynamic-and-multi-step-forms"
 quiz:
   - question: "What is the right key in a `useFieldArray` list?"
@@ -271,7 +271,7 @@ export default function Page() {
 
 - **Official docs:** "useFieldArray"; all the operations, the rules and the examples.[^2]
 - **Official docs:** "Controller"; binding controlled components.[^4]
-- **Official docs:** "Advanced Usage"; wizard forms and FormProvider performance.[^7]
+- **Official docs:** "Multi-step forms"; wizards with one form, and with one form per page.[^7]
 
 ## Sources
 
@@ -281,7 +281,7 @@ export default function Page() {
 4. [React Hook Form: Controller](https://react-hook-form.com/docs/usecontroller/controller) *(doc)* — `render`, `field`, `fieldState`, `onBlur`, `ref` and the `undefined` rule.
 5. [React Hook Form: FormProvider](https://react-hook-form.com/docs/formprovider) *(doc)* — Sharing the form object through Context.
 6. [React Hook Form: useFormState](https://react-hook-form.com/docs/useformstate) *(doc)* — Subscribing to the state of a particular field.
-7. [React Hook Form: Advanced Usage](https://react-hook-form.com/advanced-usage#WizardFormFunnel) *(doc)* — Wizard forms and FormProvider performance.
+7. [React Hook Form: Multi-step forms](https://react-hook-form.com/advanced-usage/multi-step-forms) *(doc)* — Wizards with one form, or with one form per page.
 8. [React Hook Form: trigger](https://react-hook-form.com/docs/useform/trigger) *(doc)* — Validating selected fields, and `shouldFocus`.
 9. [React Hook Form: useForm](https://react-hook-form.com/docs/useform#shouldUnregister) *(doc)* — `shouldUnregister` and the value of fields that unmount.
 10. [Next.js: Caching](https://nextjs.org/docs/app/getting-started/caching#random-values-and-timestamps) *(doc)* — Handling random values such as `crypto.randomUUID()` explicitly during prerendering, and leaving them to request time with Suspense.

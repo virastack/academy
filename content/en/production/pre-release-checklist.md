@@ -1,7 +1,7 @@
 ---
 title: "Pre-release checklist"
 description: "What to look at before going live, and the release-day plan."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "production/pre-release-checklist"
 quiz:
   - question: "When should the `Strict-Transport-Security` header be added?"

@@ -1,7 +1,7 @@
 ---
 title: "Ölçüm (Lighthouse, DevTools)"
 description: "Lighthouse skorunu okumak ve DevTools'ta nelere bakılacağı."
-lastVerified: "2026-10-17"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/measuring"
 quiz:
   - question: "Lighthouse performans skorunu oluşturan metrikler arasında hangisi yoktur?"

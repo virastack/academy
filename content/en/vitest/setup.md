@@ -1,7 +1,7 @@
 ---
 title: "Setup"
 description: "Installing Vitest, jsdom and React Testing Library."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "vitest/setup"
 quiz:
   - question: "Running the test gives this error. Why?"

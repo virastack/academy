@@ -1,7 +1,7 @@
 ---
 title: "SOLID ve SRP"
 description: "Sorumlulukların ayrılması ve bağımlılık yönetimi, React örnekleriyle."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "principles/solid-and-srp"
 quiz:
   - question: "Robert C. Martin'e göre Single Responsibility ilkesi ne demektir?"

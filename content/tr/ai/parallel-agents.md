@@ -1,7 +1,7 @@
 ---
 title: "Paralel agent'lar"
 description: "Git worktree ile birden çok agent'ı aynı anda, birbirinin dosyasını ezmeden çalıştırma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/parallel-agents"
 quiz:
   - question: "Aynı repoda iki agent'ın birbirinin dosyasını ezmeden paralel çalışması için ne yapılır?"

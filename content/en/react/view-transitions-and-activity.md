@@ -1,7 +1,7 @@
 ---
 title: "View Transition and Activity"
 description: "Animating transitions and keeping the state of a hidden screen."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/view-transitions-and-activity"
 quiz:
   - question: "The button calls a plain `setIsOpen`. What happens when `SizeGuide` opens?"

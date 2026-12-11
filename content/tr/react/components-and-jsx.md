@@ -1,7 +1,7 @@
 ---
 title: "Component ve JSX"
 description: "Arayüzü bölme, JSX kuralları, liste ve key, saf component."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "react/components-and-jsx"
 quiz:
   - question: "`items` boş bir diziyken ekranda ne görünür?"

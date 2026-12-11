@@ -1,7 +1,7 @@
 ---
 title: "Terminal ve npm"
 description: "Temel komutlar, Node kurulumu ve paket yönetimi."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/terminal-and-npm"
 quiz:
   - question: "`npm install` çalıştığında bu aralık hangi sürümü kabul eder?"
@@ -82,18 +82,18 @@ MDN, Windows'ta WSL kurmayı açıkça öneriyor.[^1] VS Code'un içindeki termi
 
 **Node.js**, JavaScript'i tarayıcı dışında çalıştıran bir ortamdır; Chrome'un V8 motorunu kullanır.[^4] React kodunuz tarayıcıda çalışsa da Vite, Next.js, ESLint ve test araçları Node üzerinde çalışır. Node'u kurduğunuzda **npm** ve **npx** de gelir.[^1]
 
-Node'un çift sayılı sürümleri **LTS** (long-term support) olur. Node.js ekibi, gerçek projelerde yalnızca LTS sürümlerin kullanılmasını önerir. Ekim 2026 itibarıyla LTS sürüm Node 24, en yeni sürüm Node 26'dır. Node 27'den itibaren yılda bir sürüm çıkacak ve her sürüm LTS olacak.[^5]
+Node'un çift sayılı sürümleri **LTS** (long-term support) olur. Node.js ekibi, gerçek projelerde yalnızca LTS sürümlerin kullanılmasını önerir. Kasım 2026 itibarıyla aktif LTS sürüm Node 26'dır; Node 24 bakım *(maintenance)* LTS dönemindedir, Node 27 ise geliştirme aşamasındadır. Node 27'den itibaren yılda bir sürüm çıkacak ve her sürüm LTS olacak.[^5]
 
 Node'u doğrudan değil, bir **sürüm yöneticisiyle** kurmak iyi bir alışkanlıktır: farklı projeler farklı Node sürümleri isteyebilir. macOS, Linux ve WSL'de en yaygını **nvm**'dir:[^6]
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
 nvm install --lts
 node -v
 npm -v
 ```
 
-Proje kökündeki `.nvmrc` dosyasına sürüm yazarsanız (`24` gibi), o klasörde `nvm use` doğru sürüme geçer.[^6] nvm Windows'ta doğrudan çalışmaz; WSL kullanmıyorsanız nodejs.org'dan LTS kurulum dosyasını indirin.[^6][^7]
+`nvm install --lts` en güncel LTS sürümü *(bugün Node 26)* kurar.[^5][^6] Proje kökündeki `.nvmrc` dosyasına sürüm yazarsanız (`26` gibi), o klasörde `nvm use` doğru sürüme geçer.[^6] nvm Windows'ta doğrudan çalışmaz; WSL kullanmıyorsanız nodejs.org'dan LTS kurulum dosyasını indirin.[^6][^7]
 
 ## npm ve package.json
 

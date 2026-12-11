@@ -1,17 +1,17 @@
 ---
 title: "Hata gösterimi ve erişilebilirlik"
 description: "Hatayı alana bağlamak, odak ve zamanlama."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/errors-and-accessibility"
 quiz:
-  - question: "Neden her alanın hata mesajına `role=\"alert\"` eklenmemelidir?"
+  - question: "Formun üstünde, gönderimde odağı alan bir hata özeti var. Alan mesajlarına neden ayrıca `role=\"alert\"` eklenmez?"
     options:
       - "`aria-invalid` ile çakışır"
       - "Ekran okuyucular `role=\"alert\"`'ü desteklemez"
       - "`role=\"alert\"` yalnızca `<div>`'de çalışır"
-      - "Mesaj göründüğü an okunur; çok alanlı formda gönderimde on mesaj birden okunur"
+      - "Odak özete taşınınca özet okunur; mesajlar da alert olursa gönderimde hepsi birden okunur"
     answer: 3
-    explanation: "Alan mesajlarında `aria-describedby` yeterlidir; mesaj alana bağlanır ve alana gelince okunur. `role=\"alert\"`'ü formun genel hatası gibi tek mesajlara bırakın."
+    explanation: "Özet hataları zaten duyurur, alan mesajları `aria-describedby` ile alana gelince okunur. Özet yoksa durum tersine döner: React Hook Form dokümanı her mesaj göründüğü an duyurulsun diye alan mesajlarına `role=\"alert\"` eklemeyi önerir."
   - question: "Kullanıcı bir alandan çıkıp hemen \"Gönder\"e tıklıyor; `blur` hata mesajını gösteriyor ve tıklama boşa gidiyor. Çözüm nedir?"
     options:
       - "Doğrulamayı tamamen kapatmak"
@@ -45,7 +45,7 @@ Erişilebilir bir hata dört parçadan oluşur:[^3][^4]
 
 ## Alana bağlamak
 
-[!react-hook-form] dokümanı `aria-invalid` ve mesajı birlikte kullanmayı önerir. Ekran okuyucu alanı şöyle okur: "Ad, düzenleme alanı, geçersiz giriş, Ad zorunlu."[^3]
+[!react-hook-form] dokümanı `aria-invalid` ile `aria-describedby`'yi birlikte kullanmayı önerir: ilki değerin reddedildiğini söyler, ikincisi açıklamayı ve hatayı alana bağlar. Alana gelindiğinde ikisi de okunur.[^3]
 
 ```tsx
 <label htmlFor="email">E-posta</label>
@@ -64,7 +64,7 @@ Alanın bir açıklaması da varsa *(örnek biçim, kural)* `aria-describedby` b
 
 > [!TIP]
 >
-> React Hook Form dokümanı mesajlara `role="alert"` de ekler. Bu, mesaj **göründüğü anda** okunmasını sağlar. Çok alanlı bir formda gönderimde on mesaj birden okunur. Alan mesajlarında `aria-describedby` yeterlidir; `role="alert"`'ü formun genel hatası gibi tek mesajlara bırakın.[^3][^4]
+> `role="alert"` mesajı **göründüğü anda** okutur. React Hook Form dokümanının kuralı hata özetine bağlıdır: özet varsa odak özete taşınır ve özet okunur, alan mesajlarına `role="alert"` gerekmez. Özet yoksa her mesaj göründüğünde duyurulsun diye alan mesajlarına `role="alert"` ekleyin. Gönderimde on uyarının birden okunması da uzun formlarda özet kullanmanın bir gerekçesidir. Aşağıdaki `Field` mesaja `role="alert"` koymaz; bu ders onu gönderimde odağı alan hata özetiyle birlikte kullanır.[^3]
 
 ## Field component'i
 
@@ -240,7 +240,7 @@ Kural başına ayrı mesaj yazın: boş, çok kısa, çok uzun ve yanlış biçi
 
 1. [W3C: Understanding SC 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) *(doc)* — Hatalı alanın tanımlanması ve hatanın metinle açıklanması.
 2. [W3C: Understanding SC 3.3.3 Error Suggestion](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) *(doc)* — Düzeltme önerisi sunmak.
-3. [React Hook Form: Advanced Usage](https://react-hook-form.com/advanced-usage#AccessibilityA11y) *(doc)* — `aria-invalid` ve mesajla erişilebilir doğrulama.
+3. [React Hook Form: Accessibility](https://react-hook-form.com/advanced-usage/accessibility) *(doc)* — `aria-invalid`, `aria-describedby`, hata özeti ve `role="alert"`'ün yeri.
 4. [W3C: User Notification](https://www.w3.org/WAI/tutorials/forms/notifications/) *(doc)* — Hata listesi, `aria-describedby`, odak, sayfa başlığı ve canlı bölgeler.
 5. [React Hook Form: useForm](https://react-hook-form.com/docs/useform) *(doc)* — `mode: "onTouched"` ve `shouldFocusError`.
 6. [React Hook Form: getFieldState](https://react-hook-form.com/docs/useform/getfieldstate) *(doc)* — Alan durumunu `useFormState` ile birlikte okumak.

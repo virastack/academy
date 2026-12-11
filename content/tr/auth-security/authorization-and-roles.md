@@ -1,7 +1,7 @@
 ---
 title: "Yetkilendirme ve roller"
 description: "Rol ve izin kontrolü; sayfa, API ve Server Action koruması."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "auth-security/authorization-and-roles"
 quiz:
   - question: "Bu ayarla kayıt isteğine `\"role\": \"admin\"` eklenirse ne olur?"
@@ -52,7 +52,7 @@ Bu konu küçük görünür ama OWASP Top 10:2025'in **birinci** sırasında *Br
 
 > [!NOTE]
 >
-> Bu dersteki kodlar [Next.js'te auth](/academy/auth-security/auth-in-nextjs) dersindeki proje üzerine kuruldu ve `next@16.4.2`, `better-auth@1.7.10` ile Chromium'da test edildi.
+> Bu dersteki kodlar [Next.js'te auth](/academy/auth-security/auth-in-nextjs) dersindeki proje üzerine kuruldu ve `next@16.4.6`, `better-auth@1.7.25` ile Chromium'da test edildi.
 
 ## 401, 403 ve 404
 

@@ -1,7 +1,7 @@
 ---
 title: "Feature-Sliced Design"
 description: "Katmanlar, dilimler ve tek yönlü import kuralıyla frontend mimarisi."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/feature-sliced-design"
 quiz:
   - question: "FSD'de `features/add-to-cart` dilimi için hangi import kurala uygundur?"
@@ -35,7 +35,7 @@ quiz:
     explanation: "Dilim dışarıya bir public API açar ve dışarıdaki kod yalnızca oradan ulaşır. Adlandırılmış re-export kullanın; dilim içinde göreli, dilimler arasında mutlak import yazın."
 ---
 
-[Klasör Yapısı ve İsimlendirme](/academy/architecture/folder-structure) rehberinde özelliğe göre dizilimi gördük. **Feature-Sliced Design** *(FSD)* bunun üstüne kural ekler: kodun hangi katmana ait olduğu ve neyi import edebileceği. Bu rehber FSD'nin modelini kısaca anlatıyor, Next.js'e uyarlamasını ve [!virastack] Start'taki kullanımını gösteriyor.
+[Klasör Yapısı ve İsimlendirme](/academy/architecture/folder-structure) rehberinde özelliğe göre dizilimi gördük. **Feature-Sliced Design** *(FSD)* bunun üstüne kural ekler: kodun hangi katmana ait olduğu ve neyi import edebileceği. Bu rehber FSD'nin modelini kısaca anlatıyor, Next.js'e uyarlamasını gösteriyor ve [!virastack] Start'ın yapısıyla karşılaştırıyor.
 
 ## Katmanlar
 
@@ -90,9 +90,9 @@ Bir dilim hem client hem yalnızca server'da çalışan modül içeriyorsa, serv
 
 ## ViraStack Start'ta
 
-[!virastack] Start şablonları (Next.js ve TanStack Start) "Feature-Sliced" yapıyla gelir. ViraStack AI'nın mimari kuralına göre kod önce `features/<feature>/` altında başlar. Her özellik `api`, `components`, `hooks`, `schemas`, `stores`, `types` gibi bölümleri ve bir `index.ts` *(public API)* içerir. Özellikler birbirini import etmez, dışarıdan yalnızca `index.ts` üzerinden erişilir. Rota dosyaları yalnızca veri yükler ve bir feature component'i çizer.[^5]
+[!virastack] Start şablonlarında *(Next.js ve TanStack Start)* ViraStack AI'nın mimari kuralı geçerlidir. Kod önce `features/<feature>/` altında başlar, ikinci bir özellik ihtiyaç duyunca `src/` altındaki ortak klasörlere taşınır. Bir özellik yalnızca ihtiyaç duyduğu alt klasörleri açar: `api`, `components`, `constants`, `helpers`, `hooks`, `icons`, `schemas`, `stores`, `types`, Next.js'te ayrıca `actions`. Özellikler birbirini import etmez. Import'lar tek yönlü akar: ortak klasörler, sonra özellikler, sonra rotalar. Rota dosyaları yalnızca veri yükler, metadata belirler ve feature component'lerini çizer.[^5]
 
-FSD'nin tam modelinden farkı şu: `pages`, `widgets` ve `entities` katmanları yok, ortak kod `src/` altında düz klasörlerde duruyor. Yani Start, FSD'nin **dilim ve public API** fikrini sadeleştirerek kullanıyor. FSD kademeli benimsenebildiği için bu kısmi kullanım meşru; ekip ve kod büyürse katman kuralı eklenebilir.[^1] Bu karşılaştırma bu rehberin yorumudur.
+Kural FSD'den söz etmez. Ortak noktaları özellik dilimleri, dilimlerin birbirini import etmemesi ve tek yönlü import akışıdır. Start'ta FSD'nin **katmanları** *(`pages`, `widgets`, `entities`)* ve dilim başına bir **public API** dosyası yoktur; ortak kod `src/` altında düz klasörlerde durur.[^5] FSD kademeli benimsenebildiği için ekip ve kod büyürse katman kuralı sonradan eklenebilir.[^1] Bu karşılaştırma bu rehberin yorumudur.
 
 ## Ne zaman gerekmez?
 

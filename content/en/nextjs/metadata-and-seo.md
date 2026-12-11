@@ -1,7 +1,7 @@
 ---
 title: "Metadata and SEO"
 description: "metadata, generateMetadata, OG images, sitemap, robots and JSON-LD."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/metadata-and-seo"
 quiz:
   - question: "What is the title of the `/products` page?"

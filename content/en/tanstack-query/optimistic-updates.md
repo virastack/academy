@@ -1,7 +1,7 @@
 ---
 title: "Optimistic updates"
 description: "Optimistic updates through variables and through the cache, rolling back, and concurrency."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "tanstack-query/optimistic-updates"
 quiz:
   - question: "Which one is a good candidate for an optimistic update?"

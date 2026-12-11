@@ -1,7 +1,7 @@
 ---
 title: "Desen seçimi"
 description: "FSD, DDD, component-driven ve Atomic Design: hangisi hangi soruya cevap verir."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/choosing-a-pattern"
 quiz:
   - question: "\"Kod nereye konur, kim kimi import eder?\" sorusuna hangi desen cevap verir?"

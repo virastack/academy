@@ -1,7 +1,7 @@
 ---
 title: "Measuring (Lighthouse, DevTools)"
 description: "Reading a Lighthouse score and what to look at in DevTools."
-lastVerified: "2026-10-17"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/measuring"
 quiz:
   - question: "Which of these is not one of the metrics in the Lighthouse performance score?"

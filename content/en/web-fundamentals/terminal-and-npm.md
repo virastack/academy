@@ -1,7 +1,7 @@
 ---
 title: "Terminal and npm"
 description: "The basic commands, installing Node and managing packages."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "web-fundamentals/terminal-and-npm"
 quiz:
   - question: "When `npm install` runs, which version does this range accept?"
@@ -82,18 +82,18 @@ MDN recommends installing WSL on Windows outright.[^1] The terminal built into V
 
 **Node.js** is an environment that runs JavaScript outside the browser, using Chrome's V8 engine.[^4] Your React code runs in the browser, but Vite, Next.js, ESLint and the test tools all run on Node. Installing Node gets you **npm** and **npx** as well.[^1]
 
-Even-numbered Node releases become **LTS** (long-term support) releases. The Node.js team recommends using only LTS releases for real projects. As of October 2026 the LTS release is Node 24 and the current release is Node 26. From Node 27 on there will be one release a year, and every release will be an LTS.[^5]
+Even-numbered Node releases become **LTS** (long-term support) releases. The Node.js team recommends using only LTS releases for real projects. As of November 2026 the active LTS release is Node 26; Node 24 is in maintenance LTS and Node 27 is in development. From Node 27 on there will be one release a year, and every release will be an LTS.[^5]
 
 Installing Node through a **version manager** rather than directly is a good habit, because different projects may want different Node versions. On macOS, Linux and WSL the most common one is **nvm**:[^6]
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
 nvm install --lts
 node -v
 npm -v
 ```
 
-Write a version into an `.nvmrc` file at the root of the project (`24`, say) and `nvm use` switches to the right one in that folder.[^6] nvm does not run on Windows directly; if you are not using WSL, download the LTS installer from nodejs.org.[^6][^7]
+`nvm install --lts` installs the newest LTS release *(Node 26 today)*.[^5][^6] Write a version into an `.nvmrc` file at the root of the project (`26`, say) and `nvm use` switches to the right one in that folder.[^6] nvm does not run on Windows directly; if you are not using WSL, download the LTS installer from nodejs.org.[^6][^7]
 
 ## npm and package.json
 

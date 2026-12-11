@@ -1,7 +1,7 @@
 ---
 title: "AI agent'larla Next.js"
 description: "Paketle gelen doküman, AGENTS.md, MCP, hata prompt'ları ve Next.js skill'leri."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/ai-agents"
 quiz:
   - question: "Bir AI agent'ın önerilerinden hangisi Next.js 16.4'e uygun güncel kalıptır?"

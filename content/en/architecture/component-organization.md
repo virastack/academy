@@ -1,7 +1,7 @@
 ---
 title: "Component and code organisation"
 description: "Splitting components, separating shared code and keeping the boundaries."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/component-organization"
 quiz:
   - question: "For this component, which gains a boolean prop for every new need, what alternative does the lesson recommend?"

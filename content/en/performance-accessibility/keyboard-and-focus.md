@@ -1,7 +1,7 @@
 ---
 title: "Keyboard and focus management"
 description: "Navigating with the keyboard, and visible focus."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "performance-accessibility/keyboard-and-focus"
 quiz:
   - question: "What does `tabindex=\"-1\"` do?"

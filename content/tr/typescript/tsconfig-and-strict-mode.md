@@ -1,7 +1,7 @@
 ---
 title: "tsconfig ve strict mod"
 description: "Derleyici ayarları, strict bayrakları ve CI'da tip kontrolü."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/tsconfig-and-strict-mode"
 quiz:
   - question: "`first`'in tipi nedir?"
@@ -154,7 +154,7 @@ import { formatPrice, type CartItem } from "./cart";
 
 ## Vite şablonundaki üç dosya
 
-`npm create vite@latest -- --template react-ts` *(create-vite 9.2)* üç dosya üretir:
+`npm create vite@latest -- --template react-ts` *(create-vite 9.3)* üç dosya üretir:
 
 | Dosya | Kapsam |
 | :-- | :-- |
@@ -186,7 +186,7 @@ Uygulama kodu ile Node'da çalışan yapılandırma farklı ortamlarda çalışt
 }
 ```
 
-Dosyada `strict` yok, çünkü şablonun kurduğu TypeScript 6.0'da zaten varsayılan. `types: ["vite/client"]` ise `import.meta.env` ve resim, CSS import'ları için tipleri ekler.[^14]
+Dosyada `strict` yok, çünkü şablonun kurduğu TypeScript 7.0'da zaten varsayılan.[^6] `types: ["vite/client"]` ise `import.meta.env` ve resim, CSS import'ları için tipleri ekler.[^14]
 
 `references` kullanan bir projede tip kontrolü `tsc -b` *(`--build`)* ile yapılır; bu komut referans verilen projeleri bulur ve doğru sırayla kontrol eder.[^15] Şablondaki `build` script'i de `tsc -b && vite build`'dir.
 
@@ -254,7 +254,7 @@ typescript-eslint, `strictTypeChecked`'i yalnızca ekibin önemli bir kısmı Ty
 
 > [!NOTE]
 >
-> typescript-eslint şu an `>=4.8.4 <6.1.0` aralığındaki TypeScript sürümlerini destekler.[^20] TypeScript 7 henüz bir API sunmadığı için TypeScript ekibi, linter gibi araçlar için 6.0'ı `@typescript/typescript6` paketiyle yanında tutmayı öneriyor.[^6] Güncel Vite şablonu ise ESLint yerine `oxlint` ile gelir.
+> typescript-eslint şu an `>=4.8.4 <6.1.0` aralığındaki TypeScript sürümlerini destekler.[^20] Kararlı TypeScript 7.0 bir API sunmadığı için TypeScript ekibi, linter gibi araçlar için 6.0'ı `@typescript/typescript6` paketiyle yanında tutmayı öneriyor.[^6] Güncel Vite şablonu ise ESLint yerine `oxlint` ile gelir ve doğrudan TypeScript 7.0 kurar.
 
 ## CI'da tip kontrolü
 

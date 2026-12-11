@@ -1,7 +1,7 @@
 ---
 title: "Klasör yapısı ve isimlendirme"
 description: "Feature-based yapı, dosya isimlendirme ve import kuralları."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "architecture/folder-structure"
 quiz:
   - question: "Bu import macOS'ta çalışıyor ama CI'da \"Module not found\" veriyor. Sebebi nedir?"
@@ -62,7 +62,7 @@ src/
 ├── features/        # özellik modülleri
 ├── components/      # ortak bileşenler (ui/, layout/, shared/)
 ├── hooks/           # ortak hook'lar
-├── lib/             # yapılandırılmış kütüphane örnekleri (API istemcisi, date-fns)
+├── lib/             # yapılandırılmış kütüphane örnekleri (api.ts, query-client.ts)
 ├── helpers/         # paket import'u olmayan saf fonksiyonlar
 ├── schemas/
 ├── stores/
@@ -71,10 +71,12 @@ src/
 ├── config/
 ├── providers/
 ├── styles/
+├── assets/          # kodun import ettiği dosyalar (URL ile sunulanlar public/'e)
+├── test/            # test kurulumu ve yardımcıları
 └── env.ts
 ```
 
-Yeni bir klasör açmadan önce mevcutlardan birine uyup uymadığına bakın.[^7]
+Kural, klasörlerin yalnızca bu ağaçtan açılmasını ister. Yeni bir klasör açmadan önce mevcutlardan birine uyup uymadığına bakın.[^7]
 
 Asıl karar, proje kodunun yönlendirme klasörünün **dışında** durması:
 
@@ -92,14 +94,16 @@ Next.js yapı konusunda görüş bildirmiyor, seçtiğiniz stratejide tutarlı k
 features/cart/
 ├── api/          # istek fonksiyonları ve API hook'ları
 ├── components/
+├── constants/
+├── helpers/
 ├── hooks/
+├── icons/
 ├── schemas/      # Zod şemaları
 ├── stores/
-├── types/
-└── index.ts
+└── types/
 ```
 
-Bunların yanında `constants/`, `data/` ve `helpers/` de olabilir.[^7] Her özellikte hepsi gerekmez, yalnızca ihtiyaç duyduğunuz klasörü açın.[^3]
+Next.js'te Server Action'lar için `actions/` de eklenir. Kural özellik kökü için bir `index.ts` tanımlamaz.[^7] Her özellikte hepsi gerekmez, yalnızca ihtiyaç duyduğunuz klasörü açın.[^7][^3]
 
 Test dosyası, test ettiği dosyanın yanında durur (`cart-summary.test.tsx`). Uçtan uca testler ise `src/` yapısına bağlı olmadığı için proje kökünde kalır.[^1]
 
@@ -151,11 +155,11 @@ import { Button } from '@/components/ui/button'
 
 ```tsx
 // app/products/[id]/page.tsx
-import { ProductDetail } from '@/features/products'
-import { AddToCartButton } from '@/features/cart'
+import { ProductDetail } from '@/features/products/components/product-detail'
+import { AddToCartButton } from '@/features/cart/components/add-to-cart-button'
 ```
 
-Her özellik, dışarıya açtığı parçaları kökündeki `index.ts` ile dışa verir (aşağıda `index.ts` bölümüne bakın).
+Bu örnek dosyaları doğrudan yoluyla import ediyor. Kök `index.ts`'in artı ve eksileri aşağıda.
 
 `features/products` içinden `features/cart`'a import yoktur. Bu kuralı ESLint ile zorlamayı [Component ve Kod Organizasyonu](/academy/architecture/component-organization) rehberinde göreceksiniz.
 

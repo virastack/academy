@@ -1,7 +1,7 @@
 ---
 title: "Context ile store"
 description: "Props'tan başlatma, yeniden kullanım, test ve Next.js."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "zustand/store-with-context"
 quiz:
   - question: "Next.js'te modül düzeyinde `create` ile kurulan bir store neden sorun çıkarır?"

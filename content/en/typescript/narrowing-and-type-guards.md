@@ -1,7 +1,7 @@
 ---
 title: "Narrowing and type guards"
 description: "Narrowing a union, discriminated unions and safe type checks."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/narrowing-and-type-guards"
 quiz:
   - question: "What does `showStock(0)` return?"

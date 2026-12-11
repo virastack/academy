@@ -36,6 +36,7 @@ test("a step does not advance with errors and focuses the first invalid field", 
   await expect(page.getByText("A VAT number must be 9 digits after DE.")).toBeVisible();
   await expect(page.getByText("Choose a category.")).toBeVisible();
   await expect(page.getByText("Enter a price.")).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "Choose a category." })).toBeVisible();
   await expect(page.getByLabel("Store name")).toBeFocused();
   await expect(page.getByLabel("Store name")).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByLabel("Store name")).toHaveAccessibleDescription(
@@ -49,7 +50,7 @@ test("a step does not advance with errors and focuses the first invalid field", 
   await expect(page.getByText("The price must be greater than zero.")).toBeVisible();
 });
 
-test("masks format the input but keep raw digits", async ({ page }) => {
+test("masks format the input and drop the characters they do not allow", async ({ page }) => {
   const taxNumber = page.getByLabel("VAT number");
   await taxNumber.pressSequentially("12ab34567890123");
   await expect(taxNumber).toHaveValue("DE123456789");
@@ -57,7 +58,7 @@ test("masks format the input but keep raw digits", async ({ page }) => {
   await fillStoreStep(page);
   const phone = page.getByLabel("Mobile phone");
   await phone.pressSequentially("493012345678");
-  await expect(phone).toHaveValue("+49 30 12345678");
+  await expect(phone).toHaveValue("+493012345678");
 });
 
 test("product list adds up to three rows and keeps at least one", async ({ page }) => {
@@ -103,7 +104,11 @@ test("a server error returns to the step with the field and shows the message", 
   await expect(page.getByLabel("Email")).toHaveAccessibleDescription(
     "An application with this email already exists.",
   );
-  await expect(page.locator("form").getByRole("alert")).toHaveText("An application with this email already exists.");
+  // The field message and the form-level message are both announced.
+  await expect(page.locator("form").getByRole("alert")).toHaveText([
+    "An application with this email already exists.",
+    "An application with this email already exists.",
+  ]);
 });
 
 test("a valid application is submitted", async ({ page }) => {

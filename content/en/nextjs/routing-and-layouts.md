@@ -1,7 +1,7 @@
 ---
 title: "Routing and layouts"
 description: "Pages, layouts, dynamic segments, route groups and navigating with Link."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "nextjs/routing-and-layouts"
 quiz:
   - question: "What is wrong with this page in Next.js 16?"

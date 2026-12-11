@@ -1,7 +1,7 @@
 ---
 title: "Schemas and validation with Zod"
 description: "Schemas, type inference, error messages and transforms."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "forms/zod-schema-and-validation"
 quiz:
   - question: "The user picked no plan and the two passwords differ. Which errors appear?"

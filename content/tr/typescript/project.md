@@ -1,7 +1,7 @@
 ---
 title: "Tipli ürün kataloğu"
 description: "Ürün listesi, filtre ve sepeti uçtan uca tiplerle kurma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "typescript/project"
 ---
 

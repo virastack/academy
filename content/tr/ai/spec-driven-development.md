@@ -1,7 +1,7 @@
 ---
 title: "Spec-driven geliştirme"
 description: "Agent'a önce spec ve görev listesi yazdırma, sonra görev görev uygulatma ve spec'i güncel tutma."
-lastVerified: "2026-11-03"
+lastVerified: "2026-11-17"
 translationKey: "ai/spec-driven-development"
 quiz:
   - question: "Plan modu ile spec dosyasının temel farkı nedir?"
