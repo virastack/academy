@@ -1,7 +1,7 @@
 ---
 title: "Dinamik alanlar ve çok adımlı formlar"
 description: "useFieldArray, Controller ve adım adım doğrulama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/dynamic-and-multi-step-forms"
 quiz:
   - question: "`useFieldArray` listesinde key için doğru değer nedir?"

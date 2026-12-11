@@ -1,7 +1,7 @@
 ---
 title: "API mock"
 description: "page.route, yanıt değiştirme ve request fixture'ı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/api-mocking"
 quiz:
   - question: "Boş liste mesajı neden görünmeyebilir?"

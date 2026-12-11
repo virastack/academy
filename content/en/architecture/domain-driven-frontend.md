@@ -1,7 +1,7 @@
 ---
 title: "Domain-driven frontend"
 description: "What to take from DDD into the frontend: the ubiquitous language and bounded contexts."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/domain-driven-frontend"
 quiz:
   - question: "It is \"order\" in the design, `purchase` in the API and `Txn` in the code. Which DDD idea targets this problem?"

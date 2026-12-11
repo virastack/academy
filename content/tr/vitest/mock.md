@@ -1,7 +1,7 @@
 ---
 title: "Mock"
 description: "vi.fn, vi.mock ve MSW ile API mock'u."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/mock"
 quiz:
   - question: "Bu mock neden çalışmaz?"
@@ -147,24 +147,24 @@ Fabrika fonksiyonu vermezseniz Vitest özgün modülü yükler ve dışa aktard�
 
 > [!WARNING]
 >
-> Vitest `vi.mock` çağrısını dosyanın başına taşır (hoisting). Çağrıyı nereye yazarsanız yazın, import'lardan önce çalışır. Bu yüzden çağrıyı dosyanın **en üst seviyesine** yazın. Mock'un `fabrika` fonksiyonunda dosyadaki diğer değişkenleri kullanamazsınız.[^2]
+> Vitest `vi.mock` çağrısını dosyanın başına taşır (hoisting); çağrı import'lardan önce çalışır. Mock'un `fabrika` fonksiyonunda dosyadaki diğer değişkenleri kullanamazsınız.[^2] Çağrıyı dosyanın **en üst seviyesine** yazın. Vitest 5, bir fonksiyonun, bloğun ya da `describe`/`test` callback'inin içindeki `vi.mock` çağrısı için hata fırlatır.[^3]
 
 > [!TIP]
 >
-> Vitest varsayılan olarak her testten önce mock çağrı geçmişini temizler (`clearMocks`). Bu yüzden bir testteki çağrı sayısı diğer testi etkilemez.[^3]
+> Vitest varsayılan olarak her testten önce mock çağrı geçmişini temizler (`clearMocks`). Bu yüzden bir testteki çağrı sayısı diğer testi etkilemez.[^4]
 
 <details>
 <summary>spyOn ve restoreAllMocks</summary>
 
 - `vi.spyOn(nesne, "metot")` mevcut bir metodu izler. Örnek: `vi.spyOn(window, "open").mockImplementation(() => null)`. Böylece "Paylaş" butonunun yeni pencere açtığını test edersiniz.
-- `vi.restoreAllMocks()` yalnızca `vi.spyOn` ile oluşturulan spy'ları orijinal haline döndürür. Otomatik mock'lanan modülleri etkilemez.[^4]
+- `vi.restoreAllMocks()` yalnızca `vi.spyOn` ile oluşturulan spy'ları orijinal haline döndürür. Otomatik mock'lanan modülleri etkilemez.[^5]
 - Spy'ı her testten sonra geri almak için `afterEach(() => vi.restoreAllMocks())` yazın.
 
 </details>
 
 ## MSW: ağ isteğini mock'lama
 
-Ürünler API'den gelir. `fetch` fonksiyonunu elle mock'lamak yerine [!msw] ([Mock Service Worker](https://mswjs.io)) kullanın.[^5] MSW ağ isteğini yakalar ve sahte yanıt döner.[^6][^7] Uygulama kodunuz gerçek `fetch` kullanmaya devam eder.
+Ürünler API'den gelir. `fetch` fonksiyonunu elle mock'lamak yerine [!msw] ([Mock Service Worker](https://mswjs.io)) kullanın.[^6] MSW ağ isteğini yakalar ve sahte yanıt döner.[^7][^8] Uygulama kodunuz gerçek `fetch` kullanmaya devam eder.
 
 Önce API çağrısını yazın:
 
@@ -186,13 +186,13 @@ export async function fetchProducts(): Promise<Product[]> {
 >
 > Testte `fetch("/products")` gibi göreli URL kullanmayın. `vitest@5.1`, jsdom ve MSW 3 ile yapılan denemede istek Vitest'in jsdom için verdiği varsayılan adrese göre `http://localhost:3000/products` olarak çözümlendi. Handler `https://api.shop.test` için tanımlı olduğundan hiçbirine uymadı ve MSW `intercepted a request without a matching request handler` hatası verdi. `environment: "node"`'da ise göreli URL hiç çözümlenemez. Uygulama kodunda ve handler'da aynı tam URL'yi kullanın.
 
-Paketi kurun:[^8]
+Paketi kurun:[^9]
 
 ```command
 npm install -D msw
 ```
 
-Varsayılan yanıtları `src/mocks/handlers.ts` dosyasında tanımlayın. `http` ve `HttpResponse` MSW 3'te `msw/http` yolundan gelir:[^9]
+Varsayılan yanıtları `src/mocks/handlers.ts` dosyasında tanımlayın. `http` ve `HttpResponse` MSW 3'te `msw/http` yolundan gelir:[^10]
 
 ```ts
 import { http, HttpResponse } from "msw/http";
@@ -233,12 +233,12 @@ afterAll(() => server.close());
 
 | Satır | Görevi |
 | --- | --- |
-| `onUnhandledFrame: "error"` | Handler'ı olmayan istek hata verir. Gerçek API'ye yanlışlıkla istek atmazsınız.[^10] |
+| `onUnhandledFrame: "error"` | Handler'ı olmayan istek hata verir. Gerçek API'ye yanlışlıkla istek atmazsınız.[^11] |
 | `resetHandlers()` | Bir testte eklenen geçici handler'ları siler. Testler birbirini etkilemez. |
 
 > [!NOTE]
 >
-> MSW 2.x kullanıyorsanız seçeneğin adı `onUnhandledRequest` ve `http` ile `HttpResponse` doğrudan `msw` paketinden import edilir.[^9]
+> MSW 2.x kullanıyorsanız seçeneğin adı `onUnhandledRequest` ve `http` ile `HttpResponse` doğrudan `msw` paketinden import edilir.[^10]
 
 Artık `fetchProducts` fonksiyonunu doğrudan kullanın:
 
@@ -266,7 +266,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 });
 ```
 
-`server.use` yeni handler'ı mevcut handler'ların önüne ekler. Bu handler `resetHandlers` çağrılana kadar kalır.[^11] `afterEach` içindeki `resetHandlers` çağrısı bu yüzden gereklidir.
+`server.use` yeni handler'ı mevcut handler'ların önüne ekler. Bu handler `resetHandlers` çağrılana kadar kalır.[^12] `afterEach` içindeki `resetHandlers` çağrısı bu yüzden gereklidir.
 
 > [!TIP]
 >
@@ -279,7 +279,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 | Callback prop'u | `vi.fn()` |
 | Analitik, logger, tarayıcı API'si | `vi.mock` veya `vi.spyOn` |
 | API çağrısı | MSW |
-| `setTimeout`, `Date` | Fake timers.[^12] |
+| `setTimeout`, `Date` | Fake timers.[^13] |
 
 ## Kendin dene
 
@@ -293,13 +293,14 @@ API 500 hatası döndürdüğünde ne olur? Bunu test edin:
 
 1. [Vitest: Mock Functions](https://vitest.dev/api/mock) *(doc)* — `mockReturnValue`, `mockResolvedValue` ve `mockRejectedValue` davranışı.
 2. [Vitest: Mocking Modules](https://vitest.dev/guide/mocking/modules) *(doc)* — `vi.mock` hoisting'i, otomatik mock kuralları ve `import()` biçimi.
-3. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — Her testten önce `vi.clearAllMocks()` çağrısı ve varsayılan değer.
-4. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — `vi.spyOn`, `vi.restoreAllMocks` ve `mockImplementation` davranışı.
-5. [Kent C. Dodds: Stop mocking fetch](https://kentcdodds.com/blog/stop-mocking-fetch) *(article)* — Kod örnekleri MSW v1 ve Jest kullanır. Ağ sınırını mock'lama fikri bu dersle aynıdır.
-6. [Vitest: Mocking Requests](https://vitest.dev/guide/mocking/requests) *(doc)* — MSW kurulumu, `onUnhandledRequest` ve sunucu yaşam döngüsü.
-7. [Artem Zakharchenko: Mock Service Worker 2.0](https://gitnation.com/contents/a-sneak-peek-into-mock-service-worker-20) *(video)* — MSW'nin isteği yakalayıp sahte yanıt dönme mantığı. Konuşma 2.0 sürümünü anlatır.
-8. [MSW: Quick start](https://mswjs.io/docs/quick-start) *(doc)* — Kurulum, handler tanımı, `setupServer` ve Vitest setup dosyası.
-9. [MSW: Migrating from 2.x to 3.x](https://mswjs.io/docs/migrations/2.x-to-3.x) *(doc)* — `msw/http` import yolu, `onUnhandledFrame` adı ve Node 22 gereksinimi.
-10. [MSW: server.listen()](https://mswjs.io/docs/api/setup-server/listen) *(doc)* — `onUnhandledFrame` seçeneği ve `"error"` stratejisi.
-11. [MSW: server.use()](https://mswjs.io/docs/api/setup-server/use) *(doc)* — Çalışma anında handler ekleme ve kalıcılığı.
-12. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Zaman mock'lama ve `vi.useFakeTimers` ile `Date`'in değişmesi.
+3. [Vitest: Migration guide](https://vitest.dev/guide/migration#hoisted-mocking-calls-must-be-at-the-top-level) *(doc)* — Vitest 5'te en üst seviyede olmayan `vi.mock` çağrısının hata fırlatması.
+4. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — Her testten önce `vi.clearAllMocks()` çağrısı ve varsayılan değer.
+5. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — `vi.spyOn`, `vi.restoreAllMocks` ve `mockImplementation` davranışı.
+6. [Kent C. Dodds: Stop mocking fetch](https://kentcdodds.com/blog/stop-mocking-fetch) *(article)* — Kod örnekleri MSW v1 ve Jest kullanır. Ağ sınırını mock'lama fikri bu dersle aynıdır.
+7. [Vitest: Mocking Requests](https://vitest.dev/guide/mocking/requests) *(doc)* — MSW kurulumu, `onUnhandledRequest` ve sunucu yaşam döngüsü.
+8. [Artem Zakharchenko: Mock Service Worker 2.0](https://gitnation.com/contents/a-sneak-peek-into-mock-service-worker-20) *(video)* — MSW'nin isteği yakalayıp sahte yanıt dönme mantığı. Konuşma 2.0 sürümünü anlatır.
+9. [MSW: Quick start](https://mswjs.io/docs/quick-start) *(doc)* — Kurulum, handler tanımı, `setupServer` ve Vitest setup dosyası.
+10. [MSW: Migrating from 2.x to 3.x](https://mswjs.io/docs/migrations/2.x-to-3.x) *(doc)* — `msw/http` import yolu, `onUnhandledFrame` adı ve Node 22 gereksinimi.
+11. [MSW: server.listen()](https://mswjs.io/docs/api/setup-server/listen) *(doc)* — `onUnhandledFrame` seçeneği ve `"error"` stratejisi.
+12. [MSW: server.use()](https://mswjs.io/docs/api/setup-server/use) *(doc)* — Çalışma anında handler ekleme ve kalıcılığı.
+13. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Zaman mock'lama ve `vi.useFakeTimers` ile `Date`'in değişmesi.

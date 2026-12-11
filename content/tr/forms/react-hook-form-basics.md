@@ -1,7 +1,7 @@
 ---
 title: "React Hook Form temelleri"
 description: "register, handleSubmit, formState ve doğrulama modu."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/react-hook-form-basics"
 quiz:
   - question: "Bu satırın gizli sorunu nedir?"
@@ -38,13 +38,13 @@ quiz:
 
 ## Kurulum ve ilk form
 
-[!react-hook-form] *(RHF)* bu dersin yazıldığı tarihte 7.90 sürümündedir. v8 beta aşamasında; derste fark eden yerler not edildi.[^1]
+[!react-hook-form] *(RHF)* Aralık 2026 itibarıyla 7.93 sürümündedir; v8 beta aşamasında.[^1] Derste v8'de fark eden yerler not edildi.
 
 ```command
 npm install react-hook-form
 ```
 
-İletişim formu üç alandan oluşsun. `useForm` formu kurar, `register` alanı forma bağlar, `handleSubmit` gönderimi yönetir:[^1][^2]
+İletişim formu üç alandan oluşsun. `useForm` formu kurar, `register` alanı forma bağlar, `handleSubmit` gönderimi yönetir:[^2][^3]
 
 ```tsx
 import { useForm, type SubmitHandler } from "react-hook-form";
@@ -98,9 +98,9 @@ Bu derste kurallar `register`'a yazıldı. Gerçek projelerde kuralları bir Zod
 
 ## defaultValues
 
-`defaultValues` formun ilk hâlidir. Doküman her alan için vermeyi önerir: `undefined` ile başlayan alan controlled bileşenlerde uyarıya yol açar, `isDirty` *(form değişti mi)* de bu değerle karşılaştırılarak hesaplanır.[^3]
+`defaultValues` formun ilk hâlidir. Doküman her alan için vermeyi önerir: `undefined` ile başlayan alan controlled bileşenlerde uyarıya yol açar, `isDirty` *(form değişti mi)* de bu değerle karşılaştırılarak hesaplanır.[^4]
 
-İlk değerler sunucudan geliyorsa iki yol var:[^3]
+İlk değerler sunucudan geliyorsa iki yol var:[^4]
 
 - **`defaultValues: async () => ...`**: Form açılışta bir kez yüklenir. Yüklenirken `formState.isLoading` `true` olur.
 - **`values` prop'u**: Değer değiştikçe form güncellenir. [!tanstack-query] ile çekilen veri için uygundur.
@@ -116,11 +116,11 @@ const form = useForm<ProfileForm>({
 
 ## register
 
-`register("name")` bir nesne döndürür: `name`, `ref`, `onChange` ve `onBlur`. Spread ile input'a verirsiniz. RHF değeri DOM'dan okur; input uncontrolled kalır ve yazarken form component'i render olmaz.[^4]
+`register("name")` bir nesne döndürür: `name`, `ref`, `onChange` ve `onBlur`. Spread ile input'a verirsiniz. RHF değeri DOM'dan okur; input uncontrolled kalır ve yazarken form component'i render olmaz.[^5]
 
-Alan adı nokta içerebilir. `register("address.city")` değeri `{ address: { city } }` olarak, `register("tags.0")` dizi olarak toplar.[^4]
+Alan adı nokta içerebilir. `register("address.city")` değeri `{ address: { city } }` olarak, `register("tags.0")` dizi olarak toplar.[^5]
 
-**Yerleşik kurallar:** `required`, `min`, `max`, `minLength`, `maxLength`, `pattern` ve özel `validate`. Her biri doğrudan mesaj ya da `{ value, message }` alır. `validate` bir fonksiyondur ve geçerliyse `true`, değilse mesaj döndürür:[^4]
+**Yerleşik kurallar:** `required`, `min`, `max`, `minLength`, `maxLength`, `pattern` ve özel `validate`. Her biri doğrudan mesaj ya da `{ value, message }` alır. `validate` bir fonksiyondur ve geçerliyse `true`, değilse mesaj döndürür:[^5]
 
 ```tsx
 <input
@@ -130,7 +130,7 @@ Alan adı nokta içerebilir. `register("address.city")` değeri `{ address: { ci
 />
 ```
 
-**Değer dönüşümü:** Input her zaman metin verir. `valueAsNumber: true` değeri sayıya, `valueAsDate: true` tarihe çevirir; boş alan `NaN` olur. `setValueAs` metni kendi fonksiyonunuzdan geçirir. Dönüşüm doğrulamadan **önce** çalışır ve `defaultValues`'a uygulanmaz.[^4]
+**Değer dönüşümü:** Input her zaman metin verir. `valueAsNumber: true` değeri sayıya, `valueAsDate: true` tarihe çevirir; boş alan `NaN` olur. `setValueAs` metni kendi fonksiyonunuzdan geçirir. Dönüşüm doğrulamadan **önce** çalışır ve `defaultValues`'a uygulanmaz.[^5]
 
 ```tsx
 <input type="number" {...register("age", { valueAsNumber: true })} />
@@ -138,9 +138,9 @@ Alan adı nokta içerebilir. `register("address.city")` değeri `{ address: { ci
 
 ## handleSubmit
 
-`handleSubmit(onValid, onInvalid?)` önce formu doğrular. Hata yoksa `onValid(data)` çalışır; varsa hatalar `formState.errors`'a yazılır ve ilk hatalı alana odaklanılır.[^5][^3]
+`handleSubmit(onValid, onInvalid?)` önce formu doğrular. Hata yoksa `onValid(data)` çalışır; varsa hatalar `formState.errors`'a yazılır ve ilk hatalı alana odaklanılır.[^6][^4]
 
-İki ayrıntı:[^5]
+İki ayrıntı:[^6]
 
 - `onValid` bir Promise döndürürse `isSubmitting`, Promise bitene kadar `true` kalır. `await`'i unutmayın.
 - `handleSubmit`, `onValid` içindeki hatayı yutmaz. İsteği `try/catch` ile sarın ve sunucu hatasını `setError` ile forma yazın.
@@ -155,11 +155,11 @@ const onSubmit: SubmitHandler<ContactForm> = async (data) => {
 };
 ```
 
-`root` ile başlayan hatalar bir alana ait değildir; formun genel hatasıdır ve bir sonraki gönderimde silinir.[^6]
+`root` ile başlayan hatalar bir alana ait değildir; formun genel hatasıdır ve bir sonraki gönderimde silinir.[^7]
 
 ## formState ve proxy kuralı
 
-`formState` formun durumunu verir:[^7]
+`formState` formun durumunu verir:[^8]
 
 | Alan | Anlamı |
 | :-- | :-- |
@@ -170,7 +170,7 @@ const onSubmit: SubmitHandler<ContactForm> = async (data) => {
 | `touchedFields` | Odaktan çıkılmış alanlar |
 | `isValid` | Formda hata yok |
 
-`formState` bir **Proxy**'dir. RHF yalnızca render sırasında okuduğunuz alanlara abone olur ve yalnızca onlar değişince render eder. Bu yüzden ihtiyacınız olan alanları render'da, koşulsuz okuyun:[^7]
+`formState` bir **Proxy**'dir. RHF yalnızca render sırasında okuduğunuz alanlara abone olur ve yalnızca onlar değişince render eder. Bu yüzden ihtiyacınız olan alanları render'da, koşulsuz okuyun:[^8]
 
 ```tsx
 // ❌ isDirty false iken isValid hiç okunmaz; ona abone olunmaz
@@ -183,7 +183,7 @@ return <button disabled={!isDirty || !isValid} />;
 
 ## Doğrulama modu
 
-`mode` doğrulamanın ilk ne zaman çalışacağını, `reValidateMode` gönderimden sonra ne zaman tekrarlanacağını seçer:[^3]
+`mode` doğrulamanın ilk ne zaman çalışacağını, `reValidateMode` gönderimden sonra ne zaman tekrarlanacağını seçer:[^4]
 
 | `mode` | İlk doğrulama |
 | :-- | :-- |
@@ -193,11 +193,11 @@ return <button disabled={!isDirty || !isValid} />;
 | `onTouched` | İlk çıkışta, sonra her değişiklikte |
 | `all` | Çıkışta ve her değişiklikte |
 
-Doküman emin değilseniz `onTouched`'ı önerir: hata kullanıcı alandan çıkınca görünür, sonra yazdıkça güncellenir; ilk kez yazarken kimse azarlanmaz.[^3] Bu zamanlamanın arkasındaki UX araştırması [Hata gösterimi ve erişilebilirlik](/academy/forms/errors-and-accessibility) dersinde.
+Doküman emin değilseniz `onTouched`'ı önerir: hata kullanıcı alandan çıkınca görünür, sonra yazdıkça güncellenir; ilk kez yazarken kimse azarlanmaz.[^4] Bu zamanlamanın arkasındaki UX araştırması [Hata gösterimi ve erişilebilirlik](/academy/forms/errors-and-accessibility) dersinde.
 
 ## Formu sıfırlamak
 
-Gönderimden sonra formu temizlemek için `reset`'i `onSubmit` içinde çağırmayın. `handleSubmit` gönderim durumunu `onSubmit` bittikten **sonra** günceller; `reset` değerleri temizler ama `isSubmitSuccessful` gibi alanlar eski kalır. Doküman `isSubmitSuccessful`'u bir effect'te izlemeyi önerir:[^8]
+Gönderimden sonra formu temizlemek için `reset`'i `onSubmit` içinde çağırmayın. `handleSubmit` gönderim durumunu `onSubmit` bittikten **sonra** günceller; `reset` değerleri temizler ama `isSubmitSuccessful` gibi alanlar eski kalır. Doküman `isSubmitSuccessful`'u bir effect'te izlemeyi önerir:[^9]
 
 ```tsx
 const { reset, formState: { isSubmitSuccessful } } = form;
@@ -209,7 +209,7 @@ useEffect(() => {
 
 ## Değeri okumak
 
-Değer okumanın birkaç yolu var ve her biri farklı şeyi render eder:[^9]
+Değer okumanın birkaç yolu var ve her biri farklı şeyi render eder:[^10]
 
 | API | Render olan | Ne için |
 | :-- | :-- | :-- |
@@ -227,11 +227,11 @@ function MessageCounter({ control }: { control: Control<ContactForm> }) {
 
 > [!WARNING]
 >
-> [React Compiler](https://react.dev/learn/react-compiler) kullanıyorsanız `watch` ve `getValues` render'da eski değer gösterebilir: ikisi her render'da aynı referansı döndürür ve compiler sonucu önbelleğe alır. Render için `useWatch`, yan etki için `subscribe` kullanın. v8 compiler desteği getiriyor.[^9][^10]
+> [React Compiler](https://react.dev/learn/react-compiler) kullanıyorsanız `watch` ve `getValues` render'da eski değer gösterebilir: ikisi her render'da aynı referansı döndürür ve compiler sonucu önbelleğe alır. Render için `useWatch`, yan etki için `subscribe` kullanın. v8 compiler desteği getiriyor.[^10][^11]
 
 ## v8'e hazırlık
 
-v8 hâlâ beta. Bu rehberdeki kodu etkileyen en görünür değişiklik: `useFieldArray`'deki `field.id`, v8'de `field.key` oluyor.[^10][^11] Geçiş zamanı gelince resmi migration rehberini takip edin.
+v8 hâlâ beta. Bu rehberdeki kodu etkileyen en görünür değişiklik: `useFieldArray`'deki `field.id`, v8'de `field.key` oluyor.[^11][^12] Geçiş zamanı gelince resmi migration rehberini takip edin.
 
 ## Kendin dene
 
@@ -242,20 +242,21 @@ v8 hâlâ beta. Bu rehberdeki kodu etkileyen en görünür değişiklik: `useFie
 
 ## Detaylı öğrenmek için
 
-- **Resmi doküman:** "Get Started"; kayıt, doğrulama, controlled bileşenler ve tasarım felsefesi.[^1]
-- **Resmi doküman:** "useForm"; tüm seçenekler, `mode`, `values` ve async `defaultValues`.[^3]
-- **Resmi doküman:** "FAQs"; değer okuma yollarının karşılaştırması ve React Compiler.[^9]
+- **Resmi doküman:** "Get Started"; kayıt, doğrulama, controlled bileşenler ve tasarım felsefesi.[^2]
+- **Resmi doküman:** "useForm"; tüm seçenekler, `mode`, `values` ve async `defaultValues`.[^4]
+- **Resmi doküman:** "FAQs"; değer okuma yollarının karşılaştırması ve React Compiler.[^10]
 
 ## Kaynaklar
 
-1. [React Hook Form: Get Started](https://react-hook-form.com/get-started) *(doc)* — Kurulum, `register`, yerleşik kurallar ve hata gösterimi.
-2. [React Hook Form: handleSubmit](https://react-hook-form.com/docs/useform/handlesubmit) *(doc)* — Gönderim akışı ve async `onSubmit`.
-3. [React Hook Form: useForm](https://react-hook-form.com/docs/useform) *(doc)* — `defaultValues`, `values`, `mode`, `reValidateMode`, `shouldFocusError` ve `onTouched` önerisi.
-4. [React Hook Form: register](https://react-hook-form.com/docs/useform/register) *(doc)* — Dönen nesne, kurallar, `valueAsNumber`, `setValueAs` ve iç içe alan adları.
-5. [React Hook Form: handleSubmit](https://react-hook-form.com/docs/useform/handlesubmit#rules) *(doc)* — `isSubmitting`'in Promise'i beklemesi ve hataların yutulmaması.
-6. [React Hook Form: setError](https://react-hook-form.com/docs/useform/seterror) *(doc)* — `root` ile form düzeyinde hata.
-7. [React Hook Form: formState](https://react-hook-form.com/docs/useform/formstate) *(doc)* — Durum alanları ve Proxy abonelik kuralı.
-8. [React Hook Form: reset](https://react-hook-form.com/docs/useform/reset) *(doc)* — `onSubmit` içinde sıfırlamamak ve `isSubmitSuccessful` ile effect.
-9. [React Hook Form: FAQs](https://react-hook-form.com/faqs) *(doc)* — `watch`, `useWatch`, `subscribe` ve `getValues` karşılaştırması, React Compiler uyarısı.
-10. [React Hook Form: Migrating from v7 to v8](https://react-hook-form.com/migrate-v7-to-v8) *(doc)* — React Compiler desteği ve değişen API'ler.
-11. [React Hook Form: useFieldArray](https://react-hook-form.com/docs/usefieldarray) *(doc)* — `field.id` ve v8'deki `field.key`.
+1. [React Hook Form: Releases](https://github.com/react-hook-form/react-hook-form/releases) *(repo)* — 7.93.0, Aralık 2026. Güncel kararlı sürüm ve beta durumundaki v8.
+2. [React Hook Form: Get Started](https://react-hook-form.com/get-started) *(doc)* — Kurulum, `register`, yerleşik kurallar ve hata gösterimi.
+3. [React Hook Form: handleSubmit](https://react-hook-form.com/docs/useform/handlesubmit) *(doc)* — Gönderim akışı ve async `onSubmit`.
+4. [React Hook Form: useForm](https://react-hook-form.com/docs/useform) *(doc)* — `defaultValues`, `values`, `mode`, `reValidateMode`, `shouldFocusError` ve `onTouched` önerisi.
+5. [React Hook Form: register](https://react-hook-form.com/docs/useform/register) *(doc)* — Dönen nesne, kurallar, `valueAsNumber`, `setValueAs` ve iç içe alan adları.
+6. [React Hook Form: handleSubmit](https://react-hook-form.com/docs/useform/handlesubmit#Props) *(doc)* — `isSubmitting`'in Promise'i beklemesi ve hataların yutulmaması.
+7. [React Hook Form: setError](https://react-hook-form.com/docs/useform/seterror) *(doc)* — `root` ile form düzeyinde hata.
+8. [React Hook Form: formState](https://react-hook-form.com/docs/useform/formstate) *(doc)* — Durum alanları ve Proxy abonelik kuralı.
+9. [React Hook Form: reset](https://react-hook-form.com/docs/useform/reset) *(doc)* — `onSubmit` içinde sıfırlamamak ve `isSubmitSuccessful` ile effect.
+10. [React Hook Form: FAQs](https://react-hook-form.com/faqs) *(doc)* — `watch`, `useWatch`, `subscribe` ve `getValues` karşılaştırması, React Compiler uyarısı.
+11. [React Hook Form: Migrating from v7 to v8](https://react-hook-form.com/migrate-v7-to-v8) *(doc)* — React Compiler desteği ve değişen API'ler.
+12. [React Hook Form: useFieldArray](https://react-hook-form.com/docs/usefieldarray) *(doc)* — `field.id` ve v8'deki `field.key`.

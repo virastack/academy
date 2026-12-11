@@ -1,7 +1,7 @@
 ---
 title: "HTML"
 description: "Anlamlı etiketler ve sayfa yapısı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/html"
 quiz:
   - question: "Sayfadaki bir menüyü açan kontrol için en doğru eleman hangisi?"
@@ -166,7 +166,7 @@ Her form alanının bir `<label>`'ı olmalıdır. Etiket alanın ne için olduğ
 5. [HTML Standard: Sections](https://html.spec.whatwg.org/multipage/sections.html) *(doc)* — `article` ve `section` tanımı; `section`'ın genel kapsayıcı olmadığı.
 6. [web.dev: Headings and sections](https://web.dev/learn/html/headings-and-sections) *(doc)* — Landmark rolleri ve hangi `header`/`footer`'ın landmark olduğu.
 7. [MDN: HTML, a good basis for accessibility](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML) *(doc)* — `button` ve `div` farkı, başlıklar, `label`, `alt` ve link metni.
-8. [MDN: `<h1>`–`<h6>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/heading_elements) *(doc)* — Seviye atlamamak, tek `h1` ve başlığı boyut için kullanmamak.
+8. [MDN: `<h1>`–`<h6>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements) *(doc)* — Seviye atlamamak, tek `h1` ve başlığı boyut için kullanmamak.
 9. [Marcy Sutton: Links vs. Buttons in Modern Web Applications](https://marcysutton.com/links-vs-buttons-in-modern-web-applications/) *(article)* — Link başka kaynağa götürür, buton bulunulan sayfada işlem yapar.
 10. [Jen Luker: Button vs Div, What's the Big Deal Anyway? (React Summit 2020)](https://gitnation.com/contents/button-vs-div-whats-the-big-deal-anyway) *(video)* — 12 dakika. `div`'i erişilebilir butona çevirmek için gereken role, tabindex ve olay işleyicileri.
 11. [web.dev Learn Forms: Accessibility](https://web.dev/learn/forms/accessibility) *(doc)* — Her form kontrolünün `label`'ı olmalı.

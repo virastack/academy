@@ -1,7 +1,7 @@
 ---
 title: "Persist and devtools"
 description: "Persistent state, migrations, hydration and Redux DevTools."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/persist-and-devtools"
 quiz:
   - question: "After a reload the cart items should stay, but whether the drawer was open should not be saved. Which option?"
@@ -192,7 +192,7 @@ export const useCartStore = create<CartState>()(
 Three details:
 
 - **The action name.** `set`'s third argument is the name shown in the panel. Without it, every change appears as `anonymous`. Leave the second argument `undefined`; `true` replaces the state instead of merging it.[^5]
-- **The order.** Put `devtools` on the outside. Because other middleware change `setState`, the action name's type can be lost if `devtools` sits inside.[^4]
+- **The order.** Put `devtools` on the outside; the docs recommend this order. Zustand's own middleware forward the action name, so both orders type-check in v5. A middleware that replaces `setState` without forwarding the extra arguments loses the action name.[^4]
 - **Production.** It is on in development and off in production by default. That decision looks at `import.meta.env.MODE`; in an environment that does not define that variable, set the `enabled` option explicitly to be sure *(for instance `enabled: import.meta.env.DEV` in Vite)*.[^5][^6]
 
 By default only one store appears in the panel; use the selector at the top for the others.[^5]
@@ -215,6 +215,6 @@ By default only one store appears in the panel; use the selector at the top for 
 1. [Zustand: persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist) *(doc)* — The middleware's signature, partial storage, custom storage and versioning examples.
 2. [Zustand: Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data) *(doc)* — `name`, `storage`, `partialize`, `version`, `migrate`, `merge`, `skipHydration`, hydration and Next.js.
 3. [Zustand: How to Migrate to v5 from v4](https://zustand.docs.pmnd.rs/reference/migrations/migrating-to-v5) *(doc)* — `persist` no longer writing the initial state at creation.
-4. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middlewares) *(doc)* — Using middleware with types, and putting `devtools` on the outside.
+4. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middleware) *(doc)* — Using middleware with types, and putting `devtools` on the outside.
 5. [Zustand: devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools) *(doc)* — The Redux DevTools connection, the options, action names, and only one store appearing.
 6. [Vite: Env Variables and Modes](https://vite.dev/guide/env-and-mode) *(doc)* — `import.meta.env.MODE` and `import.meta.env.DEV`.

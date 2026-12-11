@@ -1,7 +1,7 @@
 ---
 title: "Core Web Vitals"
 description: "What LCP, INP and CLS mean."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/core-web-vitals"
 quiz:
   - question: "A page's INP at the 75th percentile is 300 ms. Which band is it in?"

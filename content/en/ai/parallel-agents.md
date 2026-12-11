@@ -1,7 +1,7 @@
 ---
 title: "Parallel agents"
 description: "Running several agents at once with git worktree, without overwriting each other's files."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/parallel-agents"
 quiz:
   - question: "How do two agents work in parallel in the same repo without overwriting each other's files?"
@@ -55,7 +55,7 @@ claude --worktree coupon
 claude --worktree cart-total
 ```
 
-The worktree is created under `.claude/worktrees/<name>/` in the repository root, on a new branch called `worktree-<name>`. On exit, if there are no changes, the worktree and the branch are deleted on their own. If there are changes, you are asked whether you want to keep them.[^1]
+The worktree is created under `.claude/worktrees/<name>/` in the repository root, on a new branch called `worktree-<name>`. On exit, if there are no changes, the worktree and the branch are deleted on their own. If you named the session with `-n` or `/rename`, it asks first. If there are changes, you are asked whether you want to keep them.[^1]
 
 Two settings make life easier:[^1]
 
@@ -108,7 +108,7 @@ If you are going to run two instances of the application at once, give them sepa
 
 > [!TIP]
 >
-> Give every worktree its own name *(`coupon`, `cart-total`)*. In [!claudeCode] you can return to the same session with `claude --worktree coupon --resume`.[^1]
+> Give every worktree its own name *(`coupon`, `cart-total`)*. In [!claudeCode], `claude --worktree coupon --resume <session-id>`, with the session ID printed on exit, returns to the same session.[^1]
 
 ## Try it yourself
 
@@ -121,11 +121,11 @@ If you are going to run two instances of the application at once, give them sepa
 
 - **Official docs:** [!claudeCode] "Run parallel sessions with worktrees"; `--worktree`, `.worktreeinclude`, cleanup and subagent isolation.[^1]
 - **Article:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; which jobs go well in parallel, and the review bottleneck.[^4]
-- **Official docs:** [!cursor] "Worktrees"; the setup script, `/best-of-n` and the worktree limit.[^3]
+- **Official docs:** [!cursor] "Agents Window worktrees"; the setup script, `/best-of-n` and the worktree limit.[^3]
 
 ## Sources
 
 1. [Claude Code: Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees) *(doc)* — `--worktree`, where the worktree lives, cleanup, `.worktreeinclude` and `isolation: worktree`.
 2. [Git: git-worktree](https://git-scm.com/docs/git-worktree) *(doc)* — The commands for adding, listing and removing a worktree.
-3. [Cursor: Worktrees](https://cursor.com/docs/configuration/worktrees) *(doc)* — `/worktree`, `/apply-worktree`, `.cursor/worktrees.json` and `/best-of-n`.
+3. [Grok Build (Cursor): Agents Window worktrees](https://docs.grok.com/build/agents-window/configuration/worktrees) *(doc)* — `/worktree`, `/apply-worktree`, `.cursor/worktrees.json` and `/best-of-n`.
 4. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — October 5, 2025. The kinds of work that go well in parallel, the review bottleneck and the exploration agent.

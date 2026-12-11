@@ -1,7 +1,7 @@
 ---
 title: "Auth in Next.js"
 description: "Choosing an auth library, signing in, reading the session and redirecting with the proxy."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/auth-in-nextjs"
 quiz:
   - question: "A `better-auth.session_token=forged` cookie is added to the browser by hand and `/dashboard` is opened. What happens?"

@@ -1,7 +1,7 @@
 ---
 title: "MCP"
 description: "What is MCP? Connecting servers like Figma, Playwright and Next.js DevTools to an agent."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/mcp"
 quiz:
   - question: "What does the agent need to be able to read a Figma frame by itself?"
@@ -76,7 +76,7 @@ The route Figma recommends is the remote server.[^4] The easiest setup is the pl
 
 ### Playwright
 
-Microsoft's [!playwright] server hands the browser to the agent. It works with the page's accessibility tree (a snapshot) rather than screenshots, so there is no need for a vision model.[^6] The agent performs actions using the references in the snapshot; it cannot act by looking at a screenshot.[^6]
+Microsoft's [!playwright] server hands the browser to the agent. It works with the page's accessibility tree (a snapshot) rather than screenshots, so there is no need for a vision model.[^6] By default the agent performs actions using the references in the snapshot. To act on screenshot coordinates it needs the tools that `--caps=vision` turns on.[^6]
 
 - A frontend scenario: *"Open the dev server at 375 px wide, fill in the cart form, and check whether there are errors in the console."* There are `browser_resize`, `browser_fill_form` and `browser_console_messages` tools for that.[^6] There is also `browser_emulate_media` for cases like dark mode.[^6]
 - By default the browser profile is persistent and the sites you signed in to are remembered. `--isolated` keeps the profile in memory only.[^6]
@@ -120,13 +120,19 @@ In Next.js 16 and later, the dev server opens its own MCP endpoint at `/_next/mc
 2. Install the Figma plugin, give it the link to a component frame and say *"build it with the components in `src/components/ui`"*. Then ask for the same job without the link, describing it instead, and compare the difference.
 3. Have the [!playwright] server open your application on a narrow screen and fill in the form. Then look at which servers you actually use through `/mcp` ([!claudeCode]) or Customize ([!cursor]) and turn off the ones you don't.
 
+## Going deeper
+
+- **Full course:** Claude Academy, "Introduction to Model Context Protocol" and "Model Context Protocol: Advanced topics"; building servers and clients with the Python SDK, then sampling, notifications and roots.[^9][^10]
+
 ## Sources
 
 1. [Model Context Protocol: What is MCP?](https://modelcontextprotocol.io/docs/getting-started/intro) *(doc)* — The definition of MCP and its ecosystem.
 2. [Claude Code: Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) *(doc)* — The commands for adding a server, scopes, `.mcp.json`, approval and deferred tools.
-3. [Cursor: Model Context Protocol (MCP)](https://cursor.com/docs/mcp) *(doc)* — The `mcp.json` configuration, tool approval and security notes.
+3. [Grok Build (Cursor): Model Context Protocol (MCP)](https://docs.grok.com/build/agents-window/mcp) *(doc)* — The `mcp.json` configuration, tool approval and security notes.
 4. [Figma: Set up the remote server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) *(doc)* — Remote server setup, the plugin and OAuth sign-in.
 5. [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/) *(doc)* — The design-to-code tools, variables and Code Connect.
 6. [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) *(repo)* — The accessibility snapshot, the tools, the profile modes and the comparison with the CLI.
 7. [Next.js: Connecting coding agents to the Next.js MCP server](https://nextjs.org/docs/app/guides/mcp) *(doc)* — The `/_next/mcp` endpoint and the `next-devtools-mcp` tools.
 8. [Simon Willison: The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) *(article)* — The trifecta of private data, untrusted content and external communication. June 2025.
+9. [Claude Academy: Introduction to Model Context Protocol](https://academy.claude.com/courses/introduction-to-model-context-protocol) *(doc)* — 10 lessons, about 1 hour. MCP servers and clients with the Python SDK; tools, resources and prompts.
+10. [Claude Academy: Model Context Protocol: Advanced topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics) *(doc)* — 11 lessons, about 1.5 hours. Sampling, notifications and roots.

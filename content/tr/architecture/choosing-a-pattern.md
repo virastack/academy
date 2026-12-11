@@ -1,7 +1,7 @@
 ---
 title: "Desen seçimi"
 description: "FSD, DDD, component-driven ve Atomic Design: hangisi hangi soruya cevap verir."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/choosing-a-pattern"
 quiz:
   - question: "\"Kod nereye konur, kim kimi import eder?\" sorusuna hangi desen cevap verir?"
@@ -77,5 +77,5 @@ Desenler çakışmaz, farklı katmanlarda çalışır. FSD'nin dokümanı dil, U
 ## Kaynaklar
 
 1. [Feature-Sliced Design: Overview](https://feature-sliced.design/docs/get-started/overview) *(doc)* — Her büyüklükte kullanım, kademeli benimseme, geçiş işaretleri, framework kısıtı olmaması ve Steiger linter'ı.
-2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(book)* — Aşamaların zihinsel model olması ve adlarının değiştirilebilmesi.
+2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(article)* — Aşamaların zihinsel model olması ve adlarının değiştirilebilmesi.
 3. [Martin Fowler: Domain Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html) *(article)* — DDD'nin karmaşık alanlara uygunluğu. 22 Nisan 2020.

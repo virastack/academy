@@ -1,7 +1,7 @@
 ---
 title: "Secret ve bağımlılık güvenliği"
 description: "Anahtarı client'tan uzak tutma, .env ve npm tedarik zinciri saldırıları."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/secrets-and-dependencies"
 quiz:
   - question: "Bir API anahtarı açık bir depoya commit'lendi. OWASP'ın önerdiği sıra hangisidir?"
@@ -85,7 +85,7 @@ Lockfile, hangi sürümün kurulacağını sabitler. CI'da `npm install` yerine 
 
 ### Kurulum script'lerini onaylayın
 
-Shai-Hulud gibi saldırılar kodlarını `postinstall` script'inde çalıştırır. [!npm] npm 12 bağımlılıkların kurulum script'lerini artık varsayılan olarak çalıştırmıyor; [!pnpm] pnpm bunu v10'dan beri yapıyor.[^7][^8]
+Shai-Hulud gibi saldırılar kodlarını `postinstall` script'inde çalıştırır. [!npm] npm 12 bağımlılıkların kurulum script'lerini artık varsayılan olarak çalıştırmıyor; [!pnpm] pnpm bunu v10'dan beri yapıyor.[^7][^8][^9]
 
 ```command
 npm install esbuild
@@ -115,7 +115,7 @@ npm 11.10'dan beri bu ayar, son 7 gün içinde yayınlanan sürümleri kurulumda
 
 ### Güncellemeleri bir bota bırakın
 
-Dependabot ya da Renovate güncellemeleri pull request olarak açar. Testler geçmeden hiçbir sürüm ana dala girmez. Dependabot'un `cooldown` ayarı da yeni sürümleri birkaç gün bekletir; güvenlik güncellemeleri bu beklemeye takılmaz.[^9]
+Dependabot ya da Renovate güncellemeleri pull request olarak açar. Testler geçmeden hiçbir sürüm ana dala girmez. Dependabot'un `cooldown` ayarı da yeni sürümleri birkaç gün bekletir; güvenlik güncellemeleri bu beklemeye takılmaz.[^10]
 
 ```yaml
 # .github/dependabot.yml
@@ -155,10 +155,11 @@ updates:
 
 1. [Next.js: How to think about data security](https://nextjs.org/docs/app/guides/data-security) *(doc)* — DTO döndürmek, `server-only`, `NEXT_PUBLIC_` değişkenlerinin client'a gitmesi ve taint API'leri.
 2. [OWASP: Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) *(doc)* — Sızıntıda iptal, döndürme ve silme sırası; git geçmişini yeniden yazmanın sonuçları.
-3. [GitHub Docs: About push protection](https://docs.github.com/en/code-security/concepts/secret-security/about-push-protection) *(doc)* — Push sırasında anahtar engelleme, kullanıcı ve depo düzeyindeki varsayılanlar.
+3. [GitHub Docs: Push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) *(doc)* — Push sırasında anahtar engelleme, kullanıcı ve depo düzeyindeki varsayılanlar.
 4. [Liran Tal](https://lirantal.com/): [Security Controls in the JavaScript Supply Chain](https://gitnation.com/contents/security-controls-in-the-javascript-supply-chain) *(video)* — JSNation 2022. Bağımlılıklara duyulan güven, lockfile'a gizlenen kod, kurulum script'leri ve güncellemeleri geciktirmek.
 5. [CISA: Widespread Supply Chain Compromise Impacting npm Ecosystem](https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem) *(doc)* — 23 Eylül 2025. Shai-Hulud'un 500'den fazla paketi ele geçirmesi, topladığı anahtarlar, yayılma yolu ve öneriler.
 6. [OWASP: NPM Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html) *(doc)* — `npm ci`, kurulum script'leri, açık taraması, typosquatting, slopsquatting ve trusted publishing.
 7. [npm CLI: Changelog](https://github.com/npm/cli/blob/latest/CHANGELOG.md) *(repo)* — 11.10.0'da `min-release-age`, 12.0.0'da varsayılan olarak engellenen kurulum script'leri ve `npm install-scripts approve`.
 8. [pnpm: Settings](https://pnpm.io/settings) *(doc)* — `minimumReleaseAge` ve kurulum script'lerine izin verme ayarları.
-9. [GitHub Docs: Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference) *(doc)* — `cooldown` ayarı ve güvenlik güncellemelerinin bu beklemeye takılmaması.
+9. [pnpm: v10.0.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v10.0.0) *(repo)* — 7 Ocak 2025. Bağımlılıkların kurulum script'lerinin varsayılan olarak çalıştırılmaması.
+10. [GitHub Docs: Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) *(doc)* — `cooldown` ayarı ve güvenlik güncellemelerinin bu beklemeye takılmaması.

@@ -1,7 +1,7 @@
 ---
 title: "Hata ayıklama"
 description: "screen.debug, sık hatalar ve coverage."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/debugging"
 quiz:
   - question: "Bu hata en büyük ihtimalle ne söylüyor?"

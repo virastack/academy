@@ -1,7 +1,7 @@
 ---
 title: "Sipariş panelini yayına hazırlama"
 description: "Ortam doğrulama, log, hata ekranları, feature flag, Docker ve CI ile bir paneli canlıya hazırlamak."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/project"
 ---
 

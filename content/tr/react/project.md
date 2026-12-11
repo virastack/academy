@@ -1,7 +1,7 @@
 ---
 title: "Ürün sayfası"
 description: "Suspense, Context, Actions, Activity ve ViewTransition ile ürün detay sayfası."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/project"
 ---
 

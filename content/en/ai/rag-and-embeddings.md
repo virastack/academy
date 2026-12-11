@@ -1,7 +1,7 @@
 ---
 title: "RAG and embeddings"
 description: "Searching your own data with embeddings and giving it to the model as context: chunking, measuring search quality and security."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/rag-and-embeddings"
 quiz:
   - question: "You built the index with one embedding model; now you want to embed questions with a different model. What should you do?"
@@ -104,7 +104,7 @@ LIMIT 4;
 Two things to watch:[^10]
 
 - **The index type:** HNSW is better at query time, slower to build and uses memory. IVFFlat builds faster but has lower query performance.
-- **Filters and approximate indexes:** the filter is applied once the index has been scanned. With HNSW's default `ef_search` of 40, a filter that matches 10% of the rows returns about 4 results on average. An iterative index scan fixes that.
+- **Filters and approximate indexes:** the filter is applied once the index has been scanned, so a filtered query can return fewer results than you asked for. An iterative index scan fixes that. pgvector 1.0 *(December 8, 2026)* turned it on by default for HNSW. For IVFFlat and older versions you turn it on yourself with the `iterative_scan` setting.
 
 ## A small RAG and a retrieval eval
 
@@ -244,5 +244,5 @@ The measures: permission-aware access control, validating documents before they 
 7. [Qu et al.: Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070) *(research)* — Chunking by meaning not paying for its cost with a consistent gain (October 2024).
 8. [Eugene Yan: Patterns for Building LLM-based Systems & Products](https://eugeneyan.com/writing/llm-patterns/) *(article)* — The RAG section: hybrid search, why retrieval quality matters and keeping the index current (July 30, 2023).
 9. [Liu et al.: Lost in the Middle](https://arxiv.org/abs/2307.03172) *(research)* — Performance dropping when the relevant information is in the middle of a long context (July 2023).
-10. [pgvector](https://github.com/pgvector/pgvector) *(repo)* — The distance operators, HNSW and IVFFlat, filtering and the iterative index scan.
+10. [pgvector](https://github.com/pgvector/pgvector) *(repo)* — The distance operators, HNSW and IVFFlat, filtering, the iterative index scan and the 1.0 upgrade notes.
 11. [OWASP: LLM08 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) *(doc)* — Unauthorized access, poisoning, recovering text from an embedding, and the measures.

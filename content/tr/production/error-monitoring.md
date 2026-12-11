@@ -1,7 +1,7 @@
 ---
 title: "Hata izleme"
 description: "onRequestError, hata kodu, Sentry ve işe yarar uyarılar."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/error-monitoring"
 quiz:
   - question: "Production'da bir Server Component hata fırlattı. Kullanıcı `error.tsx`'te ne görür?"
@@ -234,7 +234,7 @@ export default withSentryConfig(nextConfig, {
 
 `SENTRY_AUTH_TOKEN` gerçek bir secret'tır: yerelde `.env.local`'da, CI'da GitHub secret olarak durur *(bkz. [CI/CD](/academy/production/cicd))*. Sentry'nin uyarısı açıktır: bu token'ı sürüm kontrolüne eklemeyin.[^3]
 
-Eklenti build sırasında Sentry'de bir **release** *(sürüm)* de oluşturur ve sürümü ortamdan kendisi bulmaya çalışır; isterseniz `SENTRY_RELEASE` ile belirtirsiniz.[^5] Sürüm bilgisi, "bu hata hangi deploy'la başladı?" sorusunu cevaplar.
+Eklenti build sırasında Sentry'de bir **release** *(sürüm)* de oluşturur ve sürümü ortamdan kendisi bulmaya çalışır; isterseniz `withSentryConfig`'in `release.name` seçeneğiyle belirtirsiniz.[^5] Sürüm bilgisi, "bu hata hangi deploy'la başladı?" sorusunu cevaplar.
 
 ## Ne kadar veri?
 
@@ -242,7 +242,7 @@ Eklenti build sırasında Sentry'de bir **release** *(sürüm)* de oluşturur ve
 
 **Kişisel veri.** Sentry'nin güncel SDK'sı varsayılan olarak kullanıcı kimlik bilgilerini *(IP adresi, kimlik)*, HTTP gövdelerini ve sorgu parametrelerini gönderir. `password`, `auth` gibi bilinen anahtarlar `[Filtered]` ile değiştirilir. Daha az veri göndermek için `dataCollection` seçeneğiyle kategorileri kapatırsınız.[^6] Uygulamanız KVKK ya da GDPR kapsamındaysa varsayılanı bilinçli olarak gözden geçirin.
 
-**Reklam engelleyiciler.** Bazı engelleyiciler Sentry'ye giden istekleri keser. `tunnelRoute: "/sentry-tunnel"` olayları kendi sunucunuz üzerinden yönlendirir; karşılığında sunucu yükü artar.[^3]
+**Reklam engelleyiciler.** Bazı engelleyiciler Sentry'ye giden istekleri keser. Tarayıcıdaki `Sentry.init`'e `tunnel: true`, sunucu ve edge `Sentry.init`'lerine `Sentry.serveTunnelIntegration()` eklerseniz olaylar kendi sunucunuz üzerinden gider; karşılığında sunucu yükü artar.[^3] Eski örneklerdeki `withSentryConfig` seçeneği `tunnelRoute` artık kullanımdan kalktı *(deprecated)* ve v12'de kaldırılacak.[^5]
 
 ## İşe yarar uyarılar
 
@@ -302,6 +302,6 @@ async function FailingSection(): Promise<never> {
 2. [Next.js: instrumentation.js](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation) *(doc)* — `register` ve `onRequestError` imzası, `request` ve `context` alanları.
 3. [Sentry: Manual Setup for Next.js](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/) *(doc)* — Sihirbaz, yapılandırma dosyaları, `captureRequestError`, source map, örnekleme ve tünel.
 4. [Next.js: instrumentation-client.js](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation-client) *(doc)* — Tarayıcıda erken çalışan kod ve `onRouterTransitionStart`.
-5. [Sentry: Build Options for Next.js](https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/) *(doc)* — Release oluşturma, `SENTRY_RELEASE` ve source map seçenekleri.
+5. [Sentry: Build Options for Next.js](https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/) *(doc)* — Release oluşturma, `release.name`, source map seçenekleri ve kullanımdan kalkan `tunnelRoute`.
 6. [Sentry: Data Collected](https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#dataCollection) *(doc)* — Varsayılan olarak gönderilen kullanıcı verisi ve `dataCollection`.
 7. [Google](https://sre.google/): [Site Reliability Engineering: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) *(article)* — 2016, Rob Ewaschuk. Belirtiler ve nedenler, dört altın sinyal, eyleme dönüştürülebilir uyarılar.

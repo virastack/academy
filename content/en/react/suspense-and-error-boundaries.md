@@ -1,7 +1,7 @@
 ---
 title: "Suspense and error boundaries"
 description: "The loading state, reading a promise with use, and the Error Boundary."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/suspense-and-error-boundaries"
 quiz:
   - question: "What happens in this component?"

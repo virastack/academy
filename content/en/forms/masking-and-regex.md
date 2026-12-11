@@ -1,7 +1,7 @@
 ---
 title: "Masking and regex"
 description: "The displayed value, the raw value and @virastack/mask."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/masking-and-regex"
 quiz:
   - question: "What does this test return?"

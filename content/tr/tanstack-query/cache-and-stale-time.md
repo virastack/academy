@@ -1,7 +1,7 @@
 ---
 title: "Cache ve stale time"
 description: "staleTime ile gcTime, yenileme anları, polling ve initialData."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/cache-and-stale-time"
 quiz:
   - question: "`staleTime: 0` ve varsayılan `gcTime` ile sorguyu kullanan bütün component'ler kapandı. Kullanıcı 3 dakika sonra sayfaya geri dönüyor. Ne olur?"

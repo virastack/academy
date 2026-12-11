@@ -1,7 +1,7 @@
 ---
 title: "Agentic kodlama"
 description: "Claude Code ve Cursor gibi araçlarla planla, kodla, test et döngüsü ve subagent'lar."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/agentic-coding"
 quiz:
   - question: "Agent'ın planla uyguladığı sonuç beklediğiniz gibi çıkmadı. Cursor ekibinin önerisi nedir?"
@@ -17,7 +17,7 @@ quiz:
       - "Commit mesajı yazmaz"
       - "Yalnızca son bir saati kapsar"
       - "Yalnızca plan modunda çalışır"
-      - "Yalnızca agent'ın dosya düzenleme araçlarıyla yaptığı değişiklikleri kapsar; terminal komutları ve deploy gibi uzak işlemler kapsanmaz"
+      - "Yalnızca agent'ın kendi dosya araçlarıyla düzenlediği dosyaları kapsar; yalnızca terminal komutunun değiştirdiği dosyalar ve deploy gibi uzak işlemler kapsanmaz"
     answer: 3
     explanation: "Bu yüzden küçük ve sık commit atın; her commit agent'ın bir sonraki hatasında geri dönebileceğiniz bir kayıt noktasıdır."
   - question: "\"Projedeki tüm `fetch` çağrılarına bak, hata yönetimi olmayanları raporla\" işini subagent'a vermenin kazancı nedir?"
@@ -78,7 +78,7 @@ Frontend'de bu, [Vitest ile Component Testi](/academy/vitest) rehberinde yazdı�
 
 Küçük ve sık commit atın. Her commit, agent'ın bir sonraki hatasında geri dönebileceğiniz bir kayıt noktasıdır. [Addy Osmani](https://addyosmani.com)'nin kuralı net: açıklayamadığınız kodu commit etmeyin.[^6]
 
-`/rewind` kodu, konuşmayı veya ikisini önceki bir isteğe geri alır. Bu yüzden cesur bir yaklaşımı denemek ucuzdur.[^5] Yine de [!claudeCode]'un checkpoint'leri git'in yerini tutmaz. Yalnızca agent'ın dosya düzenleme araçlarıyla yaptığı değişiklikleri kapsar, terminal komutlarıyla yapılanları ve uzak sistemlerdeki işlemleri *(deploy, veritabanı)* kapsamaz.[^1][^5]
+`/rewind` kodu, konuşmayı veya ikisini önceki bir isteğe geri alır. Bu yüzden cesur bir yaklaşımı denemek ucuzdur.[^5] Yine de [!claudeCode]'un checkpoint'leri git'in yerini tutmaz. Yalnızca agent'ın kendi dosya araçlarıyla düzenlediği dosyaları kapsar. Bir terminal komutunun tek başına değiştirdiği dosyayı ve uzak sistemlerdeki işlemleri *(deploy, veritabanı)* geri almaz.[^1][^5]
 
 > [!TIP]
 >
@@ -121,7 +121,7 @@ Dosyalara yazma, bulduklarını dosya ve satır numarasıyla raporla.
 
 > [!TIP]
 >
-> **Yazan ile kontrol eden ayrı olsun.** Bir oturum kodu yazar, başka bir oturum ya da subagent temiz bağlamda inceler. Temiz bağlam, az önce yazılan koda yatkın olmaz.[^5] Terminalde `/code-review` diff'i konuşmayı görmemiş yeni bir subagent'la inceler.[^5] [!cursor]'ın `verifier` örneği de aynı fikir: agent "bitti" dediği işi şüpheyle test eder, iddiayı olduğu gibi kabul etmez.[^8]
+> **Yazan ile kontrol eden ayrı olsun.** Bir oturum kodu yazar, başka bir oturum ya da subagent temiz bağlamda inceler. Temiz bağlam, az önce yazılan koda yatkın olmaz.[^5] Terminalde `/code-review` diff'i konuşmayı görmemiş yeni bir subagent'la inceler.[^5] Ekibinizin inceleme kurallarını repo kökündeki `REVIEW.md` dosyasına yazıp varsayılan dala gönderirseniz `/code-review` onlara da uyar.[^9] [!cursor]'ın `verifier` örneği de aynı fikir: agent "bitti" dediği işi şüpheyle test eder, iddiayı olduğu gibi kabul etmez.[^8]
 
 > [!WARNING]
 >
@@ -140,13 +140,17 @@ Birden çok agent'ı aynı anda çalıştırmak [Paralel agent'lar](/academy/ai/
 
 > [!TIP]
 >
-> [!claudeCode]'u geliştiren Cat Wu ve [Boris Cherny](https://borischerny.com)'nin plan modunu ve subagent'ları kendi iş akışlarında nasıl kullandığını anlattığı sohbeti izleyebilirsiniz.[^9]
+> [!claudeCode]'u geliştiren Cat Wu ve [Boris Cherny](https://borischerny.com)'nin plan modunu ve subagent'ları kendi iş akışlarında nasıl kullandığını anlattığı sohbeti izleyebilirsiniz.[^10]
 
 ## Kendin dene
 
 1. Birkaç dosyaya dokunan küçük bir özellik seçin (örneğin ürün listesine fiyat sıralaması). Plan modunda isteyin, planı okuyun, bir adımı silip ya da ekleyip uygulatın.
 2. Aynı özellik için önce testleri yazdırın, başarısız olduklarını görün, sonra geçene kadar kod yazdırın. Kaç tur sürdüğünü not edin.
 3. Bir subagent'a *"bu değişiklikte erişilebilirlik sorunu var mı, yalnızca raporla"* dedirtin. [!claudeCode]'daysanız `/context` ile ana konuşmanın bağlamının ne kadar değiştiğine bakın.
+
+## Detaylı öğrenmek için
+
+- **Kurs:** Claude Academy, "Claude Code 101" ve "Introduction to subagents"; Claude Code'la ilk görevler ve subagent'a iş devretme.[^11][^12]
 
 ## Kaynaklar
 
@@ -157,5 +161,8 @@ Birden çok agent'ı aynı anda çalıştırmak [Paralel agent'lar](/academy/ai/
 5. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Kanıt istemek, `/rewind`, `/code-review`, subagent maliyeti ve bağımsız inceleme.
 6. [Addy Osmani: My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/) *(article)* — Sık commit, açıklayamadığın kodu commit etmeme ve agent'ı denetimli kullanma.
 7. [Claude Code: Subagents](https://code.claude.com/docs/en/sub-agents) *(doc)* — Subagent nedir, ne zaman kullanılır, nasıl yazılır.
-8. [Cursor: Subagents](https://cursor.com/docs/subagents) *(doc)* — Cursor'da subagent'lar, paralel çalışma ve maliyet.
-9. [Every: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/how-to-use-claude-code-like-the-people-who-built-it) *(video)* — Claude Code'un geliştiricilerinin plan modu, subagent ve kod incelemesi kullanımı.
+8. [Grok Build (Cursor): Subagents](https://docs.grok.com/build/agents-window/subagents) *(doc)* — Cursor'da subagent'lar, paralel çalışma ve maliyet.
+9. [Claude Code: Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) *(doc)* — `/code-review`'un subagent'ta çalışması, `CLAUDE.md` ve `REVIEW.md` kurallarına uyması.
+10. [Every: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/how-to-use-claude-code-like-the-people-who-built-it) *(video)* — Claude Code'un geliştiricilerinin plan modu, subagent ve kod incelemesi kullanımı.
+11. [Claude Academy: Claude Code 101](https://academy.claude.com/courses/claude-code-101) *(doc)* — 12 ders, yaklaşık 1,5 saat. Claude Code'u kendi kod tabanınızda kullanmaya giriş.
+12. [Claude Academy: Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents) *(doc)* — 4 ders, yaklaşık 45 dakika. Kendi context penceresinde çalışıp özet döndüren subagent'lara iş devretme.

@@ -1,7 +1,7 @@
 ---
 title: "Assertion ve bekleme"
 description: "Otomatik bekleme, web-first assertion ve hidrasyon."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/assertions-and-waiting"
 quiz:
   - question: "\"Saved\" mesajı tıklamadan 100 ms sonra görünüyor. Bu satır neden kırılgan?"
@@ -54,9 +54,9 @@ Playwright bu ikinci yolu kendisi yapar. Eylemlerden önce elementin hazır olma
 - Element **sabit**; animasyon bitmiş.
 - Element **olayları alıyor**; üstünde başka bir element yok.
 - Element **etkin**; `disabled` değil.
-- Element **inert değil**; açık bir modalın arkasında kalmamış.
+- Element **inert değil**; kendisinde ya da bir üst elementinde `inert` özelliği yok.
 
-`fill()` için görünür, etkin ve düzenlenebilir olmak yeter. Kontroller zaman aşımına kadar sağlanmazsa eylem `TimeoutError` ile düşer.[^2]
+`fill()` için görünür, etkin, düzenlenebilir ve inert olmayan bir element yeter. Kontroller zaman aşımına kadar sağlanmazsa eylem `TimeoutError` ile düşer.[^2]
 
 > [!WARNING]
 >

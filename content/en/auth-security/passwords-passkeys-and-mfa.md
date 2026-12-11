@@ -1,7 +1,7 @@
 ---
 title: "Passwords, passkeys and 2FA"
 description: "The sign-in form, storing a password on the server, passkeys and two-step verification."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/passwords-passkeys-and-mfa"
 quiz:
   - question: "For a system where the password is used on its own, which rule set follows NIST SP 800-63B-4?"

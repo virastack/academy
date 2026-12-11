@@ -1,7 +1,7 @@
 ---
 title: "Hata yönetimi"
 description: "Beklenen hatalar, error.tsx ve retry, catchError ve notFound."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/error-handling"
 quiz:
   - question: "Ürün yoksa ne görünür?"

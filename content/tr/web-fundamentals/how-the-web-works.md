@@ -1,7 +1,7 @@
 ---
 title: "Web nasıl çalışır"
 description: "Tarayıcı, HTTP istek/yanıt ve DevTools."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/how-the-web-works"
 quiz:
   - question: "Bu adres açıldığında URL'nin hangi parçası server'a hiç gönderilmez?"
@@ -38,7 +38,7 @@ quiz:
 
 ## Client ve server
 
-Web, iki tarafın konuşmasıdır. **Client** *(istemci)* sizin cihazınız ve üzerindeki tarayıcıdır. **Server** *(sunucu)* sayfaları ve uygulamaları barındıran bilgisayardır. Bir sayfayı açtığınızda sayfanın kodunun bir kopyası server'dan tarayıcınıza iner, tarayıcı da onu ekrana çizer.[^1]
+Web, iki tarafın konuşmasıdır. **Client** sizin cihazınız ve üzerindeki tarayıcıdır. **Server** *(sunucu)* sayfaları ve uygulamaları barındıran bilgisayardır. Bir sayfayı açtığınızda sayfanın kodunun bir kopyası server'dan tarayıcınıza iner, tarayıcı da onu ekrana çizer.[^1]
 
 Bir web sitesi tek bir dosya değildir. **Kod** dosyaları *(HTML, CSS, JavaScript)* ve **asset**'ler *(görsel, video, font, PDF)* ayrı ayrı indirilir ve tarayıcıda birleştirilir.[^1]
 
@@ -112,7 +112,7 @@ Mesajların anlamı sürümler arasında aynı kalır; değişen, verinin taşı
 
 ## HTTPS
 
-**HTTPS**, HTTP'nin TLS ile şifrelenmiş halidir; araya giren kimse içeriği okuyamaz ya da değiştiremez.[^10] Artık varsayılandır: 2024'te mobilde isteklerin %98'i şifreli bağlantı üzerinden geliyordu.[^11]
+**HTTPS**, HTTP'nin TLS ile şifrelenmiş halidir; araya giren kimse içeriği okuyamaz ya da değiştiremez.[^10] Artık varsayılandır: 2025'te mobilde isteklerin %98,8'inden fazlası şifreli bağlantı üzerinden geliyordu.[^11]
 
 Kamera, mikrofon ve service worker gibi birçok tarayıcı özelliği yalnızca **secure context**'te, yani HTTPS'te çalışır. `http://localhost` bu kurala dahildir, bu yüzden geliştirirken sertifikaya ihtiyacınız olmaz.[^12]
 
@@ -170,7 +170,7 @@ Network panelinde bir isteğe tıklayınca **Headers** sekmesinde istek ve yanı
 8. [MDN: HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) *(doc)* — Beş status code sınıfı ve her kodun anlamı.
 9. [Web Almanac 2024: HTTP](https://almanac.httparchive.org/en/2024/http) *(research)* — Robin Marx. Mobil ana sayfalarda %70 HTTP/2, %9 HTTP/3, %21 HTTP/1.1; `alt-svc` keşfi yüzünden HTTP/3'ün eksik ölçülmesi ve gerçek oranın %30'a yakın olması.
 10. [MDN: HTTPS](https://developer.mozilla.org/en-US/docs/Glossary/HTTPS) *(doc)* — HTTP'nin TLS ile şifrelenmiş hali.
-11. [Web Almanac 2024: Security](https://almanac.httparchive.org/en/2024/security) *(research)* — Mobilde isteklerin %98'i TLS üzerinden.
+11. [Web Almanac 2025: Security](https://almanac.httparchive.org/en/2025/security) *(research)* — Vik Vanderlinden ve Gertjan Franken. Mobilde isteklerin %98,8'inden fazlasının HTTPS üzerinden gelmesi.
 12. [MDN: Secure contexts](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts) *(doc)* — Hangi özelliklerin HTTPS istediği ve `localhost`'un güvenli sayılması.
 13. [MDN: How browsers load websites](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_browsers_load_websites) *(doc)* — HTML'den DOM'a, CSS'in uygulanması, layout, paint, JavaScript ve erişilebilirlik ağacı.
 14. [Mariko Kosaka: Inside look at modern web browser, part 1](https://developer.chrome.com/blog/inside-browser-part1) *(article)* — Browser, renderer ve GPU süreçleri; her sekmenin neden ayrı süreçte çalıştığı.

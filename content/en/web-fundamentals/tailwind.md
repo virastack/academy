@@ -1,7 +1,7 @@
 ---
 title: "Tailwind"
 description: "Styling and responsive layout with utility classes."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/tailwind"
 quiz:
   - question: "How does the text look on a 375px-wide phone?"
@@ -59,7 +59,7 @@ Why it caught on:[^1]
 
 At first glance it looks like inline styles, but the difference is large: the values come from a fixed design scale (`p-4`, `p-6`, not an arbitrary `13px`), and states that inline styles cannot express, `hover`, focus or a screen width, are supported.[^1][^2] For where the idea came from, read the article by Tailwind's creator [Adam Wathan](https://adamwathan.me/).[^3]
 
-[!tailwind] is the most used CSS framework today: in the State of CSS 2025 survey, more than half of the roughly 4,000 people who answered the question said they use it.[^4]
+[!tailwind] is the most used CSS framework today: in the State of CSS 2026 survey, more than half of the roughly 3,700 people who answered the question said they use it.[^4]
 
 ## Setup
 
@@ -246,7 +246,7 @@ cn("px-2 py-1", isLarge && "px-4"); // "py-1 px-4" when isLarge is true
 1. [Tailwind: Styling with utility classes](https://tailwindcss.com/docs/styling-with-utility-classes) *(doc)* — The utility-first approach, what it buys you and how it differs from inline styles.
 2. [Tailwind: Styling hover and focus states](https://tailwindcss.com/docs/styling-with-utility-classes#styling-hover-and-focus-states) *(doc)* — How variant prefixes work and the CSS they generate.
 3. [Adam Wathan](https://adamwathan.me/): [CSS Utility Classes and "Separation of Concerns"](https://adamwathan.me/css-utility-classes-and-separation-of-concerns/) *(article)* — The case for moving from semantic CSS to utility-first.
-4. [State of CSS 2025: Other tools](https://2025.stateofcss.com/en-US/other-tools/) *(research)* — CSS framework usage; Tailwind in 2,041 of 3,977 responses.
+4. [State of CSS 2026: Other tools](https://2026.stateofcss.com/en-US/other-tools/) *(research)* — CSS framework usage; Tailwind in 1,854 of 3,697 responses.
 5. [Tailwind CSS v4.0](https://tailwindcss.com/blog/tailwindcss-v4) *(doc)* — The CSS-first configuration and automatic content scanning that came with v4.
 6. [Tailwind: Install with Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs) *(doc)* — The install steps for a Next.js project.
 7. [Tailwind: Installing with Vite](https://tailwindcss.com/docs/installation/using-vite) *(doc)* — Installing with the Vite plugin.
@@ -259,7 +259,7 @@ cn("px-2 py-1", isLarge && "px-4"); // "py-1 px-4" when isLarge is true
 14. [Tailwind: Responsive design](https://tailwindcss.com/docs/responsive-design) *(doc)* — The breakpoints, the mobile-first rule and container queries.
 15. [Tailwind: Dark mode](https://tailwindcss.com/docs/dark-mode) *(doc)* — The `dark:` variant and taking manual control of the theme.
 16. [Tailwind: Theme variables](https://tailwindcss.com/docs/theme) *(doc)* — `@theme`, the variable prefixes and how it differs from `:root`.
-17. [Tailwind: Reusing styles](https://tailwindcss.com/docs/reusing-styles) *(doc)* — Handling repetition with a loop or a component.
+17. [Tailwind: Styling with utility classes — Managing duplication](https://tailwindcss.com/docs/styling-with-utility-classes#managing-duplication) *(doc)* — Handling repetition with a loop or a component.
 18. [Tailwind: Functions and directives](https://tailwindcss.com/docs/functions-and-directives) *(doc)* — `@apply`, `@theme`, `@source` and the other directives.
 19. [Tailwind: Detecting classes in source files](https://tailwindcss.com/docs/detecting-classes-in-source-files) *(doc)* — Why dynamic class names are not generated.
 20. [tailwind-merge](https://github.com/dcastil/tailwind-merge) *(doc)* — The library that merges conflicting Tailwind classes.

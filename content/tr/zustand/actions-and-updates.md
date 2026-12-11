@@ -1,7 +1,7 @@
 ---
 title: "Action ve güncelleme"
 description: "Olay gibi action'lar, immer ve store'u sıfırlamak."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/actions-and-updates"
 quiz:
   - question: "TkDodo'nun önerdiği yaklaşım hangisi ve neden?"

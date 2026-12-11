@@ -1,7 +1,7 @@
 ---
 title: "Sorgular"
 description: "getBy, queryBy, findBy ve sorgu önceliği."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/queries"
 quiz:
   - question: "Mesaj ekranda yokken bu satır ne yapar?"

@@ -1,7 +1,7 @@
 ---
 title: "Suspense ve hata yönetimi"
 description: "Global toast, throwOnError, useSuspenseQuery ve hata sonrası yeniden deneme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/suspense-and-error-handling"
 quiz:
   - question: "v5'te aynı sorgu üç component'te kullanılıyor ve hata için tek bir toast göstermek istiyorsunuz. Toast nerede tetiklenmeli?"

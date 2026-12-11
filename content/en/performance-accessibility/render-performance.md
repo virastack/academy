@@ -1,7 +1,7 @@
 ---
 title: "Render performance in React"
 description: "Unnecessary renders and expensive updates."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/render-performance"
 quiz:
   - question: "`Footer` is not wrapped in `memo`. When the user types in the input, does `Footer` re-render?"

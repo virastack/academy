@@ -1,7 +1,7 @@
 ---
 title: "Cache and stale time"
 description: "staleTime against gcTime, the refetch moments, polling and initialData."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/cache-and-stale-time"
 quiz:
   - question: "With `staleTime: 0` and the default `gcTime`, every component using the query has unmounted. The user comes back 3 minutes later. What happens?"

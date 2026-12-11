@@ -1,7 +1,7 @@
 ---
 title: "Mutation ve invalidation"
 description: "useMutation, invalidation, cevapla güncelleme ve callback'lerin yeri."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/mutations-and-invalidation"
 quiz:
   - question: "Bu `onSuccess` ile ne olur?"

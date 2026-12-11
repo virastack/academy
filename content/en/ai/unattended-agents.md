@@ -1,7 +1,7 @@
 ---
 title: "Unattended agents"
 description: "Agents in the cloud and in the background, assigning work with @claude on GitHub, automatic PR review and verifying the result."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/unattended-agents"
 quiz:
   - question: "What happens if you start a job with `claude --cloud` without pushing your local commits?"
@@ -97,8 +97,8 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          plugin_marketplaces: "https://github.com/anthropics/claude-code.git"
-          plugins: "code-review@claude-code-plugins"
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
+          plugins: "code-review@claude-plugins-official"
           prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
           claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
 ```
@@ -164,7 +164,7 @@ With `/goal`, a separate model checks your condition after every turn and the ag
 ## Sources
 
 1. [Claude Code: Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) *(doc)* — The cloud session, `--cloud`, `--teleport`, Auto-fix, limits and security.
-2. [Cursor: Cloud Agents](https://cursor.com/docs/cloud-agent) *(doc)* — Agents running in the cloud, the ways to start them and delivery as a PR.
+2. [Grok Build (Cursor): Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) *(doc)* — Agents running in the cloud, the ways to start them and delivery as a PR.
 3. [Claude Code: GitHub Actions](https://code.claude.com/docs/en/github-actions) *(doc)* — `/install-github-app`, `@claude`, the automatic review workflow, secrets and cost.
 4. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Headless mode, `--allowedTools`, `dontAsk`, the five questions before an unattended run, `/goal` and verification.
 5. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — October 5, 2025. Asynchronous cloud agents for risky work.

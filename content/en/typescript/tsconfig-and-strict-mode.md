@@ -1,7 +1,7 @@
 ---
 title: "tsconfig and strict mode"
 description: "Compiler settings, the strict flags and type checking in CI."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/tsconfig-and-strict-mode"
 quiz:
   - question: "What is the type of `first`?"
@@ -154,7 +154,7 @@ import { formatPrice, type CartItem } from "./cart";
 
 ## The three files in the Vite template
 
-`npm create vite@latest -- --template react-ts` *(create-vite 9.3)* produces three files:
+`npm create vite@latest -- --template react-ts` *(create-vite 9.4)* produces three files:
 
 | File | Scope |
 | :-- | :-- |

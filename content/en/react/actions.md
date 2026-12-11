@@ -1,7 +1,7 @@
 ---
 title: "Actions and async updates"
 description: "Form actions, useActionState, useFormStatus and useOptimistic."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/actions"
 quiz:
   - question: "What is `pending` while the form is submitting?"

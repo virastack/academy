@@ -1,7 +1,7 @@
 ---
 title: "CSRF, CORS and the security headers"
 description: "Preventing CSRF with SameSite, what CORS does, and the basic HTTP security headers."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/csrf-cors-and-headers"
 quiz:
   - question: "You opened CORS on your API only to `https://partner.example.com`. What happens to a plain form `POST` from an attacker's site?"
@@ -80,7 +80,7 @@ If your application is behind a reverse proxy and the domain in the address bar 
 
 > [!WARNING]
 >
-> A request with no `Origin` header at all is not refused; only a warning is logged.[^4] Modern browsers send that header on a `POST`; but do not count this check as your only defence.
+> A request with no `Origin` header at all is not refused; it skips this comparison.[^4] Modern browsers send that header on a `POST`; but do not count this check as your only defence.
 
 ## Protecting a Route Handler
 
@@ -206,7 +206,7 @@ export default nextConfig;
 
 > [!TIP]
 >
-> OWASP recommends [Mozilla Observatory](https://observatory.mozilla.org/) for checking the headers.[^7]
+> OWASP recommends [Mozilla Observatory](https://developer.mozilla.org/en-US/observatory) for checking the headers.[^7]
 
 ## Try it yourself
 
@@ -225,7 +225,7 @@ export default nextConfig;
 1. [MDN: Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF) *(doc)* — How the attack works, the `SameSite` values, `Lax`'s weak spots, and the difference between a site and an origin.
 2. [OWASP: Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) *(doc)* — Fetch Metadata, the `Sec-Fetch-Site` support, the requirement to fall back to `Origin`, not changing state with a `GET`, and `SameSite`'s limits.
 3. [Next.js: How to think about data security — Allowed origins](https://nextjs.org/docs/app/guides/data-security#allowed-origins-advanced) *(doc)* — Server Actions being limited to `POST`, and the `Origin`-`Host` comparison.
-4. [Next.js: serverActions](https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions) *(doc)* — `allowedOrigins`, the reverse proxy case, and a request with no `Origin` passing with a warning.
+4. [Next.js: serverActions](https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions) *(doc)* — `allowedOrigins`, the reverse proxy case, and a request with no `Origin` skipping the comparison.
 5. [MDN: Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) *(doc)* — The same-origin policy, simple requests, preflights and requests with cookies.
 6. [Jake Archibald](https://jakearchibald.com/): [How to win at CORS](https://jakearchibald.com/2021/cors/) *(article)* — October 12, 2021. CORS protecting the reading of the response, form-like requests going without a preflight, the `*` ban on requests with cookies, and `Vary`.
 7. [OWASP: HTTP Security Response Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) *(doc)* — HSTS, `nosniff`, `Referrer-Policy`, `X-Frame-Options` and `frame-ancestors`, `Permissions-Policy`, `X-Powered-By`, the CORS recommendation and Mozilla Observatory.

@@ -1,7 +1,7 @@
 ---
 title: "İlk test ve locator'lar"
 description: "getByRole, strict mod, filtreleme ve within()."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/first-test-and-locators"
 quiz:
   - question: "Bu satır çalıştığında sayfada ne olur?"
@@ -203,19 +203,19 @@ await expect(statusCells).toHaveText(["Shipped", "Shipped"]);
 await page.getByText("Saved").visible().click();
 ```
 
+> [!NOTE]
+>
+> [!nextjs] uygulamasında Cache Components açıksa önceki sayfalar client-side gezinmeden sonra DOM'da gizli kalır ve locator'lar gizli rotadaki elementlere de uyabilir. [!nextjs] dokümanı gizli elementleri zaten atlayan `getByRole`'ü ya da diğer locator'lar için `filter({ visible: true })` kullanmayı önerir.[^8]
+
 ## Codegen ile locator bulmak
 
-Hangi locator'ı yazacağınızdan emin değilseniz Playwright'a sorun. `codegen` bir tarayıcı açar; tıkladığınız her elemente rol, metin ve test id önceliğiyle bir locator önerir ve birden fazla element eşleşirse locator'ı tekilleştirir:[^4][^8]
+Hangi locator'ı yazacağınızdan emin değilseniz Playwright'a sorun. `codegen` bir tarayıcı açar; tıkladığınız her elemente rol, metin ve test id önceliğiyle bir locator önerir ve birden fazla element eşleşirse locator'ı tekilleştirir:[^4][^9]
 
 ```command
 npx playwright codegen localhost:3000
 ```
 
 "Pick locator" ile bir elementin üzerine gelin; önerilen locator'ı kopyalayın. Kaydedilen testi olduğu gibi kullanmayın; adımları okunur hale getirip assertion ekleyin.
-
-> [!NOTE]
->
-> [!nextjs] dokümanındaki örnek test `page.click("text=About")` ve `page.locator("h1")` kullanır. İkisi de çalışır ama eski yazımdır. Aynı testi `page.getByRole("link", { name: "About" }).click()` ve `page.getByRole("heading", { name: "About" })` ile yazın.[^9]
 
 ## Kendin dene
 
@@ -238,5 +238,5 @@ npx playwright codegen localhost:3000
 5. [Playwright: Page.getByRole](https://playwright.dev/docs/api/class-page#page-get-by-role) *(doc)* — `name` eşleşmesi, `exact` ve diğer seçenekler.
 6. [Playwright: Release notes 1.64](https://playwright.dev/docs/release-notes#version-164) *(doc)* — `Locator.within()` ve ebeveyn içinde çözülen `nth`.
 7. [Playwright: Release notes 1.63](https://playwright.dev/docs/release-notes#version-163) *(doc)* — `Locator.visible()`.
-8. [Playwright: Generating tests](https://playwright.dev/docs/codegen-intro) *(doc)* — Codegen ile test kaydı ve locator seçimi.
-9. [Next.js: How to set up Playwright with Next.js](https://nextjs.org/docs/app/guides/testing/playwright) *(doc)* — Next.js ile ilk Playwright testi.
+8. [Next.js: Preserving UI state](https://nextjs.org/docs/app/guides/preserving-ui-state#testing) *(doc)* — Cache Components ile DOM'da gizli kalan rotalar ve görünürlüğe duyarlı locator'lar.
+9. [Playwright: Generating tests](https://playwright.dev/docs/codegen-intro) *(doc)* — Codegen ile test kaydı ve locator seçimi.

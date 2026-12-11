@@ -1,7 +1,7 @@
 ---
 title: "Choosing a pattern"
 description: "FSD, DDD, component-driven and Atomic Design: which one answers which question."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/choosing-a-pattern"
 quiz:
   - question: "Which pattern answers \"where does code go, and who imports whom?\""
@@ -77,5 +77,5 @@ The patterns do not clash; they work at different layers. FSD's documentation pu
 ## Sources
 
 1. [Feature-Sliced Design: Overview](https://feature-sliced.design/docs/get-started/overview) *(doc)* — Use at any size, incremental adoption, the signs to move, the absence of a framework constraint, and the Steiger linter.
-2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(book)* — The stages being a mental model, and their names being changeable.
+2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(article)* — The stages being a mental model, and their names being changeable.
 3. [Martin Fowler: Domain Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html) *(article)* — DDD's suitability for complex domains. April 22, 2020.

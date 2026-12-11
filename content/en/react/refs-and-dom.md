@@ -1,7 +1,7 @@
 ---
 title: "Refs and the DOM"
 description: "Reaching the DOM, the ref prop, ref callback cleanup and Fragment refs."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/refs-and-dom"
 quiz:
   - question: "The button is clicked three times. What happens?"

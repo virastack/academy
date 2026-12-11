@@ -1,7 +1,7 @@
 ---
 title: "Selector ve yeniden render"
 description: "Atomik selector, useShallow ve custom hook."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/selectors-and-rerenders"
 quiz:
   - question: "Zustand v5'te bu kod ne yapar?"

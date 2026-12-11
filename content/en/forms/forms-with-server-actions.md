@@ -1,7 +1,7 @@
 ---
 title: "Forms with Server Actions"
 description: "useActionState, Zod on the server and server errors."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/forms-with-server-actions"
 quiz:
   - question: "Why does the action also return the submitted `values` on error?"

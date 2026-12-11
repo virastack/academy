@@ -1,7 +1,7 @@
 ---
 title: "Bundle boyutu"
 description: "Paketi küçültme ve neyin yüklendiğini görme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/bundle-size"
 quiz:
   - question: "Tree shaking için `require()` yerine ES module (`import`/`export`) neden gerekir?"
@@ -149,13 +149,13 @@ Next.js 16.1 ve sonrasında Turbopack ile çalışan yerleşik bir analiz aracı
 npx next analyze
 ```
 
-Arayüzde route'a, client/server ortamına ve dosya türüne göre filtreleyebilir, bir modüle tıklayıp onu sayfaya hangi import zincirinin getirdiğini görebilirsiniz.[^1][^12] `--output` ile sonuç `.next/diagnostics/analyze` klasörüne kaydedilir; optimizasyon öncesi ve sonrasını karşılaştırmak için kullanışlıdır.[^1] Araç ilk sürümlerde `next experimental-analyze` adıyla duyuruldu, eski yazılarda bu adı görebilirsiniz.[^12]
+Arayüzde route'a, client/server ortamına ve dosya türüne göre filtreleyebilir, bir modüle tıklayıp onu sayfaya hangi import zincirinin getirdiğini görebilirsiniz.[^1][^12] `--output` ile sonuç `.next/diagnostics/analyze` klasörüne kaydedilir; optimizasyon öncesi ve sonrasını karşılaştırmak için kullanışlıdır.[^1] Next.js 16.5'ten beri `next build --analyze` raporu normal production build sırasında üretir; ikinci bir derleme gerekmez ve rapor production çıktısıyla birebir eşleşir.[^13] Araç ilk sürümlerde `next experimental-analyze` adıyla duyuruldu, eski yazılarda bu adı görebilirsiniz.[^12]
 
 Projeniz `--webpack` ile derleniyorsa `@next/bundle-analyzer` plugin'i ve `ANALYZE=true npm run build` komutu kullanılır.[^1]
 
 ### Vite
 
-Vite'ta yaygın seçenek `rollup-plugin-visualizer`'dır; build sonrası bir HTML rapor üretir.[^13]
+Vite'ta yaygın seçenek `rollup-plugin-visualizer`'dır; build sonrası bir HTML rapor üretir.[^14]
 
 ```command
 npm install --save-dev rollup-plugin-visualizer
@@ -171,11 +171,11 @@ export default defineConfig({
 });
 ```
 
-Hiç ayar eklemeden bakmak isterseniz `npx vite-bundle-visualizer` aynı plugin'i sizin için çalıştırır.[^14]
+Hiç ayar eklemeden bakmak isterseniz `npx vite-bundle-visualizer` aynı plugin'i sizin için çalıştırır.[^15]
 
 ## Paketin maliyetini kurmadan görmek
 
-Yeni bir bağımlılık eklemeden önce boyutuna bakın. **Bundlephobia** bir npm paketinin boyutunu, neyden oluştuğunu ve export'larını gösterir.[^15] **pkg-size.dev** paketi tarayıcınızda gerçekten kurup bundle'lar; önbellek yerine her seferinde taze kurulum yaptığı için iç içe bağımlılıklardaki değişiklikleri de yansıtır.[^16]
+Yeni bir bağımlılık eklemeden önce boyutuna bakın. **Bundlephobia** bir npm paketinin boyutunu, neyden oluştuğunu ve export'larını gösterir.[^16] **pkg-size.dev** paketi tarayıcınızda gerçekten kurup bundle'lar; önbellek yerine her seferinde taze kurulum yaptığı için iç içe bağımlılıklardaki değişiklikleri de yansıtır.[^17]
 
 > [!DO]
 >
@@ -184,7 +184,7 @@ Yeni bir bağımlılık eklemeden önce boyutuna bakın. **Bundlephobia** bir np
 
 ## Barrel dosyaları
 
-**Barrel dosyası**, kendi kodu olmayan, yalnızca başka modülleri yeniden export eden dosyadır (çoğunlukla `index.ts`). Her klasöre bir barrel koyulduğunda tek bir import, zincirleme olarak projenin büyük kısmını yükleyebilir; bu da özellikle geliştirme sunucusunu, testleri ve lint'i yavaşlatır.[^17]
+**Barrel dosyası**, kendi kodu olmayan, yalnızca başka modülleri yeniden export eden dosyadır (çoğunlukla `index.ts`). Her klasöre bir barrel koyulduğunda tek bir import, zincirleme olarak projenin büyük kısmını yükleyebilir; bu da özellikle geliştirme sunucusunu, testleri ve lint'i yavaşlatır.[^18]
 
 ```ts
 // components/index.ts (barrel)
@@ -193,7 +193,7 @@ export * from "./Modal";
 export * from "./DataGrid"; // Button'ı isteyen herkes bunu da işletir
 ```
 
-İkon ve UI kütüphaneleri de büyük barrel'larla gelir; bazılarında giriş dosyasında 10.000'e yakın export vardır.[^18] Next.js bu yüzden `optimizePackageImports` seçeneğini sunar: barrel'ı analiz edip import'u doğrudan kullandığınız modüle yönlendirir.[^18] `lucide-react`, `date-fns`, `@mui/material`, `react-icons` gibi popüler kütüphaneler varsayılan olarak zaten optimize edilir; listede olmayan bir paket için elle eklersiniz:[^19]
+İkon ve UI kütüphaneleri de büyük barrel'larla gelir; bazılarında giriş dosyasında 10.000'e yakın export vardır.[^19] Next.js bu yüzden `optimizePackageImports` seçeneğini sunar: barrel'ı analiz edip import'u doğrudan kullandığınız modüle yönlendirir.[^19] `lucide-react`, `date-fns`, `@mui/material`, `react-icons` gibi popüler kütüphaneler varsayılan olarak zaten optimize edilir; listede olmayan bir paket için elle eklersiniz:[^20]
 
 ```ts
 // next.config.ts
@@ -208,13 +208,13 @@ export default nextConfig;
 
 > [!DONT]
 >
-> - Kendi projenizde her klasöre `index.ts` barrel'ı koymayın; doğrudan dosyadan import edin: `import { Button } from "@/components/Button"`.[^17]
+> - Kendi projenizde her klasöre `index.ts` barrel'ı koymayın; doğrudan dosyadan import edin: `import { Button } from "@/components/Button"`.[^18]
 
 ## Üçüncü parti script'ler
 
-Analytics, tag manager, chat ve reklam script'leri sizin bundle'ınızda görünmez ama aynı ana thread'i kullanır. Sayfaların %90'ından fazlası en az bir üçüncü parti kaynak kullanıyor; medyan sayfa masaüstünde 83, mobilde 79 üçüncü parti isteği yapıyor.[^20] Genel kural: kritik render yolunda gerekmiyorsa üçüncü parti script'i `async` ya da `defer` ile yükleyin.[^21]
+Analytics, tag manager, chat ve reklam script'leri sizin bundle'ınızda görünmez ama aynı ana thread'i kullanır. Sayfaların %90'ından fazlası en az bir üçüncü parti kaynak kullanıyor; medyan sayfa masaüstünde 83, mobilde 79 üçüncü parti isteği yapıyor.[^21] Genel kural: kritik render yolunda gerekmiyorsa üçüncü parti script'i `async` ya da `defer` ile yükleyin.[^22]
 
-Next.js'te bunu `next/script` ve `strategy` prop'u ile yaparsınız:[^22]
+Next.js'te bunu `next/script` ve `strategy` prop'u ile yaparsınız:[^23]
 
 | Strateji | Ne zaman yüklenir | Örnek |
 | :-- | :-- | :-- |
@@ -230,7 +230,7 @@ export default function Page() {
 }
 ```
 
-`worker` stratejisi hâlâ deneyseldir ve App Router'da çalışmaz. `onLoad` gibi olay prop'ları yalnızca Client Component'te kullanılabilir.[^22]
+`worker` stratejisi hâlâ deneyseldir ve App Router'da çalışmaz. `onLoad` gibi olay prop'ları yalnızca Client Component'te kullanılabilir.[^23]
 
 ## Server Components ve client bundle
 
@@ -240,8 +240,8 @@ Server Component'te kullanılan kütüphaneler client'a gönderilmez; tarayıcı
 
 - **Resmi rehber:** Next.js'in bundle analizi ve büyük bundle'ları küçültme rehberi.[^1]
 - **Temel okuma:** Addy Osmani ve Mathias Bynens'in JavaScript'in maliyetini anlattığı V8 makalesi.[^2]
-- **Konuşma:** Stephen Cooper'ın tree shaking, `sideEffects`, barrel dosyaları ve CI'da bundle boyutu takibini anlattığı yaklaşık 26 dakikalık konuşma (WeAreDevelopers World Congress 2025).[^23]
-- **Konuşma:** Abhijeet Prasad'ın build araçlarının ürettiği JavaScript'i küçültmeyi anlattığı 17 dakikalık konuşma (JSNation US 2024).[^24]
+- **Konuşma:** Stephen Cooper'ın tree shaking, `sideEffects`, barrel dosyaları ve CI'da bundle boyutu takibini anlattığı yaklaşık 26 dakikalık konuşma (WeAreDevelopers World Congress 2025).[^24]
+- **Konuşma:** Abhijeet Prasad'ın build araçlarının ürettiği JavaScript'i küçültmeyi anlattığı 17 dakikalık konuşma (JSNation US 2024).[^25]
 - **Tree shaking pratikte:** Smashing Magazine'in tree shaking başvuru rehberi.[^8]
 
 ## Kaynaklar
@@ -258,15 +258,16 @@ Server Component'te kullanılan kütüphaneler client'a gönderilmez; tarayıcı
 10. [Next.js: Lazy Loading](https://nextjs.org/docs/app/guides/lazy-loading) *(doc)* — `next/dynamic`, `ssr: false`, named export ve kütüphaneyi `import()` ile yükleme.
 11. [React: lazy](https://react.dev/reference/react/lazy) *(doc)* — `lazy` imzası, default export şartı, `Suspense` ve üst seviyede tanımlama.
 12. [Next.js 16.1](https://nextjs.org/blog/next-16-1) *(doc)* — Deneysel Bundle Analyzer'ın duyurusu ve özellikleri.
-13. [rollup-plugin-visualizer](https://unpkg.com/rollup-plugin-visualizer@7.1.1/README.md) *(repo)* — Vite kurulumu, rapor şablonları ve gzip/Brotli seçenekleri.
-14. [vite-bundle-visualizer](https://github.com/KusStar/vite-bundle-visualizer) *(repo)* — Vite projesinde tek komutla bundle raporu.
-15. [Bundlephobia](https://bundlephobia.com/package/pino-http) *(doc)* — npm paketlerinin boyutunu, bileşimini ve export'larını analiz eden araç.
-16. [pkg-size.dev](https://github.com/privatenumber/pkg-size.dev/blob/develop/README.md) *(repo)* — Paketleri tarayıcıda kurup bundle'layan boyut aracı.
-17. [Marvin Hagemeister: The barrel file debacle](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-7/) *(article)* — Barrel dosyalarının araçları neden yavaşlattığı ve modül sayısının maliyeti.
-18. [Shu Ding: How we optimized package imports in Next.js](https://vercel.com/blog/how-we-optimized-package-imports-in-next-js) *(article)* — `optimizePackageImports`'un nasıl çalıştığı ve ölçülen kazançlar.
-19. [Next.js: optimizePackageImports](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports) *(doc)* — Ayar ve varsayılan olarak optimize edilen kütüphaneler listesi.
-20. [Web Almanac 2025: Third Parties](https://almanac.httparchive.org/en/2025/third-parties) *(research)* — Üçüncü parti kullanım oranı ve sayfa başına istek sayısı.
-21. [web.dev: Load Third-Party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript/) *(doc)* — `async`/`defer`, preconnect, lazy load ve self-host.
-22. [Next.js: Script Component](https://nextjs.org/docs/app/api-reference/components/script) *(doc)* — `next/script` stratejileri ve olay prop'ları.
-23. [Stephen Cooper: A Practical Guide to Reducing Bundle Size (WeAreDevelopers World Congress 2025)](https://www.wearedevelopers.com/videos/1439-a-practical-guide-to-reducing-bundle-size) *(video)* — Tree shaking, barrel dosyaları ve bundle boyutu regresyon testi.
-24. [Abhijeet Prasad: The Performance Impact of Generated JavaScript (JSNation US 2024)](https://gitnation.com/contents/the-performance-impact-of-generated-javascript) *(video)* — Minification, down-compilation ve bundle boyutunu izleme.
+13. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — 2 Aralık 2026. `next build --analyze` ile bundle raporunun production build sırasında üretilmesi.
+14. [rollup-plugin-visualizer](https://unpkg.com/rollup-plugin-visualizer@7.1.1/README.md) *(repo)* — Vite kurulumu, rapor şablonları ve gzip/Brotli seçenekleri.
+15. [vite-bundle-visualizer](https://github.com/KusStar/vite-bundle-visualizer) *(repo)* — Vite projesinde tek komutla bundle raporu.
+16. [Bundlephobia](https://bundlephobia.com/package/pino-http) *(doc)* — npm paketlerinin boyutunu, bileşimini ve export'larını analiz eden araç.
+17. [pkg-size.dev](https://github.com/privatenumber/pkg-size.dev/blob/develop/README.md) *(repo)* — Paketleri tarayıcıda kurup bundle'layan boyut aracı.
+18. [Marvin Hagemeister: The barrel file debacle](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-7/) *(article)* — Barrel dosyalarının araçları neden yavaşlattığı ve modül sayısının maliyeti.
+19. [Shu Ding: How we optimized package imports in Next.js](https://vercel.com/blog/how-we-optimized-package-imports-in-next-js) *(article)* — `optimizePackageImports`'un nasıl çalıştığı ve ölçülen kazançlar.
+20. [Next.js: optimizePackageImports](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports) *(doc)* — Ayar ve varsayılan olarak optimize edilen kütüphaneler listesi.
+21. [Web Almanac 2025: Third Parties](https://almanac.httparchive.org/en/2025/third-parties) *(research)* — Üçüncü parti kullanım oranı ve sayfa başına istek sayısı.
+22. [web.dev: Load Third-Party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript/) *(doc)* — `async`/`defer`, preconnect, lazy load ve self-host.
+23. [Next.js: Script Component](https://nextjs.org/docs/app/api-reference/components/script) *(doc)* — `next/script` stratejileri ve olay prop'ları.
+24. [Stephen Cooper: A Practical Guide to Reducing Bundle Size (WeAreDevelopers World Congress 2025)](https://www.wearedevelopers.com/videos/1439-a-practical-guide-to-reducing-bundle-size) *(video)* — Tree shaking, barrel dosyaları ve bundle boyutu regresyon testi.
+25. [Abhijeet Prasad: The Performance Impact of Generated JavaScript (JSNation US 2024)](https://gitnation.com/contents/the-performance-impact-of-generated-javascript) *(video)* — Minification, down-compilation ve bundle boyutunu izleme.

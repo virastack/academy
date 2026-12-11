@@ -1,7 +1,7 @@
 ---
 title: "Klasör yapısı ve isimlendirme"
 description: "Feature-based yapı, dosya isimlendirme ve import kuralları."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/folder-structure"
 quiz:
   - question: "Bu import macOS'ta çalışıyor ama CI'da \"Module not found\" veriyor. Sebebi nedir?"
@@ -146,7 +146,7 @@ import { Button } from '@/components/ui/button'
 ```
 
 - **[!nextjs]:** `create-next-app` varsayılan olarak `@/*` alias'ını kurar.[^14]
-- **[!tanstack-start]:** Alias varsayılan gelmez. Dokümandaki örnek `~/*` kullanıyor. Vite 8 ve sonrasında tsconfig yollarını okuyan yerleşik destek var (varsayılan kapalı), Vite 7 ve öncesi için `vite-tsconfig-paths` eklentisi gerekiyor.[^15]
+- **[!tanstack-start]:** Alias varsayılan gelmez. Dokümandaki örnek `~/*` kullanıyor. Vite'ın tsconfig yollarını okuyan yerleşik desteği varsayılan olarak kapalı, `resolve.tsconfigPaths: true` ile açılıyor.[^15]
 - **Zorlamak için:** ESLint'in yerleşik `no-restricted-imports` kuralına `{ patterns: [{ regex: "^\\.\\./" }] }` verin. Yalnızca `../` ile başlayan import'lar yasaklanır, kardeş (`./b`) ve alt klasör (`./lib/a`) import'ları serbest kalır.[^16] `import/no-relative-parent-imports` kuralı bu iş için uygun değil: çözümlenen dosya yoluna baktığı için `@/` ile yazılmış import'ları da hata sayıyor. Denemede `@/components/ui/button` import'u bu yüzden hata verdi.
 
 ### 2. özellikler arası import yok
@@ -221,7 +221,7 @@ Feature-based yapılarda her özelliğin köküne genellikle bir `index.ts` konu
 12. [Sandi Metz: All the Little Things (RailsConf 2014)](https://youtu.be/8bZh5LMaSmE) *(video)* — Tekrarın yanlış soyutlamadan ucuz olduğu iddiasının çıktığı konuşma.
 13. [Dan Abramov: The Wet Codebase (Deconstruct)](https://www.deconstructconf.com/2019/dan-abramov-the-wet-codebase) *(video)* — Erken soyutlamanın bedeli ve kötü soyutlamayı satır içine alma. Konferans sayfası 2019 altında listeliyor, sayfadaki etkinlik tarihi Nisan 2020.
 14. [Next.js: Installation](https://nextjs.org/docs/app/getting-started/installation) *(doc)* — `@/*` alias'ı, mutlak import örneği ve `AGENTS.md`.
-15. [TanStack Start: Path Aliases](https://tanstack.com/start/latest/docs/framework/react/guide/path-aliases) *(doc)* — Start'ta alias varsayılan gelmez, Vite sürümüne göre kurulum.
+15. [TanStack Start: Path Aliases](https://tanstack.com/start/latest/docs/framework/react/guide/path-aliases) *(doc)* — Start'ta alias varsayılan gelmez, Vite'ta `resolve.tsconfigPaths` ile kurulum.
 16. [ESLint: no-restricted-imports](https://eslint.org/docs/latest/rules/no-restricted-imports) *(doc)* — `patterns` içinde `regex` ile import yolu kısıtlama.
 17. [Feature-Sliced Design: Public API](https://feature-sliced.design/docs/reference/public-api) *(doc)* — Public API olarak index dosyası, `export *` sorunu ve index dosyalarının maliyetleri.
 18. [Marvin Hagemeister: The barrel file debacle](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-7/) *(article)* — Barrel dosyalarının araç performansına etkisi. 8 Ekim 2023.

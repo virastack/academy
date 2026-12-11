@@ -1,7 +1,7 @@
 ---
 title: "Prompt and context engineering"
 description: "Writing a good request, giving the right context, CLAUDE.md/AGENTS.md and project rule files."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/prompt-and-context-engineering"
 quiz:
   - question: "You will paste a log of more than 20,000 tokens and ask a question about it. Which order is recommended?"
@@ -221,7 +221,7 @@ Don't ban reading `.env` in this file. For a hard ban, use a `deny` rule *(see [
 5. [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory) *(doc)* — CLAUDE.md locations, `CLAUDE.local.md`, the AGENTS.md reading rules, `.claude/rules/` and `/doctor prompt-audit`.
 6. [Claude Code: How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works) *(doc)* — Compaction when the context fills up, and `Compact Instructions`.
 7. [AGENTS.md](https://agents.md) *(doc)* — The open format, the tools that support it and nested files.
-8. [Cursor: Rules](https://cursor.com/docs/rules) *(doc)* — The `.mdc` rule types, `globs` and writing advice.
+8. [Grok Build (Cursor): Rules](https://docs.grok.com/build/agents-window/rules) *(doc)* — The `.mdc` rule types, `globs` and writing advice.
 9. [ETH Zürih: Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) *(research)* — The effect of context files on success and cost.
 10. [Addy Osmani: Stop Using /init for AGENTS.md](https://addyosmani.com/blog/agents-md/) *(article)* — Why generated files can do harm, and a summary of the two studies.
 11. [GitHub: How to write a great agents.md](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/) *(article)* — The six areas and the three tiers of boundaries that came out of 2,500+ repositories.

@@ -1,7 +1,7 @@
 ---
 title: "Accessibility and visual tests"
 description: "axe, the keyboard, aria snapshots and screenshots."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/accessibility-and-visual-tests"
 quiz:
   - question: "What is wrong with this scan?"

@@ -1,7 +1,7 @@
 ---
 title: "Setup"
 description: "Installing Vitest, jsdom and React Testing Library."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/setup"
 quiz:
   - question: "Running the test gives this error. Why?"
@@ -38,11 +38,11 @@ quiz:
 
 ## Requirements
 
-- Node.js 22.12 or newer.
+- Node.js 22.22.2, 24.15 or 26 and newer.
 - Vite 6.4 or newer.
 - React 18 or 19.
 
-These are the requirements for Vitest 5.[^1] If your project was created with Vite, no extra setup is needed.
+Vitest 5 needs Node.js 22.12 and Vite 6.4.[^1] As of December 2026, jsdom 31 needs Node.js 22.22.2, 24.15 or 26 and newer, so the highest Node.js requirement comes from jsdom.[^2] If your project was created with Vite, no extra setup is needed.
 
 ## Install the packages
 
@@ -61,7 +61,7 @@ npm install -D vitest jsdom @testing-library/react @testing-library/dom @testing
 
 > [!WARNING]
 >
-> Install the `@testing-library/dom` package separately. React Testing Library does not install it for you.[^2]
+> Install the `@testing-library/dom` package separately. React Testing Library does not install it for you.[^3]
 
 ## The Vitest setting
 
@@ -83,9 +83,9 @@ export default defineConfig({
 
 | Setting | Meaning |
 | --- | --- |
-| `environment: "jsdom"` | The tests run in the jsdom environment. Because the default environment is `node`, `document` is undefined without this setting.[^3] |
-| `globals: true` | You use the `describe`, `test`, `expect` and `vi` functions without importing them.[^4] |
-| `setupFiles` | The file that runs before every test file.[^5] |
+| `environment: "jsdom"` | The tests run in the jsdom environment. Because the default environment is `node`, `document` is undefined without this setting.[^4] |
+| `globals: true` | You use the `describe`, `test`, `expect` and `vi` functions without importing them.[^5] |
+| `setupFiles` | The file that runs before every test file.[^6] |
 
 ## The setup file
 
@@ -95,11 +95,11 @@ Create `src/vitest.setup.ts`:
 import "@testing-library/jest-dom/vitest";
 ```
 
-This line adds matchers such as `toBeInTheDocument` to Vitest.[^6]
+This line adds matchers such as `toBeInTheDocument` to Vitest.[^7]
 
 ## TypeScript types
 
-Add two packages to the `types` list in `tsconfig.app.json`. If your project has a single `tsconfig.json`, use that file.[^4]
+Add two packages to the `types` list in `tsconfig.app.json`. If your project has a single `tsconfig.json`, use that file.[^5]
 
 ```json
 {
@@ -122,7 +122,7 @@ Add two packages to the `types` list in `tsconfig.app.json`. If your project has
 
 | Command | Behaviour |
 | --- | --- |
-| `npm test` | Watch mode. When a file changes, the related tests run again.[^7] |
+| `npm test` | Watch mode. When a file changes, the related tests run again.[^8] |
 | `npm run test:run` | Runs the tests once. Use this one in CI. |
 
 Vitest writes its report files to the `.vitest` folder. Add that folder to `.gitignore`:[^1]
@@ -197,7 +197,7 @@ Run the test:
 npm run test:run
 ```
 
-If the test passes, the setup is done. Vitest runs the files whose names contain `.test.` or `.spec.`.[^8] Put the test file next to the file it tests.
+If the test passes, the setup is done. Vitest runs the files whose names contain `.test.` or `.spec.`.[^9] Put the test file next to the file it tests.
 
 <details>
 <summary>Common setup errors</summary>
@@ -212,8 +212,8 @@ If the test passes, the setup is done. Vitest runs the files whose names contain
 <details>
 <summary>globals: false and Next.js</summary>
 
-- If you use `globals: false`, import the `test`, `expect` and `vi` functions from the `vitest` package in every test file. React Testing Library's automatic cleanup depends on the global `afterEach` function, so in that case call `afterEach(() => cleanup())` in the setup file.[^4]
-- In Next.js projects Vitest works for Client Components and synchronous Server Components. Use an E2E test for `async` Server Components.[^9]
+- If you use `globals: false`, import the `test`, `expect` and `vi` functions from the `vitest` package in every test file. React Testing Library's automatic cleanup depends on the global `afterEach` function, so in that case call `afterEach(() => cleanup())` in the setup file.[^5]
+- In Next.js projects Vitest works for Client Components and synchronous Server Components. Use an E2E test for `async` Server Components.[^10]
 
 </details>
 
@@ -227,11 +227,12 @@ If the test passes, the setup is done. Vitest runs the files whose names contain
 ## Sources
 
 1. [Vitest: Getting Started](https://vitest.dev/guide/) *(doc)* — The Vite and Node requirements, the install command and the `.vitest` folder.
-2. [React Testing Library: Introduction](https://testing-library.com/docs/react-testing-library/intro) *(doc)* — Installing `@testing-library/react`, and the `@testing-library/dom` peer dependency.
-3. [Vitest: environment](https://vitest.dev/config/environment) *(doc)* — The default `node` environment, and installing jsdom separately.
-4. [Vitest: globals](https://vitest.dev/config/globals) *(doc)* — The `globals` setting, the `vitest/globals` type and React Testing Library's automatic cleanup.
-5. [Vitest: setupFiles](https://vitest.dev/config/setupfiles) *(doc)* — Setup files running before every test file.
-6. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — The `@testing-library/jest-dom/vitest` import for Vitest.
-7. [Vitest: Features](https://vitest.dev/guide/features) *(doc)* — Only the related tests re-running in watch mode.
-8. [Vitest: include](https://vitest.dev/config/include) *(doc)* — The default test file pattern: `.test.` and `.spec.`.
-9. [Next.js: Testing with Vitest](https://nextjs.org/docs/app/guides/testing/vitest) *(doc)* — `async` Server Components not being supported by Vitest, and the E2E recommendation.
+2. [jsdom: package.json](https://github.com/jsdom/jsdom/blob/main/package.json) *(repo)* — The `engines` field: jsdom 31 needs Node.js 22.22.2, 24.15 or 26 and newer.
+3. [React Testing Library: Introduction](https://testing-library.com/docs/react-testing-library/intro) *(doc)* — Installing `@testing-library/react`, and the `@testing-library/dom` peer dependency.
+4. [Vitest: environment](https://vitest.dev/config/environment) *(doc)* — The default `node` environment, and installing jsdom separately.
+5. [Vitest: globals](https://vitest.dev/config/globals) *(doc)* — The `globals` setting, the `vitest/globals` type and React Testing Library's automatic cleanup.
+6. [Vitest: setupFiles](https://vitest.dev/config/setupfiles) *(doc)* — Setup files running before every test file.
+7. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — The `@testing-library/jest-dom/vitest` import for Vitest.
+8. [Vitest: Features](https://vitest.dev/guide/features) *(doc)* — Only the related tests re-running in watch mode.
+9. [Vitest: include](https://vitest.dev/config/include) *(doc)* — The default test file pattern: `.test.` and `.spec.`.
+10. [Next.js: Testing with Vitest](https://nextjs.org/docs/app/guides/testing/vitest) *(doc)* — `async` Server Components not being supported by Vitest, and the E2E recommendation.

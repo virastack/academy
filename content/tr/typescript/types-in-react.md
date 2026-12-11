@@ -1,7 +1,7 @@
 ---
 title: "React'te tipler"
 description: "Props, children, event, hook ve context tipleri."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/types-in-react"
 quiz:
   - question: "`product` bir `Product` iken son satırda ne olur?"

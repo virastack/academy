@@ -1,7 +1,7 @@
 ---
 title: "Environment variables"
 description: "Separating configuration from code, NEXT_PUBLIC_ and validation with Zod."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/environment-variables"
 quiz:
   - question: "You run a single Docker image in preview and production with different `NEXT_PUBLIC_API_URL` values. What value does the browser see?"

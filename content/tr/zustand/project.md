@@ -1,7 +1,7 @@
 ---
 title: "Ürün kataloğu ve sepet"
 description: "Filtre store'u, slice'lı kalıcı sepet ve türetilen stok uyarısı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/project"
 ---
 
@@ -585,6 +585,6 @@ createRoot(document.getElementById("root")!).render(
 3. [TkDodo](https://tkdodo.eu/): [Working with Zustand](https://tkdodo.eu/blog/working-with-zustand) *(article)* — 20 Kasım 2022. Custom hook, `actions` nesnesi ve store'u `useQuery` ile birleştirmek.
 4. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#slices-pattern) *(doc)* — `StateCreator` ile tipli slice'lar ve mutator listesi.
 5. [Zustand: Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data) *(doc)* — `partialize`, `version` ve kayıt biçimi.
-6. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middlewares) *(doc)* — `devtools`'u en dışa koymak.
+6. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middleware) *(doc)* — `devtools`'u en dışa koymak.
 7. [Zustand: How to Migrate to v5 from v4](https://zustand.docs.pmnd.rs/reference/migrations/migrating-to-v5) *(doc)* — Kararlı selector çıktısı ve `useShallow`.
 8. [TkDodo](https://tkdodo.eu/): [Deriving Client State from Server State](https://tkdodo.eu/blog/deriving-client-state-from-server-state) *(article)* — 1 Eylül 2025. Client state'i sunucu verisiyle senkronlamak yerine türetmek.

@@ -1,7 +1,7 @@
 ---
 title: "Ürün yönetim paneli"
 description: "Sayfalama, prefetch, Suspense, mutation ve optimistic update ile bir panel."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/project"
 ---
 

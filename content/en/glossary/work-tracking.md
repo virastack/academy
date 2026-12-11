@@ -1,7 +1,7 @@
 ---
 title: "Work tracking"
 description: "Jira, writing a ticket, the backlog, prioritization and estimation."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "glossary/work-tracking"
 ---
 
@@ -54,7 +54,7 @@ Teams usually set a threshold of their own, 13 or 21 points for example. Work th
 2. [Atlassian: Jira work items overview](https://www.atlassian.com/software/jira/guides/issues/overview) *(doc)* — That issues are now called work items, and the default types: epic, story, task, bug, sub-task.
 3. [Bugzilla: Bug Writing Guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html) *(doc)* — Reproduction steps being the most important part of a bug report, writing the expected and the actual result separately, and a short, singular title.
 4. [The Scrum Guide (2020)](https://scrumguides.org/scrum-guide.html) *(doc)* — The official definition of Scrum: the accountabilities, the sprint, the events, their time boxes and the backlog. Ken Schwaber and Jeff Sutherland, 2020.
-5. [Mountain Goat Software: What Are Agile Story Points?](https://www.mountaingoatsoftware.com/blog/what-are-story-points) *(article)* — Story points measuring effort, complexity, risk and uncertainty together, and the ratios being what matters. Mike Cohn.
-6. [Mountain Goat Software: Planning Poker](https://www.mountaingoatsoftware.com/agile/planning-poker) *(article)* — Hidden voting, the highest and lowest estimators explaining their reasoning, and the 0, 1, 2, 3, 5, 8, 13, 20, 40, 100 deck.
+5. [Mountain Goat Software: What Are Agile Story Points?](https://www.mountaingoatsoftware.com/agile/what-are-story-points) *(article)* — Story points measuring effort, complexity, risk and uncertainty together, and the ratios being what matters. Mike Cohn.
+6. [Mountain Goat Software: Planning Poker](https://www.mountaingoatsoftware.com/agile/story-points/planning-poker) *(article)* — Hidden voting, the highest and lowest estimators explaining their reasoning, and the 0, 1, 2, 3, 5, 8, 13, 20, 40, 100 deck.
 7. [Agile Alliance: Velocity](https://www.agilealliance.org/glossary/velocity/) *(article)* — Velocity being the sum of the estimates of the stories completed in one iteration.
-8. [Mountain Goat Software: Five Simple but Powerful Ways to Split User Stories](https://www.mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories) *(article)* — SPIDR: splitting stories by Spike, Path, Interfaces, Data and Rules.
+8. [Mountain Goat Software: Five Simple but Powerful Ways to Split User Stories](https://www.mountaingoatsoftware.com/agile/five-simple-but-powerful-ways-to-split-user-stories) *(article)* — SPIDR: splitting stories by Spike, Path, Interfaces, Data and Rules.

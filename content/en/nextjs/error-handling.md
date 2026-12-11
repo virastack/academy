@@ -1,7 +1,7 @@
 ---
 title: "Error handling"
 description: "Expected errors, error.tsx and retry, catchError and notFound."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/error-handling"
 quiz:
   - question: "If the product does not exist, what is shown?"

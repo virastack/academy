@@ -1,7 +1,7 @@
 ---
 title: "Auth ve fixture"
 description: "Fixture yazmak, storageState, roller ve izolasyon."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/auth-and-fixtures"
 quiz:
   - question: "`storageState`'ten önceki `toHaveURL` satırı neden önemlidir?"
@@ -222,7 +222,7 @@ Setup projesi bütün testlere **aynı hesabı** verir. Doküman bu yolu, testle
 [Martin Fowler](https://martinfowler.com/) bunu izolasyon eksikliği diye anlatır: her test bilinen bir başlangıç durumundan başlamalı ve hangi sırayla çalışırsa çalışsın geçmelidir.[^4] Seçenekler:
 
 1. **Veriyi değiştiren test kendi oturumunu açar.** Bu rehberin projesinde demo sunucu her oturuma siparişlerin ayrı bir kopyasını verir; iptal testi kendi girişini yapar ve diğer testler etkilenmez.
-2. **Her işçiye ayrı hesap.** Worker-scoped bir fixture `workerInfo.workerIndex` ile her işçiye kendi hesabını açar.[^2]
+2. **Her işçiye ayrı hesap.** Worker-scoped bir fixture `test.info().parallelIndex` ile her işçiye kendi hesabını açar.[^2]
 3. **Test kendi verisini oluşturur.** Testten önce API ile yeni bir sipariş oluşturup onu iptal edin; başkasının verisine dokunmayın.
 
 ```ts

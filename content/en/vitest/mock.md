@@ -1,7 +1,7 @@
 ---
 title: "Mock"
 description: "vi.fn, vi.mock and mocking an API with MSW."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/mock"
 quiz:
   - question: "Why does this mock not work?"
@@ -147,24 +147,24 @@ If you do not pass a factory function, Vitest loads the original module and mock
 
 > [!WARNING]
 >
-> Vitest moves the `vi.mock` call to the top of the file (hoisting). Wherever you write the call, it runs before the imports. That is why you write it at the file's **top level**. Inside the mock's `factory` function you cannot use the other variables in the file.[^2]
+> Vitest moves the `vi.mock` call to the top of the file (hoisting); the call runs before the imports. Inside the mock's `factory` function you cannot use the other variables in the file.[^2] Write the call at the file's **top level**. Vitest 5 throws for a `vi.mock` call inside a function, a block or a `describe`/`test` callback.[^3]
 
 > [!TIP]
 >
-> By default Vitest clears the mock call history before every test (`clearMocks`), so a call count in one test does not affect another.[^3]
+> By default Vitest clears the mock call history before every test (`clearMocks`), so a call count in one test does not affect another.[^4]
 
 <details>
 <summary>spyOn and restoreAllMocks</summary>
 
 - `vi.spyOn(object, "method")` watches an existing method. For example: `vi.spyOn(window, "open").mockImplementation(() => null)`. That lets you test that the "Share" button opens a new window.
-- `vi.restoreAllMocks()` restores only the spies created with `vi.spyOn`. It does not affect automatically mocked modules.[^4]
+- `vi.restoreAllMocks()` restores only the spies created with `vi.spyOn`. It does not affect automatically mocked modules.[^5]
 - To undo the spy after every test, write `afterEach(() => vi.restoreAllMocks())`.
 
 </details>
 
 ## MSW: mocking the network request
 
-The products come from an API. Instead of mocking the `fetch` function by hand, use [!msw] ([Mock Service Worker](https://mswjs.io)).[^5] MSW intercepts the network request and returns a fake response.[^6][^7] Your application code keeps using the real `fetch`.
+The products come from an API. Instead of mocking the `fetch` function by hand, use [!msw] ([Mock Service Worker](https://mswjs.io)).[^6] MSW intercepts the network request and returns a fake response.[^7][^8] Your application code keeps using the real `fetch`.
 
 Write the API call first:
 
@@ -186,13 +186,13 @@ export async function fetchProducts(): Promise<Product[]> {
 >
 > Do not use a relative URL such as `fetch("/products")` in a test. In a run with `vitest@5.1`, jsdom and MSW 3, the request was resolved against the default address Vitest gives jsdom, as `http://localhost:3000/products`. The handler is defined for `https://api.shop.test`, so nothing matched and MSW reported `intercepted a request without a matching request handler`. With `environment: "node"`, a relative URL cannot be resolved at all. Use the same full URL in the application code and in the handler.
 
-Install the package:[^8]
+Install the package:[^9]
 
 ```command
 npm install -D msw
 ```
 
-Define the default responses in `src/mocks/handlers.ts`. In MSW 3, `http` and `HttpResponse` come from the `msw/http` path:[^9]
+Define the default responses in `src/mocks/handlers.ts`. In MSW 3, `http` and `HttpResponse` come from the `msw/http` path:[^10]
 
 ```ts
 import { http, HttpResponse } from "msw/http";
@@ -233,12 +233,12 @@ afterAll(() => server.close());
 
 | Line | Its job |
 | --- | --- |
-| `onUnhandledFrame: "error"` | A request with no handler fails. You never hit the real API by accident.[^10] |
+| `onUnhandledFrame: "error"` | A request with no handler fails. You never hit the real API by accident.[^11] |
 | `resetHandlers()` | Deletes the temporary handlers added in a test. The tests do not affect each other. |
 
 > [!NOTE]
 >
-> If you use MSW 2.x, the option is called `onUnhandledRequest`, and `http` and `HttpResponse` are imported from the `msw` package directly.[^9]
+> If you use MSW 2.x, the option is called `onUnhandledRequest`, and `http` and `HttpResponse` are imported from the `msw` package directly.[^10]
 
 Now use the `fetchProducts` function itself:
 
@@ -266,7 +266,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 });
 ```
 
-`server.use` adds the new handler in front of the existing ones. That handler stays until `resetHandlers` is called.[^11] This is why the `resetHandlers` call in `afterEach` is needed.
+`server.use` adds the new handler in front of the existing ones. That handler stays until `resetHandlers` is called.[^12] This is why the `resetHandlers` call in `afterEach` is needed.
 
 > [!TIP]
 >
@@ -279,7 +279,7 @@ test("shows the empty state when the API returns an empty list", async () => {
 | A callback prop | `vi.fn()` |
 | Analytics, a logger, a browser API | `vi.mock` or `vi.spyOn` |
 | An API call | MSW |
-| `setTimeout`, `Date` | Fake timers.[^12] |
+| `setTimeout`, `Date` | Fake timers.[^13] |
 
 ## Try it yourself
 
@@ -293,13 +293,14 @@ What happens when the API returns a 500? Test that:
 
 1. [Vitest: Mock Functions](https://vitest.dev/api/mock) *(doc)* — The behaviour of `mockReturnValue`, `mockResolvedValue` and `mockRejectedValue`.
 2. [Vitest: Mocking Modules](https://vitest.dev/guide/mocking/modules) *(doc)* — `vi.mock` hoisting, the automatic mocking rules and the `import()` form.
-3. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — The `vi.clearAllMocks()` call before every test, and the default value.
-4. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — The behaviour of `vi.spyOn`, `vi.restoreAllMocks` and `mockImplementation`.
-5. [Kent C. Dodds: Stop mocking fetch](https://kentcdodds.com/blog/stop-mocking-fetch) *(article)* — The code samples use MSW v1 and Jest. The idea of mocking at the network boundary is the same as this lesson's.
-6. [Vitest: Mocking Requests](https://vitest.dev/guide/mocking/requests) *(doc)* — Setting MSW up, `onUnhandledRequest` and the server lifecycle.
-7. [Artem Zakharchenko: Mock Service Worker 2.0](https://gitnation.com/contents/a-sneak-peek-into-mock-service-worker-20) *(video)* — How MSW intercepts the request and returns a fake response. The talk covers version 2.0.
-8. [MSW: Quick start](https://mswjs.io/docs/quick-start) *(doc)* — Installation, defining handlers, `setupServer` and the Vitest setup file.
-9. [MSW: Migrating from 2.x to 3.x](https://mswjs.io/docs/migrations/2.x-to-3.x) *(doc)* — The `msw/http` import path, the `onUnhandledFrame` name and the Node 22 requirement.
-10. [MSW: server.listen()](https://mswjs.io/docs/api/setup-server/listen) *(doc)* — The `onUnhandledFrame` option and the `"error"` strategy.
-11. [MSW: server.use()](https://mswjs.io/docs/api/setup-server/use) *(doc)* — Adding a handler at runtime, and how long it lasts.
-12. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Mocking time, and `Date` changing with `vi.useFakeTimers`.
+3. [Vitest: Migration guide](https://vitest.dev/guide/migration#hoisted-mocking-calls-must-be-at-the-top-level) *(doc)* — Vitest 5 throwing for a `vi.mock` call that is not at the top level.
+4. [Vitest: clearMocks](https://vitest.dev/config/clearmocks) *(doc)* — The `vi.clearAllMocks()` call before every test, and the default value.
+5. [Vitest: vi](https://vitest.dev/api/vi) *(doc)* — The behaviour of `vi.spyOn`, `vi.restoreAllMocks` and `mockImplementation`.
+6. [Kent C. Dodds: Stop mocking fetch](https://kentcdodds.com/blog/stop-mocking-fetch) *(article)* — The code samples use MSW v1 and Jest. The idea of mocking at the network boundary is the same as this lesson's.
+7. [Vitest: Mocking Requests](https://vitest.dev/guide/mocking/requests) *(doc)* — Setting MSW up, `onUnhandledRequest` and the server lifecycle.
+8. [Artem Zakharchenko: Mock Service Worker 2.0](https://gitnation.com/contents/a-sneak-peek-into-mock-service-worker-20) *(video)* — How MSW intercepts the request and returns a fake response. The talk covers version 2.0.
+9. [MSW: Quick start](https://mswjs.io/docs/quick-start) *(doc)* — Installation, defining handlers, `setupServer` and the Vitest setup file.
+10. [MSW: Migrating from 2.x to 3.x](https://mswjs.io/docs/migrations/2.x-to-3.x) *(doc)* — The `msw/http` import path, the `onUnhandledFrame` name and the Node 22 requirement.
+11. [MSW: server.listen()](https://mswjs.io/docs/api/setup-server/listen) *(doc)* — The `onUnhandledFrame` option and the `"error"` strategy.
+12. [MSW: server.use()](https://mswjs.io/docs/api/setup-server/use) *(doc)* — Adding a handler at runtime, and how long it lasts.
+13. [Vitest: Mocking](https://vitest.dev/guide/mocking) *(doc)* — Mocking time, and `Date` changing with `vi.useFakeTimers`.

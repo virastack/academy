@@ -1,7 +1,7 @@
 ---
 title: "Pagination and infinite lists"
 description: "keepPreviousData, preparing the next page and useInfiniteQuery."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/pagination-and-infinite-lists"
 quiz:
   - question: "Which flag disables \"Next\" and fades the list until the new page arrives?"

@@ -1,7 +1,7 @@
 ---
 title: "Micro frontend"
 description: "Ne zaman gerekir, ne zaman gerekmez? Vite ve Module Federation ile temel kurulum."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/micro-frontend"
 quiz:
   - question: "Tek bir ekip yalnızca build süresini kısaltmak istiyor. Micro frontend doğru araç mıdır?"
@@ -241,7 +241,7 @@ Remote'un tipleri olmadan TypeScript `cart/CartWidget` modülünü bulamaz (`TS2
 - **`requiredVersion`:** İstenen sürüm aralığı. Mevcut sürüm bunun altındaysa konsolda uyarı çıkar. Varsayılanı uygulamanın kendi bağımlılık sürümüdür.[^12]
 - **`eager`:** Paylaşılan modülü hemen yükler ama giriş dosyasına gömdüğü için boyutu büyütür, dikkatli kullanın.[^12]
 
-Yalnızca gerçekten tek kopya olması gerekenleri paylaşın, örneğin UI framework'ü. Paylaşılmayan kütüphane her uygulamanın bundle'ına girer, paylaşılanlar ise sıkı yönetilmelidir.[^2] `'react/'` gibi sonu `/` ile biten anahtarlar `react/jsx-runtime` gibi alt yolları da paylaşır.[^8]
+Yalnızca gerçekten tek kopya olması gerekenleri paylaşın, örneğin UI framework'ü. Paylaşılmayan kütüphane her uygulamanın bundle'ına girer, paylaşılanlar ise sıkı yönetilmelidir.[^2] `'react/'` gibi sonu `/` ile biten anahtarlar `react/jsx-runtime` gibi alt yolları da paylaşır.[^12]
 
 ## Dikkat edilecekler
 
@@ -285,7 +285,7 @@ Elinizde büyük bir monolit varsa Mezzalira'nın önerdiği yol *strangler* yak
 ## Kaynaklar
 
 1. [Martin Fowler: Micro Frontends](https://martinfowler.com/articles/micro-frontends.html) *(article)* — Tanım, faydalar, entegrasyon yaklaşımları, bağımlılık tekrarı ve iletişim maliyeti. Yazar Cam Jackson, 2019.
-2. [Nx: Micro Frontend Architecture](https://nx.dev/concepts/module-federation/micro-frontend-architecture) *(doc)* — Ne zaman mantıklı olduğu, sürüm kayması ve paylaşılan bağımlılık riskleri.
+2. [Nx: Micro Frontend Architecture](https://nx.dev/docs/kb/micro-frontend-architecture) *(doc)* — Ne zaman mantıklı olduğu, sürüm kayması ve paylaşılan bağımlılık riskleri.
 3. [heise: Why many teams are better off with monoliths than with micro front ends](https://www.heise.de/en/background/Why-many-teams-are-better-off-with-monoliths-than-with-micro-front-ends-10639162.html) *(article)* — Modüler monolit, dağıtık monolit ve kullanım istatistikleri.
 4. [Ruben Casas: Micro Frontends, the Evolution of Frontend Architecture (QCon London 2023)](https://www.infoq.com/presentations/evolution-micro-frontend) *(video)* — Monolitten micro frontend'e uzanan yelpaze, karar ölçütleri ve 70 micro frontend'li dağıtık monolit örneği. 43 dk.
 5. [Syntax #860: Module Federation Microfrontends with ByteDance's Zack Jackson](https://syntax.fm/show/860/module-federation-microfrontends-with-bytedance-s-zack-jackson/transcript) *(podcast)* — Module Federation'ın yaratıcısından ne zaman değer kattığı, monorepo ile başlama ve tip güvenliği.
@@ -295,7 +295,7 @@ Elinizde büyük bir monolit varsa Mezzalira'nın önerdiği yol *strangler* yak
 9. [module-federation/vite](https://github.com/module-federation/vite) *(repo)* — Host ve remote yapılandırması, `server.origin`, `type: 'module'`, manifest ve chunk kısıtları.
 10. [freeCodeCamp: How to Build Micro Frontends in React with Vite and Module Federation](https://www.freecodecamp.org/news/how-to-build-micro-frontends-in-react-with-vite-and-module-federation/) *(article)* — `React.lazy` ve `Suspense` deseni. `@originjs/vite-plugin-federation` kullandığı için yapılandırması bu rehberden farklı.
 11. [Module Federation: Type Prompt](https://module-federation.io/guide/basic/type-prompt.html) *(doc)* — Uzak tiplerin otomatik üretimi, `paths` ayarı ve sorun giderme.
-12. [Module Federation: shared](https://module-federation.io/configure/shared.html) *(doc)* — `singleton`, `requiredVersion` ve `eager` seçenekleri.
+12. [Module Federation: shared](https://module-federation.io/configure/shared.html) *(doc)* — `singleton`, `requiredVersion` ve `eager` seçenekleri, sonu `/` ile biten anahtarlarla alt yol paylaşımı.
 13. [Luca Mezzalira: The Dark Side of Micro-Frontends (React Advanced 2025)](https://gitnation.com/contents/building-micro-frontends) *(video)* — Kaba başlama, ince kabuk, global state, keşif şeması ve governance. 29 dk.
 14. [Luca Mezzalira: Why Your Micro-Frontends are a Distributed Monolith](https://www.youtube.com/watch?v=CpBP4FInj0g) *(video)* — Kaba başlama, ilk seviye URL yönlendirmesi, keşif şeması ile canary ve geri alma, global state'ten kaçınma ve fitness function'larla yönetişim.
 15. [Micro-Frontends Author Luca Mezzalira on What Most Teams Get Wrong](https://www.youtube.com/watch?v=PbSYWBx-gVw) *(video)* — Organizasyon ve kültürün mimariyle birlikte ele alınması, sade uygulama kabuğu, CSS izolasyonu ve otomatik yönetişim.

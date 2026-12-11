@@ -1,7 +1,7 @@
 ---
 title: "Deployment options"
 description: "A Node.js server, Docker, static output and platform adapters."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/deployment-options"
 quiz:
   - question: "You built with `output: \"standalone\"` and started with this command; images and CSS return 404. Why?"

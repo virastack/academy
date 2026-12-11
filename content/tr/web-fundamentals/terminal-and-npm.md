@@ -1,7 +1,7 @@
 ---
 title: "Terminal ve npm"
 description: "Temel komutlar, Node kurulumu ve paket yönetimi."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/terminal-and-npm"
 quiz:
   - question: "`npm install` çalıştığında bu aralık hangi sürümü kabul eder?"
@@ -82,7 +82,7 @@ MDN, Windows'ta WSL kurmayı açıkça öneriyor.[^1] VS Code'un içindeki termi
 
 **Node.js**, JavaScript'i tarayıcı dışında çalıştıran bir ortamdır; Chrome'un V8 motorunu kullanır.[^4] React kodunuz tarayıcıda çalışsa da Vite, Next.js, ESLint ve test araçları Node üzerinde çalışır. Node'u kurduğunuzda **npm** ve **npx** de gelir.[^1]
 
-Node'un çift sayılı sürümleri **LTS** (long-term support) olur. Node.js ekibi, gerçek projelerde yalnızca LTS sürümlerin kullanılmasını önerir. Kasım 2026 itibarıyla aktif LTS sürüm Node 26'dır; Node 24 bakım *(maintenance)* LTS dönemindedir, Node 27 ise geliştirme aşamasındadır. Node 27'den itibaren yılda bir sürüm çıkacak ve her sürüm LTS olacak.[^5]
+Node'un çift sayılı sürümleri **LTS** (long-term support) olur. Node.js ekibi, gerçek projelerde yalnızca LTS sürümlerin kullanılmasını önerir. Aralık 2026 itibarıyla aktif LTS sürüm Node 26'dır; Node 24 bakım *(maintenance)* LTS dönemindedir, Node 27 ise geliştirme aşamasındadır. Node 27'den itibaren yılda bir sürüm çıkacak ve her sürüm LTS olacak.[^5]
 
 Node'u doğrudan değil, bir **sürüm yöneticisiyle** kurmak iyi bir alışkanlıktır: farklı projeler farklı Node sürümleri isteyebilir. macOS, Linux ve WSL'de en yaygını **nvm**'dir:[^6]
 
@@ -232,7 +232,7 @@ Paket kurmak, başkasının yazdığı kodu bilgisayarınızda çalıştırmak d
 1. [MDN: Command line crash course](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line) *(doc)* — Terminal ve shell farkı, işletim sistemine göre terminal, Windows için WSL önerisi, temel komutlar, Tab, `rm`'in geri alınamaması, npm ve npx'in Node ile gelmesi.
 2. [Josh W. Comeau: The Front-End Developer's Guide to the Terminal](https://www.joshwcomeau.com/javascript/terminal-for-js-devs/) *(article)* — `pwd`, `cd`, `.`, `..`, `~`, flag'ler, Tab, `Ctrl` + `C` ile sunucuyu durdurmak; VS Code terminali ve Windows için WSL.
 3. [MIT Missing Semester 2026: Course Overview + Introduction to the Shell](https://missing.csail.mit.edu/2026/course-shell/) *(video)* — Yaklaşık 1 saatlik ders ve notları: yollar, `man` ve `--help`, `$PATH`, pipe ve yönlendirme.
-4. [Node.js: Introduction to Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs) *(doc)* — Node'un V8 motorunu tarayıcı dışında çalıştıran bir JavaScript ortamı olması.
+4. [Node.js: Introduction to Node.js](https://nodejs.org/learn/getting-started/introduction-to-nodejs) *(doc)* — Node'un V8 motorunu tarayıcı dışında çalıştıran bir JavaScript ortamı olması.
 5. [Node.js: Node.js Releases](https://nodejs.org/en/about/previous-releases) *(doc)* — Sürüm tablosu, gerçek projelerde yalnızca LTS önerisi ve Node 27'den itibaren yıllık sürüm düzeni.
 6. [nvm](https://github.com/nvm-sh/nvm) *(doc)* — Kurulum komutu, `nvm install --lts`, `.nvmrc` ve Windows desteği.
 7. [Node.js: Download](https://nodejs.org/en/download) *(doc)* — Resmi kurulum dosyaları; LTS sürüm önceden seçili.

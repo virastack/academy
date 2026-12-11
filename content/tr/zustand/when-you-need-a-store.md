@@ -1,7 +1,7 @@
 ---
 title: "Ne zaman store gerekir"
 description: "State türleri, local state ve Context'in yetmediği yer."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/when-you-need-a-store"
 quiz:
   - question: "Ürün listesindeki kategori filtresi, link paylaşıldığında aynı görünümü açmalı ve geri butonuyla önceki filtreye dönülmeli. Filtre nerede durmalı?"

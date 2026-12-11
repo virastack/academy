@@ -1,7 +1,7 @@
 ---
 title: "Maskeleme ve regex"
 description: "Görünen değer, ham değer ve @virastack/mask."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/masking-and-regex"
 quiz:
   - question: "Bu test ne döndürür?"

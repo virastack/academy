@@ -1,7 +1,7 @@
 ---
 title: "Metadata and SEO"
 description: "metadata, generateMetadata, OG images, sitemap, robots and JSON-LD."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/metadata-and-seo"
 quiz:
   - question: "What is the title of the `/products` page?"
@@ -47,7 +47,7 @@ quiz:
 
 ## What Next.js does for SEO
 
-Per Google's starter guide, a search engine's work comes in three steps: finding the page, crawling it and understanding the content.[^1] Google can run JavaScript too, but it does so afterwards, in a separate queue; HTML rendered on the server makes that step easier.[^2] App Router pages are rendered on the server already, and bots get completed HTML rather than a stream.[^3]
+Per Google's starter guide, a search engine's work comes in three steps: finding the page, crawling it and understanding the content.[^1] Google can run JavaScript too, but it does so afterwards, in a separate queue; HTML rendered on the server makes that step easier.[^2] App Router pages are rendered on the server already, and for bots that do not run JavaScript Next.js waits for the metadata and puts it in the `<head>` of the initial HTML.[^3]
 
 What is left is your job: the right title and description on every page, a share image, a sitemap and, where needed, structured data.
 
@@ -97,7 +97,7 @@ export async function generateMetadata({
 
 The page and `generateMetadata` read the same data. If `getProduct` is wrapped with `"use cache"` or with `React.cache`, the query runs once.[^4]
 
-On dynamic pages Next.js **streams** the metadata: the visible content comes first and the `<head>` tags are added once they are ready. Bots that expect them in the `<head>` *(Twitterbot, Slackbot and Bingbot among them)* are recognised by their user agent and get the completed page.[^4]
+On dynamic pages Next.js **streams** the metadata: the visible content comes first and the `<head>` tags are added once they are ready. Bots that expect them in the `<head>` *(Twitterbot, Slackbot and Bingbot among them)* are recognised by their user agent; for them the metadata is not streamed but placed in the `<head>` of the initial HTML.[^4]
 
 ## The share image, the sitemap and robots
 
@@ -207,7 +207,7 @@ Check the result with Google's Rich Results Test.[^8] Page speed affects ranking
 
 1. [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) *(doc)* — The basic practices for a search engine to find, crawl and understand a page.
 2. [Google Search Central: Understand JavaScript SEO Basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) *(doc)* — Googlebot's crawling, rendering and indexing stages.
-3. [Next.js: Streaming, Bots and crawlers](https://nextjs.org/docs/app/guides/streaming#bots-and-crawlers) *(doc)* — Completed HTML being sent to bots.
+3. [Next.js: Streaming, Bots and crawlers](https://nextjs.org/docs/app/guides/streaming#bots-and-crawlers) *(doc)* — Waiting for the metadata before streaming for bots that do not run JavaScript.
 4. [Next.js: Metadata and OG images](https://nextjs.org/docs/app/getting-started/metadata-and-og-images) *(doc)* — Static and generated metadata, streaming, avoiding duplicate queries, file-based metadata and `ImageResponse`.
 5. [Next.js: generateMetadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) *(doc)* — The metadata fields, `title.template`, `metadataBase` and `alternates`.
 6. [Next.js: Metadata Files](https://nextjs.org/docs/app/api-reference/file-conventions/metadata) *(doc)* — The `icon`, `opengraph-image`, `sitemap` and `robots` file conventions.

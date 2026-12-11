@@ -1,7 +1,7 @@
 ---
 title: "Çok dilli sayfa ve CI hattı"
 description: "Mevcut bir sayfayı iki dile çevirip lint, tip ve test kontrollerini CI'a bağlama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/multilingual-ci-project"
 ---
 
@@ -195,9 +195,9 @@ Son olarak GitHub'da `quality` ve `e2e` işlerini *required status check* yapın
 
 ## Kaynaklar
 
-1. [next-intl: App Router with i18n routing](https://next-intl.dev/docs/getting-started/app-router/with-i18n-routing) *(doc)* — `routing.ts`, `proxy.ts`, `navigation.ts`, `request.ts` ve `[locale]` segmenti.
+1. [next-intl: Setup locale-based routing](https://next-intl.dev/docs/routing/setup) *(doc)* — `routing.ts`, `proxy.ts`, `navigation.ts`, `request.ts` ve `[locale]` segmenti.
 2. [next-intl: Configuration](https://next-intl.dev/docs/usage/configuration) *(doc)* — `getRequestConfig` içinde `timeZone`, `messages` ve `formats`.
-3. [next-intl: Messages](https://next-intl.dev/docs/usage/messages) *(doc)* — ICU argüman, `plural` kategorileri ve tam eşleşme.
+3. [next-intl: Rendering translations](https://next-intl.dev/docs/usage/translations) *(doc)* — ICU argüman, `plural` kategorileri ve tam eşleşme.
 4. [MDN: Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat) *(doc)* — `currency` ve `currencyDisplay` seçenekleri.
 5. [Next.js: Preserving UI state](https://nextjs.org/docs/app/guides/preserving-ui-state) *(doc)* — `cacheComponents` ile önceki sayfaların `<Activity>` ile gizlenip DOM'da tutulması.
 6. [pnpm: Continuous Integration](https://pnpm.io/continuous-integration) *(doc)* — `pnpm/setup` ile GitHub Actions, önbellek ve `packageManager` alanı.

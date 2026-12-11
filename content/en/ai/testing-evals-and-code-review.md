@@ -1,7 +1,7 @@
 ---
 title: "Testing, evals and code review"
 description: "Having tests written, checking with Playwright MCP, measuring model output with evals and reviewing AI code."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/testing-evals-and-code-review"
 quiz:
   - question: "How do you tell whether a test an AI wrote really protects you?"
@@ -34,7 +34,7 @@ AI is fast at writing tests. But a test that passes is not the same as a test th
 
 > [!NOTE]
 >
-> The code in this guide was run with `vitest@5.0.4`, `@testing-library/react@16.3.3`, `@testing-library/user-event@14.6.8`, `@testing-library/jest-dom@7.0.1`, `@playwright/test@1.64.1` and `@playwright/mcp@0.0.83` on Node 22. Playwright MCP needs Node 18 or above.[^1] If you don't know how to connect MCP, read the [MCP](/academy/ai/mcp) guide first.
+> The code in this guide was run with `vitest@5.0.4`, `@testing-library/react@16.3.3`, `@testing-library/user-event@14.6.8`, `@testing-library/jest-dom@7.0.1`, `@playwright/test@1.64.1` and `@playwright/mcp@0.0.83` on Node 22. Playwright MCP needs Node 20 or above since version 0.0.86.[^1] If you don't know how to connect MCP, read the [MCP](/academy/ai/mcp) guide first.
 
 ## Run the tests first
 
@@ -433,7 +433,7 @@ According to [Willison](https://simonwillison.net), your job is *"to deliver cod
 
 His suggestion: automate the verification with CI, a linter, type checking and tests, and have the model review its own code in a fresh context window.[^13]
 
-Security is a separate risk. Veracode's March 2026 update measured 80 coding tasks in Java, JavaScript, C# and Python. Only 55% of the tasks produced secure code. In JavaScript the rate was 57%, and for XSS 15%.[^14]
+Security is a separate risk. Veracode's October 2026 update measured 18 models in Java, JavaScript, C# and Python. The average security pass rate was only 62%. In JavaScript the rate was 57%, and for XSS 18%.[^14]
 
 You can turn all of this into a short checklist:
 
@@ -463,6 +463,10 @@ Review this diff. Look for wrong assumptions, needless abstraction, dead code an
 4. Add a case of your own to `eval.ts` (`"a thousand EUR"`, say). Make it pass without breaking `v2`.
 5. Run the review prompt above on your last change in a new session. Verify what it finds yourself.
 
+## Going deeper
+
+- **Full course:** Claude Academy, "Introduction to evals"; building a small eval on your own data to choose a model and a prompt from evidence.[^15]
+
 ## Sources
 
 1. [Playwright MCP](https://github.com/microsoft/playwright-mcp) *(repo)* — The accessibility snapshot, the setup command, the options and the security notes.
@@ -478,4 +482,5 @@ Review this diff. Look for wrong assumptions, needless abstraction, dead code an
 11. [Anthropic: Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) *(doc)* — Measurable criteria, edge cases, grading methods and tips for an LLM grader.
 12. [Hamel Husain: Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) *(article)* — Fast assertions, reading transcripts and aligning a model grader with human labels (March 29, 2024).
 13. [Addy Osmani: The 80% Problem in Agentic Coding](https://addyosmani.com/blog/the-80-problem-in-agentic-coding/) *(article)* — Common failure patterns in AI code and suggestions for verification (January 28, 2026).
-14. [Veracode: Spring 2026 GenAI Code Security Update](https://www.veracode.com/blog/spring-2026-genai-code-security) *(research)* — Security success rates in AI code, by language and vulnerability type (March 24, 2026).
+14. [Veracode: GenAI Code Security Fall 2026: The Ceiling Moves, But on the Low-Hanging Fruit](https://www.veracode.com/resources/fall-2026-genai-code-security/) *(research)* — Security pass rates in AI code, by model, language and vulnerability type (October 29, 2026).
+15. [Claude Academy: Introduction to evals](https://academy.claude.com/courses/introduction-to-evals) *(doc)* — 4 lessons, about 1 hour. Building a small eval on your own data.

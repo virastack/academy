@@ -1,7 +1,7 @@
 ---
 title: "Error monitoring"
 description: "onRequestError, the error code, Sentry and useful alerts."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/error-monitoring"
 quiz:
   - question: "In production a Server Component throws. What does the user see in `error.tsx`?"
@@ -234,7 +234,7 @@ export default withSentryConfig(nextConfig, {
 
 `SENTRY_AUTH_TOKEN` is a real secret: it lives in `.env.local` locally and as a GitHub secret in CI *(see [CI/CD](/academy/production/cicd))*. Sentry's warning is clear: do not add this token to version control.[^3]
 
-At build time the plugin also creates a **release** in Sentry, and tries to work the version out from the environment itself; you can state it with `SENTRY_RELEASE` if you want.[^5] The version information answers the question "which deploy did this error start with?".
+At build time the plugin also creates a **release** in Sentry, and tries to work the version out from the environment itself; you can state it with the `release.name` option of `withSentryConfig` if you want.[^5] The version information answers the question "which deploy did this error start with?".
 
 ## How much data?
 
@@ -242,7 +242,7 @@ At build time the plugin also creates a **release** in Sentry, and tries to work
 
 **Personal data.** Sentry's current SDK sends the user's identifying details *(IP address, id)*, the HTTP bodies and the query parameters by default. Known keys such as `password` and `auth` are replaced with `[Filtered]`. To send less data, you turn the categories off with the `dataCollection` option.[^6] If your application falls under the GDPR or a similar law, review the default deliberately.
 
-**Ad blockers.** Some blockers cut off the requests going to Sentry. `tunnelRoute: "/sentry-tunnel"` routes the events through your own server; in exchange, the server load grows.[^3]
+**Ad blockers.** Some blockers cut off the requests going to Sentry. Add `tunnel: true` to the browser `Sentry.init` and `Sentry.serveTunnelIntegration()` to the server and edge `Sentry.init` calls, and the events go through your own server; in exchange, the server load grows.[^3] The `withSentryConfig` option `tunnelRoute` from older examples is deprecated and will be removed in v12.[^5]
 
 ## Alerts that are worth having
 
@@ -302,6 +302,6 @@ async function FailingSection(): Promise<never> {
 2. [Next.js: instrumentation.js](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation) *(doc)* — The `register` and `onRequestError` signatures, and the `request` and `context` fields.
 3. [Sentry: Manual Setup for Next.js](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/) *(doc)* — The wizard, the configuration files, `captureRequestError`, the source maps, sampling and the tunnel.
 4. [Next.js: instrumentation-client.js](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation-client) *(doc)* — Code that runs early in the browser, and `onRouterTransitionStart`.
-5. [Sentry: Build Options for Next.js](https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/) *(doc)* — Creating a release, `SENTRY_RELEASE` and the source map options.
+5. [Sentry: Build Options for Next.js](https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/) *(doc)* — Creating a release, `release.name`, the source map options and the deprecated `tunnelRoute`.
 6. [Sentry: Data Collected](https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#dataCollection) *(doc)* — The user data sent by default, and `dataCollection`.
 7. [Google](https://sre.google/): [Site Reliability Engineering: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) *(article)* — 2016, Rob Ewaschuk. Symptoms and causes, the four golden signals, and actionable alerts.

@@ -1,7 +1,7 @@
 ---
 title: "HTML"
 description: "Semantic elements and page structure."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/html"
 quiz:
   - question: "Which element is right for a control that opens a menu on the page?"
@@ -166,7 +166,7 @@ Instead of "click here", write text that means something read on its own: "more 
 5. [HTML Standard: Sections](https://html.spec.whatwg.org/multipage/sections.html) *(doc)* — The definitions of `article` and `section`; `section` not being a generic container.
 6. [web.dev: Headings and sections](https://web.dev/learn/html/headings-and-sections) *(doc)* — Landmark roles and which `header`/`footer` becomes one.
 7. [MDN: HTML, a good basis for accessibility](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML) *(doc)* — `button` against `div`, headings, `label`, `alt` and link text.
-8. [MDN: `<h1>`–`<h6>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/heading_elements) *(doc)* — Not skipping levels, one `h1`, and not using a heading for size.
+8. [MDN: `<h1>`–`<h6>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements) *(doc)* — Not skipping levels, one `h1`, and not using a heading for size.
 9. [Marcy Sutton: Links vs. Buttons in Modern Web Applications](https://marcysutton.com/links-vs-buttons-in-modern-web-applications/) *(article)* — A link goes to another resource, a button acts on the page you are on.
 10. [Jen Luker: Button vs Div, What's the Big Deal Anyway? (React Summit 2020)](https://gitnation.com/contents/button-vs-div-whats-the-big-deal-anyway) *(video)* — 12 minutes. The roles, tabindex and event handlers it takes to turn a `div` into an accessible button.
 11. [web.dev Learn Forms: Accessibility](https://web.dev/learn/forms/accessibility) *(doc)* — Every form control needs a `label`.

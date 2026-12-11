@@ -1,7 +1,7 @@
 ---
 title: "Running in CI"
 description: "GitHub Actions, sharding and flaky tests."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/running-in-ci"
 quiz:
   - question: "Why is `if: ${{ !cancelled() }}` there?"
@@ -87,7 +87,7 @@ Step by step:
 
 ## The configuration for CI
 
-The generated configuration behaves differently in CI through `process.env.CI`. GitHub Actions defines that variable itself.[^3]
+The generated configuration behaves differently in CI through `process.env.CI`.[^3] GitHub Actions defines that variable itself.[^4]
 
 ```ts
 // playwright.config.ts
@@ -137,7 +137,7 @@ The first optimisation that comes to mind is caching the browsers. The Playwrigh
 
 ## Sharding: splitting the tests across machines
 
-Once the test suite grows, one machine is not enough. `--shard` splits the tests into pieces; every piece runs in its own job:[^4]
+Once the test suite grows, one machine is not enough. `--shard` splits the tests into pieces; every piece runs in its own job:[^5]
 
 ```yaml
 jobs:
@@ -159,7 +159,7 @@ jobs:
           retention-days: 1
 ```
 
-Every piece produces its own report. To merge them into a single HTML report, use the `blob` reporter in CI and merge them in a separate job:[^4]
+Every piece produces its own report. To merge them into a single HTML report, use the `blob` reporter in CI and merge them in a separate job:[^5]
 
 ```ts
 reporter: process.env.CI ? "blob" : "html",
@@ -169,11 +169,11 @@ reporter: process.env.CI ? "blob" : "html",
 npx playwright merge-reports --reporter html ./all-blob-reports
 ```
 
-In the documentation's full example, the `merge-reports` job waits for the pieces with `needs: [playwright-tests]`, downloads the blob reports into one folder with `actions/download-artifact` and uploads the merged report.[^4] `fail-fast: false` lets the other pieces finish even when one of them fails.
+In the documentation's full example, the `merge-reports` job waits for the pieces with `needs: [playwright-tests]`, downloads the blob reports into one folder with `actions/download-artifact` and uploads the merged report.[^5] `fail-fast: false` lets the other pieces finish even when one of them fails.
 
 ## More than one browser
 
-If you want only Chromium locally and all the browsers in CI, give the other projects `default: false` and select them all in CI:[^5]
+If you want only Chromium locally and all the browsers in CI, give the other projects `default: false` and select them all in CI:[^6]
 
 ```yaml
 - run: npx playwright install --with-deps
@@ -182,15 +182,15 @@ If you want only Chromium locally and all the browsers in CI, give the other pro
 
 ## Flaky tests
 
-A test that sometimes passes and sometimes fails is flaky. In the data Google's testing team shared in 2016, they write that about 1.5 percent of test runs give a flaky result, and about 16 percent of their tests have some flakiness. About 84 percent of the observed "was passing, then failed" transitions come from a flaky test.[^6] In other words, a red CI usually not being a real bug means the team learns not to trust red.
+A test that sometimes passes and sometimes fails is flaky. In the data Google's testing team shared in 2016, they write that about 1.5 percent of test runs give a flaky result, and about 16 percent of their tests have some flakiness. About 84 percent of the observed "was passing, then failed" transitions come from a flaky test.[^7] In other words, a red CI usually not being a real bug means the team learns not to trust red.
 
-`retries` does not hide flakiness, it reports it. If a test fails on the first attempt and passes on the retry, the report marks it as **flaky**.[^7] Do not ignore that mark:
+`retries` does not hide flakiness, it reports it. If a test fails on the first attempt and passes on the retry, the report marks it as **flaky**.[^8] Do not ignore that mark:
 
 - Open the trace and find the reason. Usually it is a timing assumption, shared data, or state left behind by an earlier test *(see [Assertions and waiting](/academy/playwright/assertions-and-waiting), [Auth and fixtures](/academy/playwright/auth-and-fixtures))*.
 - Reproduce it locally with `--repeat-each` and `--shuffle`.
-- If you want no tolerance for flakiness at all, count flaky tests as failures with `--fail-on-flaky-tests`.[^8]
+- If you want no tolerance for flakiness at all, count flaky tests as failures with `--fail-on-flaky-tests`.[^9]
 
-[Martin Fowler](https://martinfowler.com/) recommends putting flaky tests into a **quarantine**: take them off the main line so the confidence in the solid tests is not spoiled, but keep the quarantine small and fix the tests quickly; a test in quarantine catches no bugs.[^9] In Playwright you can do that with a tag and `--grep-invert`:
+[Martin Fowler](https://martinfowler.com/) recommends putting flaky tests into a **quarantine**: take them off the main line so the confidence in the solid tests is not spoiled, but keep the quarantine small and fix the tests quickly; a test in quarantine catches no bugs.[^10] In Playwright you can do that with a tag and `--grep-invert`:
 
 ```ts
 test("an occasionally failing test", { tag: "@quarantine" }, async ({ page }) => {
@@ -216,18 +216,19 @@ npx playwright test --grep-invert @quarantine
 ## Going deeper
 
 - **Official docs:** Playwright, "Setting up CI"; the GitHub Actions workflow and examining the report.[^1]
-- **Official docs:** Playwright, "Sharding"; splitting into pieces and merging the reports.[^4]
-- **Article:** Google Testing Blog, "Flaky Tests at Google and How We Mitigate Them"; the scale of flaky tests and Google's measures.[^6]
-- **Article:** [Martin Fowler](https://martinfowler.com/), "Eradicating Non-Determinism in Tests"; quarantine and the causes of flakiness.[^9]
+- **Official docs:** Playwright, "Sharding"; splitting into pieces and merging the reports.[^5]
+- **Article:** Google Testing Blog, "Flaky Tests at Google and How We Mitigate Them"; the scale of flaky tests and Google's measures.[^7]
+- **Article:** [Martin Fowler](https://martinfowler.com/), "Eradicating Non-Determinism in Tests"; quarantine and the causes of flakiness.[^10]
 
 ## Sources
 
 1. [Playwright: Setting up CI](https://playwright.dev/docs/ci-intro) *(doc)* — The GitHub Actions workflow, uploading the report as an artifact and examining it.
 2. [Playwright: Browsers](https://playwright.dev/docs/browsers) *(doc)* — Installing a single browser, and the system dependencies with `--with-deps`.
-3. [Playwright: Continuous Integration](https://playwright.dev/docs/ci) *(doc)* — The worker count in CI, the `CI` variable and not caching the browsers.
-4. [Playwright: Sharding](https://playwright.dev/docs/test-sharding) *(doc)* — `--shard`, the blob reporter, `merge-reports` and the GitHub Actions example.
-5. [Playwright: Release notes 1.64](https://playwright.dev/docs/release-notes#version-164) *(doc)* — `TestProject.default` and `--project="*"`.
-6. [Google](https://testing.googleblog.com/): [Testing Blog: Flaky Tests at Google and How We Mitigate Them](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html) *(article)* — May 27, 2016, John Micco. The proportion of flaky tests and the ways to reduce them.
-7. [Playwright: Retries](https://playwright.dev/docs/test-retries) *(doc)* — Retrying and the flaky mark.
-8. [Playwright: Command line](https://playwright.dev/docs/test-cli) *(doc)* — `--fail-on-flaky-tests`, `--grep-invert` and `--shard`.
-9. [Martin Fowler](https://martinfowler.com/): [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) *(article)* — April 14, 2011. Quarantining flaky tests, and the causes.
+3. [Playwright: Continuous Integration](https://playwright.dev/docs/ci) *(doc)* — The worker count in CI, configuring with `process.env.CI` and not caching the browsers.
+4. [GitHub Docs: Variables reference](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) *(doc)* — The default `CI` variable is always `true`.
+5. [Playwright: Sharding](https://playwright.dev/docs/test-sharding) *(doc)* — `--shard`, the blob reporter, `merge-reports` and the GitHub Actions example.
+6. [Playwright: Release notes 1.64](https://playwright.dev/docs/release-notes#version-164) *(doc)* — `TestProject.default` and `--project="*"`.
+7. [Google](https://testing.googleblog.com/): [Testing Blog: Flaky Tests at Google and How We Mitigate Them](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html) *(article)* — May 27, 2016, John Micco. The proportion of flaky tests and the ways to reduce them.
+8. [Playwright: Retries](https://playwright.dev/docs/test-retries) *(doc)* — Retrying and the flaky mark.
+9. [Playwright: Command line](https://playwright.dev/docs/test-cli) *(doc)* — `--fail-on-flaky-tests`, `--grep-invert` and `--shard`.
+10. [Martin Fowler](https://martinfowler.com/): [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) *(article)* — April 14, 2011. Quarantining flaky tests, and the causes.

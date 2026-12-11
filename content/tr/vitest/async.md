@@ -1,7 +1,7 @@
 ---
 title: "Asenkron testler"
 description: "findBy, waitFor ve fake timers."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/async"
 quiz:
   - question: "\"Loading products...\" mesajının kaybolmasını beklemek istiyorsunuz. Hangisi doğru?"

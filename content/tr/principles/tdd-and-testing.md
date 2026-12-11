@@ -1,7 +1,7 @@
 ---
 title: "TDD ve test yaklaşımları"
 description: "Red-Green-Refactor döngüsü ve Testing Trophy."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "principles/tdd-and-testing"
 quiz:
   - question: "Martin Fowler'a göre TDD'de en yaygın hata hangisidir?"

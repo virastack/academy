@@ -1,7 +1,7 @@
 ---
 title: "Generative UI"
 description: "Tool sonucunu component olarak gösterme, yükleme ve hata durumları."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/generative-ui"
 quiz:
   - question: "Bu dersteki generative UI yaklaşımında model ne üretir?"

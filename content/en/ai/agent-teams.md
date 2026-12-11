@@ -1,7 +1,7 @@
 ---
 title: "Building an agent team"
 description: "A line of spec, frontend, test and review subagents, the failure loop, the lead's summary and agent teams."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/agent-teams"
 quiz:
   - question: "What does the `tools` field give this role?"
@@ -117,11 +117,11 @@ The round limit keeps the loop from running forever. Telling the reviewer to *"r
 
 ## Agent teams
 
-Subagents return their result to the agent that launched them. In a session with agent teams enabled, Claude can name subagents, and named subagents can also message each other with `SendMessage`, but the lead still runs the work.[^2] In [!claudeCode]'s **agent teams** feature, every member is a separate session, takes work from a shared task list and **messages the others directly**.[^5]
+Subagents return their result to the agent that launched them.[^2] In [!claudeCode]'s **agent teams** feature, every member is a separate session, takes work from a shared task list and **messages the others directly**.[^5] While agent teams are enabled, a subagent that Claude names launches as a team member in an interactive session. So a team can form even when you didn't ask for one.[^2][^5]
 
 | | Subagents | Agent teams |
 | :-- | :-- | :-- |
-| **Communication** | The result goes back to the lead; with agent teams on, named ones can message each other | The members talk to each other directly |
+| **Communication** | The result goes back to the lead | The members talk to each other directly |
 | **Coordination** | The lead manages it | A shared task list |
 | **Tokens** | Fewer | Every member is a separate session, so far more |
 | **What it's best at** | Focused work where the result is enough | Work that needs discussion and mutual checking |
@@ -166,8 +166,8 @@ The same line can be set up in [!cursor]. The subagents go under `.cursor/agents
 ## Sources
 
 1. [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) *(article)* — Erik Schluntz and Barry Zhang, December 19, 2024. The difference between a workflow and an agent, and the five basic patterns.
-2. [Claude Code: Subagents](https://code.claude.com/docs/en/sub-agents) *(doc)* — The subagent file, the `tools` field, chaining subagents and messaging named subagents with `SendMessage`.
+2. [Claude Code: Subagents](https://code.claude.com/docs/en/sub-agents) *(doc)* — The subagent file, the `tools` field, chaining subagents and named subagents launching as team members while agent teams are enabled.
 3. [Anthropic: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) *(article)* — June 13, 2025. Lead and worker agents, describing a task, token cost and the work it does not suit.
 4. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — An independent reviewer, and limiting the reviewer to findings that affect correctness.
 5. [Claude Code: Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams) *(doc)* — Turning agent teams on, how it differs from subagents, use cases and limitations.
-6. [Cursor: Subagents](https://cursor.com/docs/subagents) *(doc)* — Subagent files in Cursor and `.claude/agents/` support.
+6. [Grok Build (Cursor): Subagents](https://docs.grok.com/build/agents-window/subagents) *(doc)* — Subagent files in Cursor and `.claude/agents/` support.

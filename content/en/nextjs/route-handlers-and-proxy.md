@@ -1,7 +1,7 @@
 ---
 title: "Route Handlers and the proxy"
 description: "API endpoints, webhooks, proxy.ts and which one to use when."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/route-handlers-and-proxy"
 quiz:
   - question: "You need an address that the CMS calls when content changes. Which is the right tool?"

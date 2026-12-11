@@ -1,7 +1,7 @@
 ---
 title: "Folder structure and naming"
 description: "A feature-based structure, file naming and import rules."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/folder-structure"
 quiz:
   - question: "This import works on macOS but fails with \"Module not found\" in CI. Why?"
@@ -146,7 +146,7 @@ import { Button } from '@/components/ui/button'
 ```
 
 - **[!nextjs]:** `create-next-app` sets up the `@/*` alias by default.[^14]
-- **[!tanstack-start]:** an alias does not come by default. The example in the documentation uses `~/*`. In Vite 8 and later there is built-in support that reads the tsconfig paths (off by default), and for Vite 7 and earlier the `vite-tsconfig-paths` plugin is needed.[^15]
+- **[!tanstack-start]:** an alias does not come by default. The example in the documentation uses `~/*`. Vite's built-in support for reading the tsconfig paths is off by default and is turned on with `resolve.tsconfigPaths: true`.[^15]
 - **To enforce it:** give ESLint's built-in `no-restricted-imports` rule `{ patterns: [{ regex: "^\\.\\./" }] }`. Only the imports starting with `../` are forbidden, and sibling (`./b`) and subfolder (`./lib/a`) imports stay free.[^16] The `import/no-relative-parent-imports` rule is not suitable for this job: because it looks at the resolved file path, it counts imports written with `@/` as errors too. In a trial the `@/components/ui/button` import failed for that reason.
 
 ### 2. no imports between features
@@ -221,7 +221,7 @@ The measurements are clear in large projects. [Marvin Hagemeister](https://marvi
 12. [Sandi Metz: All the Little Things (RailsConf 2014)](https://youtu.be/8bZh5LMaSmE) *(video)* — The talk the claim that duplication is cheaper than the wrong abstraction comes from.
 13. [Dan Abramov: The Wet Codebase (Deconstruct)](https://www.deconstructconf.com/2019/dan-abramov-the-wet-codebase) *(video)* — The cost of early abstraction, and inlining a bad abstraction. The conference page lists it under 2019; the event date on the page is April 2020.
 14. [Next.js: Installation](https://nextjs.org/docs/app/getting-started/installation) *(doc)* — The `@/*` alias, an absolute import example and `AGENTS.md`.
-15. [TanStack Start: Path Aliases](https://tanstack.com/start/latest/docs/framework/react/guide/path-aliases) *(doc)* — An alias not coming by default in Start, and the setup per Vite version.
+15. [TanStack Start: Path Aliases](https://tanstack.com/start/latest/docs/framework/react/guide/path-aliases) *(doc)* — An alias not coming by default in Start, and the setup with Vite's `resolve.tsconfigPaths`.
 16. [ESLint: no-restricted-imports](https://eslint.org/docs/latest/rules/no-restricted-imports) *(doc)* — Restricting import paths with `regex` inside `patterns`.
 17. [Feature-Sliced Design: Public API](https://feature-sliced.design/docs/reference/public-api) *(doc)* — The index file as a public API, the `export *` problem and the costs of index files.
 18. [Marvin Hagemeister: The barrel file debacle](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-7/) *(article)* — The effect of barrel files on tool performance. October 8, 2023.

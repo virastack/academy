@@ -1,7 +1,7 @@
 ---
 title: "Bağımlı ve paralel sorgular"
 description: "useQueries, enabled ve skipToken, istek şelalesi ve hover'da prefetch."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/dependent-and-parallel-queries"
 quiz:
   - question: "`user` henüz gelmedi. Yükleme göstergesi için hangi bayrak doğru?"

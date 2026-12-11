@@ -1,7 +1,7 @@
 ---
 title: "Queries"
 description: "getBy, queryBy, findBy and query priority."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/queries"
 quiz:
   - question: "When the message is not on screen, what does this line do?"

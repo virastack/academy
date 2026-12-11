@@ -1,7 +1,7 @@
 ---
 title: "Page Object"
 description: "Locator'ları ve akışları sayfa nesnelerinde toplamak."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/page-objects"
 quiz:
   - question: "Bu Page Object metodunun sorunu nedir?"

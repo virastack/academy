@@ -1,7 +1,7 @@
 ---
 title: "Setup and tooling"
 description: "A framework or Vite, Strict Mode, lint rules and writing React with AI."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/setup-and-tooling"
 quiz:
   - question: "In development you see an Effect run twice. What is the right approach?"
@@ -194,7 +194,7 @@ Three things help:
 3. [React: Creating a React App](https://react.dev/learn/creating-a-react-app) *(doc)* — The Next.js, React Router and Expo recommendation; frameworks also being publishable without a server.
 4. [React: Build a React App from Scratch](https://react.dev/learn/build-a-react-app-from-scratch) *(doc)* — Setting up with Vite, Parcel and Rsbuild; the cost of writing your own framework.
 5. [React Blog: Sunsetting Create React App](https://react.dev/blog/2025/02/14/sunsetting-create-react-app) *(doc)* — February 14, 2025. CRA being retired for new projects, and the migration routes.
-6. [Vite: create-vite templates](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) *(repo)* — The `react-ts` template; the Oxlint setup and why React Compiler is off by default. Checked against create-vite 9.3.
+6. [Vite: create-vite templates](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) *(repo)* — The `react-ts` template; the Oxlint setup and why React Compiler is off by default. Checked against create-vite 9.4.
 7. [React: StrictMode](https://react.dev/reference/react/StrictMode) *(doc)* — Double rendering in development, and Effects and ref callbacks being run again.
 8. [Oxc: Configuring Oxlint](https://oxc.rs/docs/guide/usage/linter/config.html) *(doc)* — The `correctness` category being on by default, and the `plugins` field.
 9. [React: eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks) *(doc)* — The recommended rules and the compiler-backed lints.

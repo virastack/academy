@@ -1,7 +1,7 @@
 ---
 title: "OAuth ve OIDC akışları"
 description: "Authorization code ve PKCE, access ve ID token; \"Google ile giriş\" nasıl çalışır."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/oauth-and-oidc"
 quiz:
   - question: "PKCE kullanan bir akışta authorization code'u yolda yakalayan saldırgan onu neden token'a çeviremez?"

@@ -1,7 +1,7 @@
 ---
 title: "Suspense ve hata sınırları"
 description: "Yükleme durumu, use ile Promise okuma ve hata sınırı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/suspense-and-error-boundaries"
 quiz:
   - question: "Bu component'te ne olur?"

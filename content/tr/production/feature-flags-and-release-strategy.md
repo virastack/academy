@@ -1,7 +1,7 @@
 ---
 title: "Feature flag ve yayın stratejisi"
 description: "Flags SDK, yüzdeli açılış, canary ve blue-green."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/feature-flags-and-release-strategy"
 quiz:
   - question: "Kullanıcıların %10'una özelliği bu satırla açmanın sorunu nedir?"
@@ -208,7 +208,7 @@ webServer: {
 },
 ```
 
-Flags SDK test başına değer vermek için şifreli bir override cookie'si de destekler. Bunun için `FLAGS_SECRET` gerekir; aynı secret Vercel Toolbar'ın Flags Explorer'ı ile kendi oturumunuzda flag değiştirmeye de yarar.[^8]
+Flags SDK test başına değer vermek için şifreli bir override cookie'si de destekler. Bunun için `FLAGS_SECRET` gerekir; aynı secret Vercel Toolbar'ın Flags Explorer'ı ile kendi oturumunuzda flag değiştirmeye de yarar. `flags` 4.5.0'dan beri Vercel'de Flags Explorer bu secret olmadan da çalışır; testlerde de secret yerine Vercel'in imzaladığı override'lar kullanılabilir.[^8]
 
 ## Kendin dene
 

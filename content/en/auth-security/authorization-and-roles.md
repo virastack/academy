@@ -1,7 +1,7 @@
 ---
 title: "Authorisation and roles"
 description: "Checking roles and permissions, and protecting pages, APIs and Server Actions."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/authorization-and-roles"
 quiz:
   - question: "With this setting, what happens if `\"role\": \"admin\"` is added to a sign-up request?"

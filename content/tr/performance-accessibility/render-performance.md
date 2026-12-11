@@ -1,7 +1,7 @@
 ---
 title: "React'te render performansı"
 description: "Gereksiz render ve pahalı güncellemeler."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/render-performance"
 quiz:
   - question: "`Footer` `memo` ile sarılı değil. Kullanıcı input'a yazınca `Footer` yeniden render olur mu?"

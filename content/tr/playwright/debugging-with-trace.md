@@ -1,7 +1,7 @@
 ---
 title: "Trace ile hata ayıklama"
 description: "UI Mode, Inspector, trace ve kırılgan testler."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/debugging-with-trace"
 quiz:
   - question: "Yerelde düşen bir test için trace neden yok?"
@@ -28,7 +28,7 @@ quiz:
   - question: "Trace viewer'daki snapshot'lar nedir?"
     options:
       - "Testin video kaydı"
-      - "DOM kopyaları; geliştirici araçlarıyla incelenip locator denenebilir"
+      - "Eylemin öncesi, anı ve sonrasının tam DOM kopyaları"
       - "Sayfanın PNG ekran görüntüleri"
       - "Yalnızca ağ isteklerinin kaydı"
     answer: 1
@@ -129,7 +129,7 @@ npx playwright show-trace test-results/orders-filters-by-status-chromium/trace.z
 | Console | Tarayıcı ve test konsolu |
 | Network | Tüm istekler, durum kodu ve yanıt gövdesi |
 
-Snapshot'lar ekran görüntüsü değil, DOM kopyasıdır. Geliştirici araçlarıyla inceleyebilir, locator deneyebilirsiniz.[^5]
+Snapshot'lar ekran görüntüsü değil, her eylemin öncesi, anı ve sonrası için alınan tam DOM kopyalarıdır.[^5]
 
 Playwright 1.63 ile trace'e aria snapshot ve ekran görüntüsü de eklenebilir. "Display Aria" modu ekran görüntüsünü ve erişilebilirlik ağacını yan yana gösterir:[^6]
 

@@ -1,7 +1,7 @@
 ---
 title: "Korumalı yönetim paneli"
 description: "Giriş, rol kontrolü ve güvenlik başlıklarıyla küçük bir panel."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/project"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Kurulum ve devtools"
 description: "QueryClient, şaşırtan varsayılanlar, Devtools ve ESLint eklentisi."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/setup-and-devtools"
 quiz:
   - question: "Bu kodun sorunu nedir?"

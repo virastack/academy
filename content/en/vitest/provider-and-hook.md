@@ -1,7 +1,7 @@
 ---
 title: "Provider and hook"
 description: "The cart Provider, renderWithProviders and renderHook."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/provider-and-hook"
 quiz:
   - question: "What does `CartProvider`'s `initialItems` prop give you in tests?"

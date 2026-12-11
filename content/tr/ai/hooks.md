@@ -1,7 +1,7 @@
 ---
 title: "Hooks ve izin modları"
 description: "Agent'ı kurala bağlama: format, lint ve test kapısı, tehlikeli işlemleri engelleme ve izin modları."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/hooks"
 quiz:
   - question: "Bu `PreToolUse` script'inde işlemi engelleyip stderr mesajını agent'a iletmek için `?` yerine hangi çıkış kodu yazılır?"
@@ -185,13 +185,13 @@ Kural dosyanızdaki bir satıra agent sürekli uymuyorsa ve satır gerçekten ş
 ## Detaylı öğrenmek için
 
 - **Resmi doküman:** [!claudeCode] "Automate actions with hooks"; tüm olaylar, matcher'lar, prompt tabanlı hook'lar ve sık hatalar.[^2]
-- **Resmi doküman:** [!cursor] "Hooks"; olay listesi, `permission` çıktısı ve takım hook'ları.[^3]
+- **Resmi doküman:** [!cursor] "Agents Window hooks"; olay listesi, `permission` çıktısı ve takım hook'ları.[^3]
 - **Resmi doküman:** [!claudeCode] "Permission modes"; her modun ayrıntısı ve auto modun nasıl karar verdiği.[^4]
 
 ## Kaynaklar
 
 1. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Kural dosyası tavsiyedir, hook kesindir; Stop hook, izin kuralı sınırları, auto modun yeri ve zorunlu kuralları az tutmak.
 2. [Claude Code: Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) *(doc)* — Olaylar, stdin JSON, çıkış kodu 2, Prettier ve dosya koruma örnekleri, Stop hook sınırı.
-3. [Cursor: Hooks](https://cursor.com/docs/agent/hooks) *(doc)* — `.cursor/hooks.json`, olay listesi ve çıkış kodlarının anlamı.
+3. [Grok Build (Cursor): Agents Window hooks](https://docs.grok.com/build/agents-window/hooks) *(doc)* — `.cursor/hooks.json`, olay listesi ve çıkış kodlarının anlamı.
 4. [Claude Code: Permission modes](https://code.claude.com/docs/en/permission-modes) *(doc)* — Manual, acceptEdits, plan, auto, dontAsk ve bypassPermissions modları.
 5. [Claude Code: Configure permissions](https://code.claude.com/docs/en/permissions) *(doc)* — `allow`, `ask` ve `deny` kurallarının yazımı, önceliği, sınırları ve sandbox ilişkisi.

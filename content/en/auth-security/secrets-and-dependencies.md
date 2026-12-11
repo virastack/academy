@@ -1,7 +1,7 @@
 ---
 title: "Secret and dependency security"
 description: "Keeping keys away from the client, .env and npm supply chain attacks."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/secrets-and-dependencies"
 quiz:
   - question: "An API key was committed to a public repository. What order does OWASP recommend?"
@@ -85,7 +85,7 @@ The lockfile pins which version is installed. In CI, use `npm ci` instead of `np
 
 ### Approve the install scripts
 
-Attacks such as Shai-Hulud run their code in a `postinstall` script. [!npm] npm 12 no longer runs the dependencies' install scripts by default; [!pnpm] pnpm has done that since v10.[^7][^8]
+Attacks such as Shai-Hulud run their code in a `postinstall` script. [!npm] npm 12 no longer runs the dependencies' install scripts by default; [!pnpm] pnpm has done that since v10.[^7][^8][^9]
 
 ```command
 npm install esbuild
@@ -115,7 +115,7 @@ Since npm 11.10 this setting leaves the versions published in the last 7 days ou
 
 ### Leave the updates to a bot
 
-Dependabot or Renovate opens the updates as pull requests. No version enters the main branch before the tests pass. Dependabot's `cooldown` setting also holds new versions back for a few days; security updates are not caught by that wait.[^9]
+Dependabot or Renovate opens the updates as pull requests. No version enters the main branch before the tests pass. Dependabot's `cooldown` setting also holds new versions back for a few days; security updates are not caught by that wait.[^10]
 
 ```yaml
 # .github/dependabot.yml
@@ -155,10 +155,11 @@ updates:
 
 1. [Next.js: How to think about data security](https://nextjs.org/docs/app/guides/data-security) *(doc)* — Returning DTOs, `server-only`, `NEXT_PUBLIC_` variables going to the client, and the taint APIs.
 2. [OWASP: Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) *(doc)* — The revoke, rotate and delete order on a leak, and the consequences of rewriting the git history.
-3. [GitHub Docs: About push protection](https://docs.github.com/en/code-security/concepts/secret-security/about-push-protection) *(doc)* — Blocking a key during a push, and the defaults at the user and repository level.
+3. [GitHub Docs: Push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) *(doc)* — Blocking a key during a push, and the defaults at the user and repository level.
 4. [Liran Tal](https://lirantal.com/): [Security Controls in the JavaScript Supply Chain](https://gitnation.com/contents/security-controls-in-the-javascript-supply-chain) *(video)* — JSNation 2022. The trust placed in dependencies, code hidden in a lockfile, the install scripts and delaying updates.
 5. [CISA: Widespread Supply Chain Compromise Impacting npm Ecosystem](https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem) *(doc)* — September 23, 2025. Shai-Hulud taking over more than 500 packages, the keys it collected, how it spread, and the recommendations.
 6. [OWASP: NPM Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html) *(doc)* — `npm ci`, the install scripts, vulnerability scanning, typosquatting, slopsquatting and trusted publishing.
 7. [npm CLI: Changelog](https://github.com/npm/cli/blob/latest/CHANGELOG.md) *(repo)* — `min-release-age` in 11.10.0, install scripts blocked by default in 12.0.0, and `npm install-scripts approve`.
 8. [pnpm: Settings](https://pnpm.io/settings) *(doc)* — `minimumReleaseAge` and the settings for allowing install scripts.
-9. [GitHub Docs: Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference) *(doc)* — The `cooldown` setting, and security updates not being caught by that wait.
+9. [pnpm: v10.0.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v10.0.0) *(repo)* — January 7, 2025. Dependency install scripts no longer running by default.
+10. [GitHub Docs: Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) *(doc)* — The `cooldown` setting, and security updates not being caught by that wait.

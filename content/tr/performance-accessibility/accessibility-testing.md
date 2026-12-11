@@ -1,7 +1,7 @@
 ---
 title: "Erişilebilirlik testi"
 description: "Otomatik tarama ve ekran okuyucuyla elle kontrol."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/accessibility-testing"
 quiz:
   - question: "axe taraması hiçbir ihlal bulmadı. Hangisi doğru?"
@@ -81,7 +81,7 @@ Bilmeniz gereken iki sınır var. axe-core'un JSDOM desteği sınırlıdır ve `
 
 > [!TIP]
 >
-> `toHaveNoViolations()` gibi bir matcher isterseniz `vitest-axe`, jest-axe'in Vitest için çatallanmış (fork) halidir ve aynı API'yi kullanır.[^7] Ancak paketin son sürümü 2022'de yayımlandı; eklemeden önce bakım durumuna bakın.[^7]
+> `toHaveNoViolations()` gibi bir matcher isterseniz `vitest-axe`, jest-axe'in Vitest için çatallanmış (fork) halidir ve aynı API'yi kullanır.[^7] Ancak paketin son kararlı sürümü 2022'de yayımlandı; eklemeden önce bakım durumuna bakın.[^7]
 
 ## Playwright ile sayfa taraması
 
@@ -199,7 +199,7 @@ NVDA tuşu olarak kurulumda Caps Lock'u seçebilirsiniz.[^16]
 ## Kaynaklar
 
 1. [Deque: Automated Testing Study Identifies 57 Percent of Digital Accessibility Issues](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues) *(research)* — 2.000'den fazla denetime dayanan, sorun sayısına göre hesaplanmış otomatik test kapsamı.
-2. [GOV.UK Accessibility Blog: What we found when we tested tools on the world's least-accessible webpage](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-) *(research)* — 10 otomatik aracın 143 hatalı bir sayfada ne kadarını bulduğu.
+2. [GOV.UK Accessibility Blog: What we found when we tested tools on the world's least-accessible webpage](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/) *(research)* — 10 otomatik aracın 143 hatalı bir sayfada ne kadarını bulduğu.
 3. [Adrian Roselli: Comparing Manual and Free Automated WCAG Reviews](https://adrianroselli.com/2023/01/comparing-manual-and-free-automated-wcag-reviews.html) *(article)* — Aynı sayfada elle inceleme ile axe, ARC, WAVE ve Equal Access sonuçları.
 4. [WebAIM Million 2026](https://webaim.org/projects/million/) *(research)* — Bir milyon ana sayfadaki otomatik tespit edilen hatalar ve otomatik aracın sınırı.
 5. [dequelabs/axe-core](https://github.com/dequelabs/axe-core) *(repo)* — axe-core'un kapsadığı WCAG sürümleri, `axe.run` kullanımı ve JSDOM sınırları.
@@ -210,7 +210,7 @@ NVDA tuşu olarak kurulumda Caps Lock'u seçebilirsiniz.[^16]
 10. [Next.js: ESLint Plugin](https://nextjs.org/docs/app/api-reference/config/eslint) *(doc)* — `eslint-config-next` içeriği ve başka plugin'lerle çakışmayı önleme.
 11. [Chrome for Developers: Lighthouse accessibility score](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) *(doc)* — Erişilebilirlik skorunun ağırlıklı ortalamayla hesaplanması.
 12. [Manuel Matuzović: Building the most inaccessible site possible with a perfect Lighthouse score](https://www.matuzo.at/blog/building-the-most-inaccessible-site-possible-with-a-perfect-lighthouse-score/) *(article)* — 100 puan alan ama kullanılamayan bir sayfa ve kullanılan hileler.
-13. [W3C WAI: Easy Checks, A First Review of Web Accessibility](https://w3c.github.io/wai-website/test-evaluate/preliminary/) *(doc)* — Klavye erişimi ve görünür odak dahil araçsız ilk kontroller.
+13. [W3C WAI: Easy Checks, A First Review of Web Accessibility](https://www.w3.org/WAI/test-evaluate/preliminary/) *(doc)* — Klavye erişimi ve görünür odak dahil araçsız ilk kontroller.
 14. [Chrome for Developers: Accessibility features reference](https://developer.chrome.com/docs/devtools/accessibility/reference?hl=en) *(doc)* — Accessibility sekmesi, tam sayfa erişilebilirlik ağacı ve Source Order Viewer.
 15. [WebAIM: Using VoiceOver to Evaluate Web Accessibility](https://webaim.org/articles/voiceover/) *(article)* — VoiceOver'ı açma, VO tuşları, rotor ve temel gezinme kısayolları.
 16. [WebAIM: Using NVDA to Evaluate Web Accessibility](https://webaim.org/articles/nvda/) *(article)* — NVDA kurulumu, browse/focus modu ve temel kısayollar.

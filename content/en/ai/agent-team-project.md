@@ -1,7 +1,7 @@
 ---
 title: "A feature with an AI team"
 description: "Adding a cart coupon feature with a team of spec, frontend, test and review agents."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/agent-team-project"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Refactoring"
 description: "Davranışı koruyarak kodu küçük adımlarla iyileştirme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "principles/refactoring"
 quiz:
   - question: "Fowler'ın tanımına göre hangisi refactoring değildir?"

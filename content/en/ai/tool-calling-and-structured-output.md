@@ -1,7 +1,7 @@
 ---
 title: "Tool calling and structured output"
 description: "The model calling a function, structured output with a Zod schema, and user approval."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/tool-calling-and-structured-output"
 quiz:
   - question: "What happens in a route that uses tools if you do not set `stopWhen`?"
@@ -448,6 +448,11 @@ When you choose a model, you can compare tool-calling accuracy on the Berkeley F
 3. Throw an error from inside `execute` and look at what arrives in the `errorText` field in the Network tab. Then log the error and rethrow it with a generic message.
 4. Write an `Output.object` that extracts form fields from free text. Produce output that does not match the schema on purpose, catch the `NoObjectGeneratedError` and log `error.text`.
 
+## Going deeper
+
+- **Official docs:** AI SDK "Tool Calling"; the details of `tool()`, `stopWhen`, tool errors and `toolApproval`.[^1]
+- **Course:** [!anthropic] Claude Academy, "Tool use with the Messages API"; tool descriptions, strict tool use, parallel and streaming tool calls, and cutting cost with prompt caching. The examples use the Python SDK directly against the Claude Messages API, not the AI SDK.[^9]
+
 ## Sources
 
 1. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — `tool()`, `inputSchema`, `stopWhen`, error behaviour and `toolApproval`.
@@ -458,3 +463,4 @@ When you choose a model, you can compare tool-calling accuracy on the Berkeley F
 6. [Geng et al.: JSONSchemaBench](https://arxiv.org/abs/2501.10868) *(research)* — The coverage of constrained decoding frameworks and providers across 10,000 real JSON schemas.
 7. [Tam et al.: Let Me Speak Freely?](https://arxiv.org/abs/2408.02442) *(research)* — The effect of format constraints on LLM reasoning performance.
 8. [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) *(research)* — The leaderboard that measures tool-calling accuracy, V4.
+9. [Claude Academy: Tool use with the Messages API](https://academy.claude.com/courses/tool-use-with-the-messages-api) *(doc)* — 9 lessons, about 1.5 hours. Tool descriptions, strict tool use, parallel and streaming tool calls, prompt caching; examples use the Python SDK.

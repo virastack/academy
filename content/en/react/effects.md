@@ -1,7 +1,7 @@
 ---
 title: "Effects and when you don't need one"
 description: "Synchronising with an external system, cleanup, useEffectEvent and Effect-free solutions."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/effects"
 quiz:
   - question: "Where should the purchase request be sent?"

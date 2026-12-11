@@ -1,7 +1,7 @@
 ---
 title: "Setup and devtools"
 description: "The QueryClient, the defaults that surprise people, Devtools and the ESLint plugin."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/setup-and-devtools"
 quiz:
   - question: "What is wrong with this code?"

@@ -1,7 +1,7 @@
 ---
 title: "Product page"
 description: "A product detail page with Suspense, Context, Actions, Activity and ViewTransition."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/project"
 ---
 

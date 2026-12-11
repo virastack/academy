@@ -1,7 +1,7 @@
 ---
 title: "Actions and updates"
 description: "Actions as events, immer and resetting the store."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/actions-and-updates"
 quiz:
   - question: "Which approach does TkDodo recommend, and why?"

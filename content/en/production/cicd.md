@@ -1,7 +1,7 @@
 ---
 title: "CI/CD (GitHub Actions)"
 description: "A deploy pipeline with lint, test and Docker jobs, secrets and environments."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/cicd"
 quiz:
   - question: "What is the difference between continuous delivery and continuous deployment?"
@@ -30,7 +30,7 @@ quiz:
       - "Only use `@latest`"
       - "Leave out the version"
     answer: 1
-    explanation: "If the action owner's account is taken over and the tag moved to another commit, your workflow runs that code. Pin community actions to a SHA and keep them updated with Dependabot."
+    explanation: "If the action owner's account is taken over and the tag moved to another commit, your workflow runs that code. Pin community actions to a SHA, or to a commit with a lock file, and keep them updated with Dependabot."
 ---
 
 ## Three ideas
@@ -182,11 +182,11 @@ Where secrets leak from and how to protect them is in the [Secret and dependency
 
 > [!WARNING]
 >
-> Pull requests opened from a fork cannot reach the secrets by default, and their tokens are read-only.[^8] Do not use `pull_request_target` to get around that; that trigger can run the fork's code with your repository's privileges.
+> Pull requests opened from a fork cannot reach the secrets by default, and their tokens are read-only.[^8] Do not use `pull_request_target` to get around that; that trigger can run the fork's code with your repository's privileges. Since December 2, 2026, GitHub itself blocks this trigger in affected public repositories unless an event policy explicitly allows it.[^9]
 
 ## Environments and a protected deploy
 
-GitHub **environments** define deploy targets such as `preview` and `production`. Every environment gets its own secrets and protection rules. When a job is bound to an environment, it does not start running until the protection rules have passed, and it only sees the environment's secrets after it has started running.[^9] If you define "required reviewers" for `production`, for example, the deploy waits until a team member approves it. That is exactly the "release with one approval" step of continuous delivery.
+GitHub **environments** define deploy targets such as `preview` and `production`. Every environment gets its own secrets and protection rules. When a job is bound to an environment, it does not start running until the protection rules have passed, and it only sees the environment's secrets after it has started running.[^10] If you define "required reviewers" for `production`, for example, the deploy waits until a team member approves it. That is exactly the "release with one approval" step of continuous delivery.
 
 ```yaml
   deploy:
@@ -214,11 +214,11 @@ On platforms with a Git integration, such as [!vercel], this job is not needed: 
 
 ## Pinning the actions
 
-`actions/checkout@v7` is a tag, and tags can move. If the account of an action's owner is taken over and the tag is pointed at another commit, your workflow runs that code. This is why GitHub recommends pinning third-party actions to a full commit SHA.[^6] GitHub also offers workflow lock files *(`.github/workflows/actions.lock`)*, currently in preview, as a more thorough solution to this problem.[^10]
+`actions/checkout@v7` is a tag, and tags can move. If the account of an action's owner is taken over and the tag is pointed at another commit, your workflow runs that code. According to GitHub's security guide, the strongest protection is a workflow lock file *(`.github/workflows/actions.lock`)*, generally available since October 28, 2026: it records the commit that will run for every action, transitive dependencies included, while the workflow keeps readable tags. For repositories that cannot adopt a lock file, the advice is to pin third-party actions to a full commit SHA.[^6][^11][^12]
 
 > [!TIP]
 >
-> Using a tag for GitHub's own actions *(`actions/*`)* is common. For community actions, pin to the SHA and keep them current with Dependabot.
+> Using a tag for GitHub's own actions *(`actions/*`)* is common. For community actions, pin with a lock file or a SHA and keep them current with Dependabot.
 
 ## Try it yourself
 
@@ -240,8 +240,10 @@ On platforms with a Git integration, such as [!vercel], this job is not needed: 
 3. [Martin Fowler](https://martinfowler.com/): [Deployment Pipeline](https://martinfowler.com/bliki/DeploymentPipeline.html) *(article)* — May 30, 2013. Splitting the build into stages, from the fast to the slow.
 4. [Next.js: CI Build Caching](https://nextjs.org/docs/app/guides/ci-build-caching) *(doc)* — Preserving `.next/cache` in CI, with a GitHub Actions example.
 5. [GitHub: Control the concurrency of workflows and jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency) *(doc)* — The `concurrency` groups and `cancel-in-progress`.
-6. [GitHub: Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) *(doc)* — Least privilege, the `GITHUB_TOKEN` permissions, and pinning actions to a commit SHA.
+6. [GitHub: Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) *(doc)* — Least privilege, the `GITHUB_TOKEN` permissions, the lock file as the strongest protection, and pinning actions to a commit SHA.
 7. [GitHub: Secrets](https://docs.github.com/en/actions/concepts/security/secrets) *(doc)* — Storing secrets, using them in a workflow, and the automatic masking.
 8. [GitHub: Compromised runners](https://docs.github.com/en/actions/concepts/security/compromised-runners) *(doc)* — The read-only privileges of pull requests from a fork, and their access to secrets.
-9. [GitHub: Deployment environments](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) *(doc)* — The environments, the protection rules and the environment secrets.
-10. [GitHub: Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles) *(doc)* — Pinning actions to a commit with a lock file *(preview)*.
+9. [GitHub Changelog: pull_request_target enforcement begins December 2](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) *(doc)* — December 2, 2026. `pull_request_target` being blocked by default in affected public repositories from December 2, 2026.
+10. [GitHub: Deployment environments](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) *(doc)* — The environments, the protection rules and the environment secrets.
+11. [GitHub: Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles) *(doc)* — Pinning actions to a commit with a lock file.
+12. [GitHub Changelog: GitHub Actions workflow lockfiles are generally available](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/) *(doc)* — October 28, 2026. Lock files becoming generally available and the `gh actions-lock` extension.

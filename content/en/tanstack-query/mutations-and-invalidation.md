@@ -1,7 +1,7 @@
 ---
 title: "Mutations and invalidation"
 description: "useMutation, invalidation, updating from the response and where the callbacks belong."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/mutations-and-invalidation"
 quiz:
   - question: "What happens with this `onSuccess`?"

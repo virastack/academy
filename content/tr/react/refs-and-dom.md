@@ -1,7 +1,7 @@
 ---
 title: "Ref ve DOM"
 description: "DOM erişimi, ref prop'u, ref callback cleanup ve Fragment ref'leri."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/refs-and-dom"
 quiz:
   - question: "Butona üç kez basılıyor. Ne olur?"

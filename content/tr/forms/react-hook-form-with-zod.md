@@ -1,7 +1,7 @@
 ---
 title: "React Hook Form ile Zod"
 description: "Resolver, input ve output tipleri, alanlar arası kural."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/react-hook-form-with-zod"
 quiz:
   - question: "Şemada `nickname` için kural yoksa alan boş gönderildiğinde ne olur?"

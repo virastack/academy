@@ -1,7 +1,7 @@
 ---
 title: "Loglama"
 description: "Yapılandırılmış log, ne loglanır, ne loglanmaz."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/logging"
 quiz:
   - question: "Twelve-Factor ilkelerine göre bir uygulama loglarını nereye yazmalı?"

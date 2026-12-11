@@ -1,7 +1,7 @@
 ---
 title: "Cache ve render modeli"
 description: "Cache Components, use cache, cacheLife, cacheTag ve statik kabuk."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/caching-and-rendering"
 quiz:
   - question: "Bu kodun sorunu ve çözümü nedir?"
@@ -152,20 +152,20 @@ Doküman etiket tabanlı yenilemeyi tercih etmeyi önerir; daha nokta atışıd�
 | `"use cache"` çalışma zamanı kaydı | Sunucu örneğinin belleğinde. Serverless'ta istekler arası kalmayabilir |
 | Tarayıcı | Navigasyonda gelen sonuç `stale` süresi boyunca tekrar istenmez |
 
-Sunucular arası paylaşılan, kalıcı bir cache gerekiyorsa `"use cache: remote"` var. Her istek bir ağ gidiş-dönüşü demek, bu yüzden yalnızca isabet oranı yüksekse kazandırır.[^2] Hiçbir cache yeni bir deploy'a taşınmaz; anahtar build kimliğini içerir.[^5]
+Sunucular arası paylaşılan, kalıcı bir cache gerekiyorsa `"use cache: remote"` var. Her istek bir ağ gidiş-dönüşü demek, bu yüzden yalnızca isabet oranı yüksekse kazandırır.[^2] Bellekteki kayıtlar her deploy'da kaybolur. 16.5'ten beri Turbopack ile yapılan production build'lerde, kayıtları kalıcı bir cache handler saklıyorsa `"use cache: remote"` kayıtları yeni deploy'da da kullanılır; yeter ki fonksiyonun kodu, bağımlılıkları, Next.js sürümü ve okuduğu ortam değişkenleri değişmemiş olsun.[^2][^5][^8]
 
 ## Kendin dene
 
-- `getProduct`'tan `"use cache"`'i silin ve `next dev`'deki uyarıyı okuyun. Önerilen iki çözümü tek tek deneyin.
+- `getProduct`'tan `"use cache"`'i silin ve `next dev`'deki uyarıyı okuyun. Önerilen çözümleri tek tek deneyin.
 - `next build` çıktısında sayfaların yanındaki `○`, `◐` ve `ƒ` işaretlerini karşılaştırın.
 - `"use cache"` içinde `cookies()` çağırın. Hata mesajı ne diyor?
 - `cacheLife("seconds")` verin ve build çıktısındaki değişikliğe bakın.
 
 ## Detaylı öğrenmek için
 
-- **Yazı:** [Aurora Scharff](https://aurorascharff.no/), "Cache Components in Next.js"; tek bir mağaza sayfası üzerinden ilk cache'ten etiketle yenilemeye kadar modeli adım adım anlatır.[^8]
-- **Video:** Aurora Scharff'ın Next.js Conf 2025 konuşması "Composition, Caching, and Architecture in Modern Next.js".[^9]
-- **Video:** Next.js ekibinin "Why Partial Prerendering and how it works" anlatımı *(10 dk)*.[^10]
+- **Yazı:** [Aurora Scharff](https://aurorascharff.no/), "Cache Components in Next.js"; tek bir mağaza sayfası üzerinden ilk cache'ten etiketle yenilemeye kadar modeli adım adım anlatır.[^9]
+- **Video:** Aurora Scharff'ın Next.js Conf 2025 konuşması "Composition, Caching, and Architecture in Modern Next.js".[^10]
+- **Video:** Next.js ekibinin "Why Partial Prerendering and how it works" anlatımı *(10 dk)*.[^11]
 - **Resmi doküman:** "Migrating to Cache Components" rehberi; `dynamic`, `revalidate`, `unstable_cache` gibi eski ayarların karşılıkları.[^4]
 
 ## Kaynaklar
@@ -177,6 +177,7 @@ Sunucular arası paylaşılan, kalıcı bir cache gerekiyorsa `"use cache: remot
 5. [Next.js: use cache](https://nextjs.org/docs/app/api-reference/directives/use-cache) *(doc)* — Cache anahtarı, serileştirme, runtime API kısıtı, `children` ile composition ve deploy'lar arası davranış.
 6. [Next.js: cacheLife](https://nextjs.org/docs/app/api-reference/functions/cacheLife) *(doc)* — Profiller, `stale`/`revalidate`/`expire` ve kısa ömürlü cache'in prerender davranışı.
 7. [Next.js: Revalidating](https://nextjs.org/docs/app/getting-started/revalidating) *(doc)* — `cacheTag`, `updateTag`, `revalidateTag`, `revalidatePath` ve neyin cache'leneceği.
-8. [Aurora Scharff](https://aurorascharff.no/): [Cache Components in Next.js](https://certificates.dev/blog/cache-components-in-nextjs) *(article)* — 9 Temmuz 2026, certificates.dev. `use cache`, `cacheLife`, `cacheTag` ve isteğe bağlı yenileme.
-9. [Aurora Scharff](https://aurorascharff.no/): [Composition, Caching, and Architecture in Modern Next.js](https://nextjs.org/conf/session/modern-nextjs-development-composition-caching-and-architecture) *(video)* — Next.js Conf 2025 oturumu.
-10. [Next.js: Why Partial Prerendering and how it works](https://www.youtube.com/watch?v=MTcPrTIBkpA) *(video)* — Next.js dokümanında önerilen 10 dakikalık PPR anlatımı.
+8. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — 2 Aralık 2026. `"use cache: remote"` kayıtlarının deploy'lar arasında yeniden kullanılması.
+9. [Aurora Scharff](https://aurorascharff.no/): [Cache Components in Next.js](https://certificates.dev/blog/cache-components-in-nextjs) *(article)* — 9 Temmuz 2026, certificates.dev. `use cache`, `cacheLife`, `cacheTag` ve isteğe bağlı yenileme.
+10. [Aurora Scharff](https://aurorascharff.no/): [Composition, Caching, and Architecture in Modern Next.js](https://nextjs.org/conf/session/modern-nextjs-development-composition-caching-and-architecture) *(video)* — Next.js Conf 2025 oturumu.
+11. [Next.js: Why Partial Prerendering and how it works](https://www.youtube.com/watch?v=MTcPrTIBkpA) *(video)* — Next.js dokümanında önerilen 10 dakikalık PPR anlatımı.

@@ -1,7 +1,7 @@
 ---
 title: "Restructuring a project"
 description: "Moving a messy e-commerce project to a feature-based structure."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/restructure-project"
 ---
 

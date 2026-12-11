@@ -1,7 +1,7 @@
 ---
 title: "Navigation and prefetching"
 description: "Partial Prefetching, instant navigation, preserved state and useLinkStatus."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/navigation-and-prefetching"
 quiz:
   - question: "With Partial Prefetching on, which one counts as URL data and should be read inside `<Suspense>`?"

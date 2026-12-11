@@ -1,7 +1,7 @@
 ---
 title: "XSS and CSP"
 description: "dangerouslySetInnerHTML, unsafe URLs and Content Security Policy."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/xss-and-csp"
 quiz:
   - question: "Why does this component fail on the server?"
@@ -217,7 +217,7 @@ Putting a CSP straight into production can break an analytics script or a third-
 4. [Philippe De Ryck](https://pragmaticwebsecurity.com/about): [Securing SPAs with Trusted Types](https://auth0.com/blog/securing-spa-with-trusted-types/) *(article)* — June 15, 2021. React not cleaning the content, DOMPurify and the Trusted Types policies.
 5. [DOMPurify](https://github.com/cure53/DOMPurify) *(repo)* — The usage, the DOM requirement on the server and the warning about keeping jsdom current.
 6. [isomorphic-dompurify](https://github.com/kkomelin/isomorphic-dompurify) *(repo)* — Using DOMPurify the same way on the server and the client; the Next.js example.
-7. [Google: CSP Is Dead, Long Live CSP!](https://research.google.com/pubs/pub45542.html) *(research)* — Weichselbaum, Spagnuolo, Lekies and Janc, ACM CCS 2016. 94.72% of 26,011 policies being bypassable, and the nonce-based approach.
+7. [Google: CSP Is Dead, Long Live CSP!](https://research.google/pubs/csp-is-dead-long-live-csp-on-the-insecurity-of-whitelists-and-the-future-of-content-security-policy/) *(research)* — Weichselbaum, Spagnuolo, Lekies and Janc, ACM CCS 2016. 94.72% of 26,011 policies being bypassable, and the nonce-based approach.
 8. [Lukas Weichselbaum](https://research.google/people/lukasweichselbaum/): [Mitigate cross-site scripting (XSS) with a strict CSP](https://web.dev/articles/strict-csp) *(article)* — Last updated September 13, 2024. The nonce, `'strict-dynamic'`, `object-src` and `base-uri`, and the migration with Report-Only.
 9. [Next.js: Content Security Policy](https://nextjs.org/docs/app/guides/content-security-policy) *(doc)* — The nonce with `proxy.ts`, the automatic nonce insertion, dynamic rendering being required, and `'unsafe-eval'` in development.
 10. [MDN: Content-Security-Policy: require-trusted-types-for directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) *(doc)* — The assignments the directive blocks, and browser support.

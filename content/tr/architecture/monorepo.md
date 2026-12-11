@@ -1,7 +1,7 @@
 ---
 title: "Monorepo"
 description: "pnpm workspace ve Turborepo ile paylaşılan paketler ve ortak UI kütüphanesi."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/monorepo"
 quiz:
   - question: "`workspace:*` protokolü ne sağlar?"
@@ -51,7 +51,7 @@ Monorepo, birden fazla uygulama ve paketin tek bir repoda durmasıdır. Ortak UI
 
 Geçişin zor kısmı çoğu zaman teknik değil, organizasyonel: ekiplerin aynı repoda çalışmayı kabul etmesi gerekiyor.[^1]
 
-En uç örnek Google: on binlerce geliştirici için tek bir ortak kaynak gerçeği olarak devasa bir tek repo kullanıyor. Communications of the ACM'deki makale, bu modelin avantajlarını ve ödünleşimlerini, onu mümkün kılan sistemler ve iş akışlarıyla birlikte anlatıyor.[^3] Ödünleşimin frontend'deki karşılığı boyut: kod büyüdükçe build, test ve sürüm kontrolü yavaşlar, editör ağırlaşır.[^4] Bu rehberin ölçüsü kabaca şu: üç veya daha fazla deploy edilebilir uygulama, birkaç paylaşılan paket ve kod tabanında çalışan birden fazla ekip varsa monorepo mantıklı. Tek uygulama ve yaklaşık 10 kişiden küçük ekipler için erken. [Fireship](https://fireship.io)'in deyimiyle monorepo "blogunuz için abartı olabilir".[^4]
+En uç örnek Google: on binlerce geliştirici için tek bir ortak kaynak gerçeği olarak devasa bir tek repo kullanıyor. Communications of the ACM'deki makale, bu modelin avantajlarını ve ödünleşimlerini, onu mümkün kılan sistemler ve iş akışlarıyla birlikte anlatıyor.[^3] Ödünleşimin frontend'deki karşılığı boyut: kod büyüdükçe build, test ve sürüm kontrolü yavaşlar, editör ağırlaşır.[^4] Bu rehberin ölçüsü kabaca şu: üç veya daha fazla deploy edilebilir uygulama, birkaç paylaşılan paket ve kod tabanında çalışan birden fazla ekip varsa monorepo mantıklı. Tek uygulama ve yaklaşık 10 kişiden küçük ekipler için erken. [Fireship](https://fireship.dev)'in deyimiyle monorepo "blogunuz için abartı olabilir".[^4]
 
 Takımların bağımsız yayın döngüsü istediği durumlar için [Micro Frontend](/academy/architecture/micro-frontend) rehberine bakın.
 

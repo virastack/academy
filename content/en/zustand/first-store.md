@@ -1,7 +1,7 @@
 ---
 title: "Your first store"
 description: "create, set, get, and reaching the store from outside React."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/first-store"
 quiz:
   - question: "After `setSort(\"price\")`, what is `filters`?"

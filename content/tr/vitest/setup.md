@@ -1,7 +1,7 @@
 ---
 title: "Kurulum"
 description: "Vitest, jsdom ve React Testing Library kurulumu."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/setup"
 quiz:
   - question: "Testi çalıştırınca bu hatayı alıyorsunuz. Sebebi nedir?"
@@ -38,11 +38,11 @@ quiz:
 
 ## Gereksinimler
 
-- Node.js 22.12 veya üstü.
+- Node.js 22.22.2, 24.15 veya 26 ve üstü.
 - Vite 6.4 veya üstü.
 - React 18 veya 19.
 
-Bu gereksinimler Vitest 5 içindir.[^1] Projeniz Vite ile oluşturulduysa ek bir ayar gerekmez.
+Vitest 5, Node.js 22.12 ve Vite 6.4 ister.[^1] Aralık 2026 itibarıyla jsdom 31 ise Node.js 22.22.2, 24.15 ya da 26 ve üstünü ister; en yüksek Node.js gereksinimi bu yüzden jsdom'dan gelir.[^2] Projeniz Vite ile oluşturulduysa ek bir ayar gerekmez.
 
 ## Paketleri kurun
 
@@ -61,7 +61,7 @@ npm install -D vitest jsdom @testing-library/react @testing-library/dom @testing
 
 > [!WARNING]
 >
-> `@testing-library/dom` paketini ayrıca kurun. React Testing Library bu paketi kendisi kurmaz.[^2]
+> `@testing-library/dom` paketini ayrıca kurun. React Testing Library bu paketi kendisi kurmaz.[^3]
 
 ## Vitest ayarı
 
@@ -83,9 +83,9 @@ export default defineConfig({
 
 | Ayar | Anlamı |
 | --- | --- |
-| `environment: "jsdom"` | Testler jsdom ortamında çalışır. Varsayılan ortam `node` olduğu için bu ayar olmadan `document` tanımsız olur.[^3] |
-| `globals: true` | `describe`, `test`, `expect` ve `vi` fonksiyonlarını import etmeden kullanırsınız.[^4] |
-| `setupFiles` | Her test dosyasından önce çalışan dosya.[^5] |
+| `environment: "jsdom"` | Testler jsdom ortamında çalışır. Varsayılan ortam `node` olduğu için bu ayar olmadan `document` tanımsız olur.[^4] |
+| `globals: true` | `describe`, `test`, `expect` ve `vi` fonksiyonlarını import etmeden kullanırsınız.[^5] |
+| `setupFiles` | Her test dosyasından önce çalışan dosya.[^6] |
 
 ## Setup dosyası
 
@@ -95,11 +95,11 @@ export default defineConfig({
 import "@testing-library/jest-dom/vitest";
 ```
 
-Bu satır `toBeInTheDocument` gibi matcher'ları Vitest'e ekler.[^6]
+Bu satır `toBeInTheDocument` gibi matcher'ları Vitest'e ekler.[^7]
 
 ## TypeScript tipleri
 
-`tsconfig.app.json` dosyasındaki `types` listesine iki paket ekleyin. Projenizde tek bir `tsconfig.json` varsa o dosyayı kullanın.[^4]
+`tsconfig.app.json` dosyasındaki `types` listesine iki paket ekleyin. Projenizde tek bir `tsconfig.json` varsa o dosyayı kullanın.[^5]
 
 ```json
 {
@@ -122,7 +122,7 @@ Bu satır `toBeInTheDocument` gibi matcher'ları Vitest'e ekler.[^6]
 
 | Komut | Davranış |
 | --- | --- |
-| `npm test` | Watch mode. Dosya değişince ilgili testler tekrar çalışır.[^7] |
+| `npm test` | Watch mode. Dosya değişince ilgili testler tekrar çalışır.[^8] |
 | `npm run test:run` | Testleri bir kez çalıştırır. CI ortamında bunu kullanın. |
 
 Vitest, rapor dosyalarını `.vitest` klasörüne yazar. Bu klasörü `.gitignore` dosyasına ekleyin:[^1]
@@ -197,7 +197,7 @@ Testi çalıştırın:
 npm run test:run
 ```
 
-Test geçerse kurulum tamamdır. Vitest, adında `.test.` veya `.spec.` geçen dosyaları çalıştırır.[^8] Test dosyasını, test ettiğiniz dosyanın yanına koyun.
+Test geçerse kurulum tamamdır. Vitest, adında `.test.` veya `.spec.` geçen dosyaları çalıştırır.[^9] Test dosyasını, test ettiğiniz dosyanın yanına koyun.
 
 <details>
 <summary>Sık kurulum hataları</summary>
@@ -212,8 +212,8 @@ Test geçerse kurulum tamamdır. Vitest, adında `.test.` veya `.spec.` geçen d
 <details>
 <summary>globals: false ve Next.js</summary>
 
-- `globals: false` kullanırsanız her test dosyasında `test`, `expect` ve `vi` fonksiyonlarını `vitest` paketinden import edin. React Testing Library'nin otomatik temizliği global `afterEach` fonksiyonuna bağlıdır. Bu durumda setup dosyasında `afterEach(() => cleanup())` çağırın.[^4]
-- Next.js projelerinde Vitest, Client Component ve senkron Server Component testleri için çalışır. `async` Server Component'ler için E2E test kullanın.[^9]
+- `globals: false` kullanırsanız her test dosyasında `test`, `expect` ve `vi` fonksiyonlarını `vitest` paketinden import edin. React Testing Library'nin otomatik temizliği global `afterEach` fonksiyonuna bağlıdır. Bu durumda setup dosyasında `afterEach(() => cleanup())` çağırın.[^5]
+- Next.js projelerinde Vitest, Client Component ve senkron Server Component testleri için çalışır. `async` Server Component'ler için E2E test kullanın.[^10]
 
 </details>
 
@@ -227,11 +227,12 @@ Test geçerse kurulum tamamdır. Vitest, adında `.test.` veya `.spec.` geçen d
 ## Kaynaklar
 
 1. [Vitest: Getting Started](https://vitest.dev/guide/) *(doc)* — Vite ve Node gereksinimleri, kurulum komutu ve `.vitest` klasörü.
-2. [React Testing Library: Introduction](https://testing-library.com/docs/react-testing-library/intro) *(doc)* — `@testing-library/react` kurulumu ve `@testing-library/dom` peer dependency'si.
-3. [Vitest: environment](https://vitest.dev/config/environment) *(doc)* — Varsayılan `node` ortamı ve jsdom'un ayrıca kurulması.
-4. [Vitest: globals](https://vitest.dev/config/globals) *(doc)* — `globals` ayarı, `vitest/globals` tipi ve React Testing Library'nin otomatik temizliği.
-5. [Vitest: setupFiles](https://vitest.dev/config/setupfiles) *(doc)* — Setup dosyalarının her test dosyasından önce çalışması.
-6. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — Vitest ile `@testing-library/jest-dom/vitest` import'u.
-7. [Vitest: Features](https://vitest.dev/guide/features) *(doc)* — Watch mode'da yalnızca ilgili testlerin yeniden çalışması.
-8. [Vitest: include](https://vitest.dev/config/include) *(doc)* — Varsayılan test dosyası deseni: `.test.` ve `.spec.`.
-9. [Next.js: Testing with Vitest](https://nextjs.org/docs/app/guides/testing/vitest) *(doc)* — `async` Server Component'lerin Vitest ile desteklenmemesi ve E2E önerisi.
+2. [jsdom: package.json](https://github.com/jsdom/jsdom/blob/main/package.json) *(repo)* — `engines` alanı: jsdom 31 için Node.js 22.22.2, 24.15 ya da 26 ve üstü.
+3. [React Testing Library: Introduction](https://testing-library.com/docs/react-testing-library/intro) *(doc)* — `@testing-library/react` kurulumu ve `@testing-library/dom` peer dependency'si.
+4. [Vitest: environment](https://vitest.dev/config/environment) *(doc)* — Varsayılan `node` ortamı ve jsdom'un ayrıca kurulması.
+5. [Vitest: globals](https://vitest.dev/config/globals) *(doc)* — `globals` ayarı, `vitest/globals` tipi ve React Testing Library'nin otomatik temizliği.
+6. [Vitest: setupFiles](https://vitest.dev/config/setupfiles) *(doc)* — Setup dosyalarının her test dosyasından önce çalışması.
+7. [jest-dom](https://github.com/testing-library/jest-dom) *(repo)* — Vitest ile `@testing-library/jest-dom/vitest` import'u.
+8. [Vitest: Features](https://vitest.dev/guide/features) *(doc)* — Watch mode'da yalnızca ilgili testlerin yeniden çalışması.
+9. [Vitest: include](https://vitest.dev/config/include) *(doc)* — Varsayılan test dosyası deseni: `.test.` ve `.spec.`.
+10. [Next.js: Testing with Vitest](https://nextjs.org/docs/app/guides/testing/vitest) *(doc)* — `async` Server Component'lerin Vitest ile desteklenmemesi ve E2E önerisi.

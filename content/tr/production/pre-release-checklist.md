@@ -1,7 +1,7 @@
 ---
 title: "Yayın öncesi kontrol listesi"
 description: "Canlıya çıkmadan önce bakılacaklar ve yayın günü planı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/pre-release-checklist"
 quiz:
   - question: "`Strict-Transport-Security` başlığı ne zaman eklenmelidir?"

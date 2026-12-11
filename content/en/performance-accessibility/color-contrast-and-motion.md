@@ -1,7 +1,7 @@
 ---
 title: "Colour, contrast and motion"
 description: "Readable colours, zooming and reduced motion."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/color-contrast-and-motion"
 quiz:
   - question: "The contrast ratio for normal-size text comes out at 4.499:1. Does it meet WCAG 1.4.3 (AA)?"

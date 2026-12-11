@@ -1,7 +1,7 @@
 ---
 title: "MCP"
 description: "MCP nedir? Figma, Playwright ve Next.js DevTools gibi sunucuları agent'a bağlama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/mcp"
 quiz:
   - question: "Agent'ın bir Figma çerçevesini kendisi okuyabilmesi için hangisi gerekir?"
@@ -76,7 +76,7 @@ Figma'nın önerdiği yol uzak sunucu.[^4] En kolay kurulum, MCP ayarını ve ha
 
 ### Playwright
 
-Microsoft'un [!playwright] sunucusu tarayıcıyı agent'a verir. Ekran görüntüsüyle değil, sayfanın erişilebilirlik ağacıyla (snapshot) çalışır, bu yüzden görsel modele gerek kalmaz.[^6] Agent eylemleri snapshot'taki referanslarla yapar, ekran görüntüsüne bakarak işlem yapamaz.[^6]
+Microsoft'un [!playwright] sunucusu tarayıcıyı agent'a verir. Ekran görüntüsüyle değil, sayfanın erişilebilirlik ağacıyla (snapshot) çalışır, bu yüzden görsel modele gerek kalmaz.[^6] Agent eylemleri varsayılan olarak snapshot'taki referanslarla yapar. Ekran görüntüsündeki koordinatlarla işlem yapabilmesi için `--caps=vision` ile açılan araçlar gerekir.[^6]
 
 - Frontend senaryosu: *"Dev sunucusunu 375 px genişlikte aç, sepet formunu doldur, konsolda hata var mı bak."* Bunun için `browser_resize`, `browser_fill_form` ve `browser_console_messages` araçları var.[^6] Karanlık mod gibi durumlar için `browser_emulate_media` da var.[^6]
 - Varsayılan olarak tarayıcı profili kalıcıdır, oturum açtığınız siteler hatırlanır. `--isolated` profili yalnızca bellekte tutar.[^6]
@@ -120,13 +120,19 @@ Next.js 16 ve sonrasında dev sunucusu `/_next/mcp` adresinde kendi MCP uç nokt
 2. Figma eklentisini kurun, bir bileşen çerçevesinin bağlantısını verip *"`src/components/ui` bileşenleriyle uygula"* deyin. Sonra aynı işi bağlantısız, açıklamayla isteyip farkı karşılaştırın.
 3. [!playwright] sunucusuyla uygulamanızı dar ekranda açtırıp formu doldurtun. Sonra `/mcp` ([!claudeCode]) veya Customize ([!cursor]) üzerinden hangi sunucuları gerçekten kullandığınıza bakıp kullanmadığınızı kapatın.
 
+## Detaylı öğrenmek için
+
+- **Kurs:** Claude Academy, "Introduction to Model Context Protocol" ve "Model Context Protocol: Advanced topics"; Python SDK ile sunucu ve client yazmak, ardından sampling, bildirimler ve roots.[^9][^10]
+
 ## Kaynaklar
 
 1. [Model Context Protocol: What is MCP?](https://modelcontextprotocol.io/docs/getting-started/intro) *(doc)* — MCP'nin tanımı ve ekosistemi.
 2. [Claude Code: Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) *(doc)* — Sunucu ekleme komutları, kapsamlar, `.mcp.json`, onay ve araç ertelemesi.
-3. [Cursor: Model Context Protocol (MCP)](https://cursor.com/docs/mcp) *(doc)* — `mcp.json` yapılandırması, araç onayı ve güvenlik notları.
+3. [Grok Build (Cursor): Model Context Protocol (MCP)](https://docs.grok.com/build/agents-window/mcp) *(doc)* — `mcp.json` yapılandırması, araç onayı ve güvenlik notları.
 4. [Figma: Set up the remote server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) *(doc)* — Uzak sunucu kurulumu, eklenti ve OAuth girişi.
 5. [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/) *(doc)* — Tasarımdan kod araçları, değişkenler ve Code Connect.
 6. [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) *(repo)* — Erişilebilirlik snapshot'ı, araçlar, profil modları ve CLI ile karşılaştırma.
 7. [Next.js: Connecting coding agents to the Next.js MCP server](https://nextjs.org/docs/app/guides/mcp) *(doc)* — `/_next/mcp` uç noktası ve `next-devtools-mcp` araçları.
 8. [Simon Willison: The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) *(article)* — Özel veri, güvenilmeyen içerik ve dış iletişim üçlüsü. Haziran 2025.
+9. [Claude Academy: Introduction to Model Context Protocol](https://academy.claude.com/courses/introduction-to-model-context-protocol) *(doc)* — 10 ders, yaklaşık 1 saat. Python SDK ile MCP sunucusu ve client'ı; tools, resources ve prompts.
+10. [Claude Academy: Model Context Protocol: Advanced topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics) *(doc)* — 11 ders, yaklaşık 1,5 saat. Sampling, bildirimler ve roots.

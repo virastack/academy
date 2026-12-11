@@ -1,7 +1,7 @@
 ---
 title: "AI alışveriş asistanı"
 description: "Araç çağırma, kullanıcı onayı, prompt injection koruması ve rate limit ile çalışan bir alışveriş asistanı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/shopping-assistant"
 ---
 

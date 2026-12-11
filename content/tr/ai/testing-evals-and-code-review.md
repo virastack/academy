@@ -1,7 +1,7 @@
 ---
 title: "Test, eval ve code review"
 description: "Test yazdırma, Playwright MCP ile kontrol, model çıktısını ölçme (eval) ve AI kodunu gözden geçirme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/testing-evals-and-code-review"
 quiz:
   - question: "AI'ın yazdığı testin sizi gerçekten koruyup korumadığını nasıl anlarsınız?"
@@ -34,7 +34,7 @@ AI test yazmakta hızlıdır. Ama geçen test, işe yarayan test demek değildir
 
 > [!NOTE]
 >
-> Bu rehberdeki kodlar `vitest@5.0.4`, `@testing-library/react@16.3.3`, `@testing-library/user-event@14.6.8`, `@testing-library/jest-dom@7.0.1`, `@playwright/test@1.64.1` ve `@playwright/mcp@0.0.83` ile Node 22'de çalıştırıldı. Playwright MCP Node 18 veya üstünü istiyor.[^1] MCP'yi bağlamayı bilmiyorsanız önce [MCP](/academy/ai/mcp) rehberine bakın.
+> Bu rehberdeki kodlar `vitest@5.0.4`, `@testing-library/react@16.3.3`, `@testing-library/user-event@14.6.8`, `@testing-library/jest-dom@7.0.1`, `@playwright/test@1.64.1` ve `@playwright/mcp@0.0.83` ile Node 22'de çalıştırıldı. Playwright MCP 0.0.86 sürümünden beri Node 20 veya üstünü istiyor.[^1] MCP'yi bağlamayı bilmiyorsanız önce [MCP](/academy/ai/mcp) rehberine bakın.
 
 ## Önce testleri çalıştırın
 
@@ -433,7 +433,7 @@ Gerçek modelde aynı döngüyü model çağrısıyla kurun. Cevap her seferinde
 
 Önerisi: doğrulamayı CI, linter, tip denetimi ve testlerle otomatikleştirin ve modele kendi kodunu yeni bir bağlam penceresinde inceletin.[^13]
 
-Güvenlik ayrı bir risk. Veracode'un Mart 2026 güncellemesi Java, JavaScript, C# ve Python'da 80 kodlama görevi ölçtü. Görevlerin yalnızca %55'inde güvenli kod çıktı. JavaScript'te oran %57, XSS'te %15.[^14]
+Güvenlik ayrı bir risk. Veracode'un Ekim 2026 güncellemesi 18 modeli Java, JavaScript, C# ve Python'da ölçtü. Ortalama güvenlik geçme oranı yalnızca %62. JavaScript'te oran %57, XSS'te %18.[^14]
 
 Bunları kısa bir kontrol listesine çevirebilirsiniz:
 
@@ -463,6 +463,10 @@ Bu diff'i incele. Yanlış varsayım, gereksiz soyutlama, ölü kod ve kullanıc
 4. `eval.ts` dosyasına kendi bir vakanızı ekleyin (örneğin `"bin TL"`). `v2`'yi bozmadan geçmesini sağlayın.
 5. Son değişikliğiniz için yukarıdaki inceleme istemini yeni bir oturumda çalıştırın. Bulduklarını kendiniz doğrulayın.
 
+## Detaylı öğrenmek için
+
+- **Kurs:** Claude Academy, "Introduction to evals"; kendi verinizle küçük bir eval kurup model ve prompt'u kanıta göre seçmek.[^15]
+
 ## Kaynaklar
 
 1. [Playwright MCP](https://github.com/microsoft/playwright-mcp) *(repo)* — Erişilebilirlik anlık görüntüsü, kurulum ayarı, seçenekler ve güvenlik notları.
@@ -478,4 +482,5 @@ Bu diff'i incele. Yanlış varsayım, gereksiz soyutlama, ölü kod ve kullanıc
 11. [Anthropic: Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) *(doc)* — Ölçülebilir kriterler, kenar durumlar, notlandırma yöntemleri ve LLM notlandırıcı ipuçları.
 12. [Hamel Husain: Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) *(article)* — Hızlı assertion'lar, kayıtları okuma ve modelle notlandırıcıyı insan etiketiyle hizalama (29 Mart 2024).
 13. [Addy Osmani: The 80% Problem in Agentic Coding](https://addyosmani.com/blog/the-80-problem-in-agentic-coding/) *(article)* — AI kodunda sık hata kalıpları ve doğrulama önerileri (28 Ocak 2026).
-14. [Veracode: Spring 2026 GenAI Code Security Update](https://www.veracode.com/blog/spring-2026-genai-code-security) *(research)* — AI kodunda güvenlik başarı oranları, dil ve zafiyet türüne göre (24 Mart 2026).
+14. [Veracode: GenAI Code Security Fall 2026: The Ceiling Moves, But on the Low-Hanging Fruit](https://www.veracode.com/resources/fall-2026-genai-code-security/) *(research)* — AI kodunda güvenlik geçme oranları, model, dil ve zafiyet türüne göre (29 Ekim 2026).
+15. [Claude Academy: Introduction to evals](https://academy.claude.com/courses/introduction-to-evals) *(doc)* — 4 ders, yaklaşık 1 saat. Kendi verinizle küçük bir eval kurma.

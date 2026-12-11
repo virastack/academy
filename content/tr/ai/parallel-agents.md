@@ -1,7 +1,7 @@
 ---
 title: "Paralel agent'lar"
 description: "Git worktree ile birden çok agent'ı aynı anda, birbirinin dosyasını ezmeden çalıştırma."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/parallel-agents"
 quiz:
   - question: "Aynı repoda iki agent'ın birbirinin dosyasını ezmeden paralel çalışması için ne yapılır?"
@@ -55,7 +55,7 @@ claude --worktree coupon
 claude --worktree cart-total
 ```
 
-Worktree repo kökünde `.claude/worktrees/<isim>/` altına, `worktree-<isim>` adında yeni bir branch'le açılır. Çıkarken değişiklik yoksa worktree ve branch kendiliğinden silinir. Değişiklik varsa tutmak isteyip istemediğiniz sorulur.[^1]
+Worktree repo kökünde `.claude/worktrees/<isim>/` altına, `worktree-<isim>` adında yeni bir branch'le açılır. Çıkarken değişiklik yoksa worktree ve branch kendiliğinden silinir. Oturuma `-n` ya da `/rename` ile ad verdiyseniz silmeden önce sorar. Değişiklik varsa tutmak isteyip istemediğiniz sorulur.[^1]
 
 İki ayar işinizi kolaylaştırır:[^1]
 
@@ -108,7 +108,7 @@ Aynı anda iki uygulamayı çalıştıracaksanız portları ayırın: biri `pnpm
 
 > [!TIP]
 >
-> Her worktree'ye ayrı bir isim verin *(`coupon`, `cart-total`)*. [!claudeCode]'da `claude --worktree coupon --resume` ile aynı oturuma geri dönebilirsiniz.[^1]
+> Her worktree'ye ayrı bir isim verin *(`coupon`, `cart-total`)*. [!claudeCode]'da çıkışta yazılan oturum kimliğiyle `claude --worktree coupon --resume <session-id>` aynı oturuma geri döner.[^1]
 
 ## Kendin dene
 
@@ -121,11 +121,11 @@ Aynı anda iki uygulamayı çalıştıracaksanız portları ayırın: biri `pnpm
 
 - **Resmi doküman:** [!claudeCode] "Run parallel sessions with worktrees"; `--worktree`, `.worktreeinclude`, temizlik ve subagent izolasyonu.[^1]
 - **Yazı:** [Simon Willison](https://simonwillison.net), "Embracing the parallel coding agent lifestyle"; hangi işlerin paralel gittiği ve inceleme darboğazı.[^4]
-- **Resmi doküman:** [!cursor] "Worktrees"; kurulum script'i, `/best-of-n` ve worktree limiti.[^3]
+- **Resmi doküman:** [!cursor] "Agents Window worktrees"; kurulum script'i, `/best-of-n` ve worktree limiti.[^3]
 
 ## Kaynaklar
 
 1. [Claude Code: Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees) *(doc)* — `--worktree`, worktree'nin yeri, temizlik, `.worktreeinclude` ve `isolation: worktree`.
 2. [Git: git-worktree](https://git-scm.com/docs/git-worktree) *(doc)* — Worktree ekleme, listeleme ve silme komutları.
-3. [Cursor: Worktrees](https://cursor.com/docs/configuration/worktrees) *(doc)* — `/worktree`, `/apply-worktree`, `.cursor/worktrees.json` ve `/best-of-n`.
+3. [Grok Build (Cursor): Agents Window worktrees](https://docs.grok.com/build/agents-window/configuration/worktrees) *(doc)* — `/worktree`, `/apply-worktree`, `.cursor/worktrees.json` ve `/best-of-n`.
 4. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — 5 Ekim 2025. Paralel giden iş türleri, inceleme darboğazı ve keşif agent'ı.

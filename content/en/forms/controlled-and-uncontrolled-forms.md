@@ -1,7 +1,7 @@
 ---
 title: "Controlled and uncontrolled forms"
 description: "Who holds the value, FormData and the common mistakes."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/controlled-and-uncontrolled-forms"
 quiz:
   - question: "What happens when the user tries to type in this field?"
@@ -172,6 +172,6 @@ You can write a two-field form by hand with either approach. In real forms these
 3. [React: `<form>`](https://react.dev/reference/react-dom/components/form) *(doc)* — Passing a function to the `action` prop, and `FormData`.
 4. [MDN: FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData) *(doc)* — Reading form fields by name, and the return type of `get`.
 5. [React: Issue #29034](https://github.com/react/react/issues/29034) *(repo)* — The automatic reset after a form action, how it matches the browser's behaviour, and the suggested workarounds.
-6. [Adrian Roselli](https://adrianroselli.com/): [Avoid Default Field Validation](https://adrianroselli.com/2019/02/avoid-default-field-validation.html) *(article)* — February 2019, updated August 2023. The screen reader problems with the browser's validation.
+6. [Adrian Roselli](https://adrianroselli.com/): [Avoid Default Field Validation](https://adrianroselli.com/2019/02/avoid-default-field-validation.html) *(article)* — February 2019, updated October 2025. The screen reader problems with the browser's validation.
 7. [GOV.UK Design System: Validation](https://design-system.service.gov.uk/patterns/validation/) *(doc)* — `novalidate`, validating on the server, and where the error message goes.
 8. [React Hook Form: Get Started](https://react-hook-form.com/get-started) *(doc)* — Registering uncontrolled fields, and the isolated-render design.

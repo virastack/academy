@@ -1,7 +1,7 @@
 ---
 title: "Context"
 description: "Prop drilling olmadan paylaşım, reducer ile birlikte kullanım ve sınırları."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/context"
 quiz:
   - question: "Ağaçta hiç `ThemeContext` provider'ı yok. `PriceTag` hangi değeri okur?"

@@ -1,7 +1,7 @@
 ---
 title: "Asynchronous tests"
 description: "findBy, waitFor and fake timers."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/async"
 quiz:
   - question: "You want to wait for \"Loading products...\" to disappear. Which is right?"

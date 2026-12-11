@@ -1,7 +1,7 @@
 ---
 title: "Component-driven ve Atomic Design"
 description: "Arayüzü alttan yukarı kurmak ve ortak UI parçalarını sınıflandırmak."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/component-driven-and-atomic-design"
 quiz:
   - question: "Atomic Design'da etiket, input ve butondan oluşan bir arama formu hangi aşamadadır?"
@@ -74,4 +74,4 @@ Bu rehberin önerisi: Atomic Design'ın sözcüklerini ortak UI kitini *(`shared
 ## Kaynaklar
 
 1. [Component Driven: Component-Driven Development](https://www.componentdriven.org/) *(doc)* — Alttan yukarı geliştirme, dört adımlı süreç ve savunulan faydalar. Site Chromatic ve topluluk tarafından yürütülüyor.
-2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(book)* — Atom, molekül, organizma, şablon ve sayfa aşamaları, zihinsel model olduğu ve aşama adlarının değiştirilebileceği.
+2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(article)* — Atom, molekül, organizma, şablon ve sayfa aşamaları, zihinsel model olduğu ve aşama adlarının değiştirilebileceği.

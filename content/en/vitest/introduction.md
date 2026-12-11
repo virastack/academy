@@ -1,7 +1,7 @@
 ---
 title: "Introduction"
 description: "What is frontend testing? Which tools are used?"
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/introduction"
 quiz:
   - question: "You want to test whether a dropdown overflows the screen (layout). Which fits?"

@@ -1,7 +1,7 @@
 ---
 title: "Kod ve takım"
 description: "PR ve code review kültürü, tech debt, release ve versiyonlama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "glossary/code-and-team"
 ---
 
@@ -31,7 +31,7 @@ Versiyonlama, her release'e bir numara vermektir. En yaygın yöntem **Semantic 
 
 ## Kaynaklar
 
-1. [GitHub Docs: About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) *(doc)* — PR'ın kod değişikliklerini bir projeye birleştirme önerisi olması ve inceleyicilerin yorum yapması.
+1. [GitHub Docs: Pull requests](https://docs.github.com/en/pull-requests/reference/pull-requests) *(doc)* — PR'ın kod değişikliklerini bir projeye birleştirme önerisi olması ve inceleyicilerin yorum yapması.
 2. [Google Engineering Practices: Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) *(doc)* — Küçük değişikliklerin daha hızlı ve daha dikkatli incelendiği.
 3. [Google Engineering Practices: How to write code review comments](https://google.github.io/eng-practices/review/reviewer/comments.html) *(doc)* — Yorumların kişiye değil koda yapılması ve gerekçenin açıklanması.
 4. [Google Engineering Practices: Speed of Code Reviews](https://google.github.io/eng-practices/review/reviewer/speed.html) *(doc)* — Yavaş review'ların takım hızını düşürdüğü.

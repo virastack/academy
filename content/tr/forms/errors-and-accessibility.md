@@ -1,7 +1,7 @@
 ---
 title: "Hata gösterimi ve erişilebilirlik"
 description: "Hatayı alana bağlamak, odak ve zamanlama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/errors-and-accessibility"
 quiz:
   - question: "Formun üstünde, gönderimde odağı alan bir hata özeti var. Alan mesajlarına neden ayrıca `role=\"alert\"` eklenmez?"
@@ -248,5 +248,5 @@ Kural başına ayrı mesaj yazın: boş, çok kısa, çok uzun ve yanlış biçi
 8. [GOV.UK Design System: Validation](https://design-system.service.gov.uk/patterns/validation/) *(doc)* — Gönderimde doğrulamak ve yazarken doğrulamamak.
 9. [GOV.UK Design System: Error summary](https://design-system.service.gov.uk/components/error-summary/) *(doc)* — Özetin yeri, odak, alanlara link ve "Hata:" başlık öneki.
 10. [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/) *(doc)* — Mesajın yeri ve yazım kuralları.
-11. [Adrian Roselli](https://adrianroselli.com/): [Avoid Default Field Validation](https://adrianroselli.com/2019/02/avoid-default-field-validation.html) *(article)* — Şubat 2019, güncelleme Ağustos 2023. Zorunluluğu görünür etikette belirtmek ve durumları yardımcı teknolojiye iletmek.
+11. [Adrian Roselli](https://adrianroselli.com/): [Avoid Default Field Validation](https://adrianroselli.com/2019/02/avoid-default-field-validation.html) *(article)* — Şubat 2019, güncelleme Ekim 2025. Zorunluluğu görünür etikette belirtmek ve durumları yardımcı teknolojiye iletmek.
 12. [W3C: Understanding SC 1.3.5 Identify Input Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) *(doc)* — `autocomplete` ile girdi amacını tanımlamak.

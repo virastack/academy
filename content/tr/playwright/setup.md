@@ -1,7 +1,7 @@
 ---
 title: "Kurulum"
 description: "Playwright'ı eklemek, yapılandırma ve webServer."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/setup"
 quiz:
   - question: "Yerelde bir terminalde `npm run dev` açıkken `npx playwright test` çalıştırırsanız ne olur?"

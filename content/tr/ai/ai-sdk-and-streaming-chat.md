@@ -1,7 +1,7 @@
 ---
 title: "AI SDK ve streaming sohbet"
 description: "useChat, streamText, model sağlayıcısı seçimi ve akan yanıtı arayüze yansıtma."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/ai-sdk-and-streaming-chat"
 quiz:
   - question: "Kullanıcı Gönder'e bastı, istek gitti ama modelden henüz ilk parça gelmedi. `useChat`'in `status` değeri nedir?"
@@ -42,7 +42,7 @@ Yapay zekâ yanıtının tamamını beklemek yerine, model ürettikçe parça pa
 
 > [!NOTE]
 >
-> Bu rehberdeki kodlar `ai@7.0.173` ve `@ai-sdk/react@4.0.177` ile çalıştırıldı; ikisi de 17 Kasım 2026'da npm'deki `latest` sürümdü.[^2] Eski öğreticilerdeki `input`, `handleSubmit` ve `append` gibi alanlar `useChat`'in döndürdüğü nesnede artık yok. Karşılıkları rehberin sonundaki tabloda.
+> Bu rehberdeki kodlar `ai@7.0.173` ve `@ai-sdk/react@4.0.177` ile çalıştırıldı.[^2] Eski öğreticilerdeki `input`, `handleSubmit` ve `append` gibi alanlar `useChat`'in döndürdüğü nesnede artık yok. Karşılıkları rehberin sonundaki tabloda.
 
 | Parça | Nerede | Ne yapar |
 | --- | --- | --- |

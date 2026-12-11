@@ -1,7 +1,7 @@
 ---
 title: "A protected admin panel"
 description: "A small panel with sign-in, role checks and security headers."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/project"
 ---
 

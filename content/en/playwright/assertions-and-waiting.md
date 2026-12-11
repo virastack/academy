@@ -1,7 +1,7 @@
 ---
 title: "Assertions and waiting"
 description: "Auto-waiting, web-first assertions and hydration."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/assertions-and-waiting"
 quiz:
   - question: "The \"Saved\" message appears 100 ms after the click. Why is this line flaky?"
@@ -54,9 +54,9 @@ When you call `click()`, Playwright checks the following before clicking, and wa
 - The element is **stable**; the animation has finished.
 - The element **receives events**; nothing else sits on top of it.
 - The element is **enabled**; it is not `disabled`.
-- The element is **not inert**; it is not behind an open modal.
+- The element is **not inert**; neither it nor an ancestor has the `inert` attribute.
 
-For `fill()` it is enough to be visible, enabled and editable. If the checks do not hold before the timeout, the action fails with a `TimeoutError`.[^2]
+For `fill()` it is enough to be visible, enabled, editable and not inert. If the checks do not hold before the timeout, the action fails with a `TimeoutError`.[^2]
 
 > [!WARNING]
 >

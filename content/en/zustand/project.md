@@ -1,7 +1,7 @@
 ---
 title: "Product catalogue and cart"
 description: "A filter store, a persistent cart built from slices, and a derived stock warning."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/project"
 ---
 
@@ -585,6 +585,6 @@ Open it with `npm run dev` and try these flows:
 3. [TkDodo](https://tkdodo.eu/): [Working with Zustand](https://tkdodo.eu/blog/working-with-zustand) *(article)* — November 20, 2022. Custom hooks, the `actions` object, and combining the store with `useQuery`.
 4. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#slices-pattern) *(doc)* — Typed slices with `StateCreator`, and the mutator list.
 5. [Zustand: Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data) *(doc)* — `partialize`, `version` and the entry format.
-6. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middlewares) *(doc)* — Putting `devtools` on the outside.
+6. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middleware) *(doc)* — Putting `devtools` on the outside.
 7. [Zustand: How to Migrate to v5 from v4](https://zustand.docs.pmnd.rs/reference/migrations/migrating-to-v5) *(doc)* — A stable selector result, and `useShallow`.
 8. [TkDodo](https://tkdodo.eu/): [Deriving Client State from Server State](https://tkdodo.eu/blog/deriving-client-state-from-server-state) *(article)* — September 1, 2025. Deriving client state from server data rather than syncing it.

@@ -1,7 +1,7 @@
 ---
 title: "State"
 description: "Snapshot ve updater, immutable güncelleme, state yapısını doğru kurma."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/state"
 quiz:
   - question: "`quantity` 1 iken butona basılıyor. Bir sonraki render'da `quantity` kaç olur?"

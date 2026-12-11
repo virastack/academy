@@ -1,7 +1,7 @@
 ---
 title: "Hooks and permission modes"
 description: "Binding the agent to rules: format, lint and test gates, blocking dangerous commands, and permission modes."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/hooks"
 quiz:
   - question: "In this `PreToolUse` script, which exit code replaces `?` to block the action and pass the stderr message to the agent?"
@@ -185,13 +185,13 @@ If the agent keeps ignoring a line in your rule file and that line really is a r
 ## Going deeper
 
 - **Official docs:** [!claudeCode] "Automate actions with hooks"; all the events, matchers, prompt-based hooks and common mistakes.[^2]
-- **Official docs:** [!cursor] "Hooks"; the event list, the `permission` output and team hooks.[^3]
+- **Official docs:** [!cursor] "Agents Window hooks"; the event list, the `permission` output and team hooks.[^3]
 - **Official docs:** [!claudeCode] "Permission modes"; the detail of each mode and how auto mode decides.[^4]
 
 ## Sources
 
 1. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — A rule file is advice, a hook is definite; the Stop hook, the limits of permission rules, where auto mode fits, and keeping the enforced set small.
 2. [Claude Code: Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) *(doc)* — The events, the stdin JSON, exit code 2, the Prettier and file-protection examples, and the Stop hook limit.
-3. [Cursor: Hooks](https://cursor.com/docs/agent/hooks) *(doc)* — `.cursor/hooks.json`, the event list and what the exit codes mean.
+3. [Grok Build (Cursor): Agents Window hooks](https://docs.grok.com/build/agents-window/hooks) *(doc)* — `.cursor/hooks.json`, the event list and what the exit codes mean.
 4. [Claude Code: Permission modes](https://code.claude.com/docs/en/permission-modes) *(doc)* — The manual, acceptEdits, plan, auto, dontAsk and bypassPermissions modes.
 5. [Claude Code: Configure permissions](https://code.claude.com/docs/en/permissions) *(doc)* — How to write `allow`, `ask` and `deny` rules, their precedence and limits, and how they work with the sandbox.

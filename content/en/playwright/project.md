@@ -1,7 +1,7 @@
 ---
 title: "Order panel tests"
 description: "Testing a panel with sessions and roles end to end."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/project"
 ---
 

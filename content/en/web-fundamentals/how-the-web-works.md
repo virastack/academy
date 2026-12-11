@@ -1,7 +1,7 @@
 ---
 title: "How the web works"
 description: "The browser, HTTP request/response and DevTools."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/how-the-web-works"
 quiz:
   - question: "When this address is opened, which part of the URL is never sent to the server?"
@@ -112,7 +112,7 @@ What the messages mean stays the same across versions; what changes is how the d
 
 ## HTTPS
 
-**HTTPS** is HTTP encrypted with TLS; nobody in between can read or change the content.[^10] It is the default now: in 2024, 98% of mobile requests came over an encrypted connection.[^11]
+**HTTPS** is HTTP encrypted with TLS; nobody in between can read or change the content.[^10] It is the default now: in 2025, more than 98.8% of mobile requests came over an encrypted connection.[^11]
 
 Many browser features, among them the camera, the microphone and service workers, only work in a **secure context**, which means HTTPS. `http://localhost` counts as one, so you do not need a certificate while developing.[^12]
 
@@ -170,7 +170,7 @@ Click a request in the Network panel and the **Headers** tab shows the request a
 8. [MDN: HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) *(doc)* — The five status code classes and what each code means.
 9. [Web Almanac 2024: HTTP](https://almanac.httparchive.org/en/2024/http) *(research)* — Robin Marx. 70% HTTP/2, 9% HTTP/3 and 21% HTTP/1.1 on mobile home pages; HTTP/3 undercounted because of `alt-svc` discovery, with the real share close to 30%.
 10. [MDN: HTTPS](https://developer.mozilla.org/en-US/docs/Glossary/HTTPS) *(doc)* — HTTP encrypted with TLS.
-11. [Web Almanac 2024: Security](https://almanac.httparchive.org/en/2024/security) *(research)* — 98% of mobile requests over TLS.
+11. [Web Almanac 2025: Security](https://almanac.httparchive.org/en/2025/security) *(research)* — Vik Vanderlinden and Gertjan Franken. More than 98.8% of mobile requests over HTTPS.
 12. [MDN: Secure contexts](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts) *(doc)* — Which features require HTTPS, and `localhost` counting as secure.
 13. [MDN: How browsers load websites](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_browsers_load_websites) *(doc)* — HTML to DOM, applying CSS, layout, paint, JavaScript and the accessibility tree.
 14. [Mariko Kosaka: Inside look at modern web browser, part 1](https://developer.chrome.com/blog/inside-browser-part1) *(article)* — The browser, renderer and GPU processes; why each tab runs in its own process.

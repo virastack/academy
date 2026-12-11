@@ -1,7 +1,7 @@
 ---
 title: "Accessibility testing"
 description: "Automated scanning and manual checking with a screen reader."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/accessibility-testing"
 quiz:
   - question: "An axe scan found no violations. Which is true?"
@@ -81,7 +81,7 @@ There are two limits you should know about. axe-core's JSDOM support is limited,
 
 > [!TIP]
 >
-> If you want a matcher such as `toHaveNoViolations()`, `vitest-axe` is jest-axe forked for Vitest and uses the same API.[^7] But the package's last release came out in 2022; look at how well it is maintained before adding it.[^7]
+> If you want a matcher such as `toHaveNoViolations()`, `vitest-axe` is jest-axe forked for Vitest and uses the same API.[^7] But the package's last stable release came out in 2022; look at how well it is maintained before adding it.[^7]
 
 ## Scanning a page with Playwright
 
@@ -199,7 +199,7 @@ You can pick Caps Lock as the NVDA key during the installation.[^16]
 ## Sources
 
 1. [Deque: Automated Testing Study Identifies 57 Percent of Digital Accessibility Issues](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues) *(research)* — The automated testing coverage based on more than 2,000 audits, calculated by the number of issues.
-2. [GOV.UK Accessibility Blog: What we found when we tested tools on the world's least-accessible webpage](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-) *(research)* — How much of a page with 143 errors 10 automated tools found.
+2. [GOV.UK Accessibility Blog: What we found when we tested tools on the world's least-accessible webpage](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/) *(research)* — How much of a page with 143 errors 10 automated tools found.
 3. [Adrian Roselli: Comparing Manual and Free Automated WCAG Reviews](https://adrianroselli.com/2023/01/comparing-manual-and-free-automated-wcag-reviews.html) *(article)* — A manual review compared with axe, ARC, WAVE and Equal Access on the same page.
 4. [WebAIM Million 2026](https://webaim.org/projects/million/) *(research)* — The automatically detected errors on a million home pages, and the limit of an automated tool.
 5. [dequelabs/axe-core](https://github.com/dequelabs/axe-core) *(repo)* — The WCAG versions axe-core covers, using `axe.run`, and the JSDOM limits.
@@ -210,7 +210,7 @@ You can pick Caps Lock as the NVDA key during the installation.[^16]
 10. [Next.js: ESLint Plugin](https://nextjs.org/docs/app/api-reference/config/eslint) *(doc)* — What `eslint-config-next` contains, and avoiding a conflict with other plugins.
 11. [Chrome for Developers: Lighthouse accessibility score](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) *(doc)* — The accessibility score being calculated as a weighted average.
 12. [Manuel Matuzović: Building the most inaccessible site possible with a perfect Lighthouse score](https://www.matuzo.at/blog/building-the-most-inaccessible-site-possible-with-a-perfect-lighthouse-score/) *(article)* — A page that scores 100 but cannot be used, and the tricks used.
-13. [W3C WAI: Easy Checks, A First Review of Web Accessibility](https://w3c.github.io/wai-website/test-evaluate/preliminary/) *(doc)* — The first checks with no tools, keyboard access and visible focus included.
+13. [W3C WAI: Easy Checks, A First Review of Web Accessibility](https://www.w3.org/WAI/test-evaluate/preliminary/) *(doc)* — The first checks with no tools, keyboard access and visible focus included.
 14. [Chrome for Developers: Accessibility features reference](https://developer.chrome.com/docs/devtools/accessibility/reference?hl=en) *(doc)* — The Accessibility tab, the full-page accessibility tree and the Source Order Viewer.
 15. [WebAIM: Using VoiceOver to Evaluate Web Accessibility](https://webaim.org/articles/voiceover/) *(article)* — Turning VoiceOver on, the VO keys, the rotor and the basic navigation shortcuts.
 16. [WebAIM: Using NVDA to Evaluate Web Accessibility](https://webaim.org/articles/nvda/) *(article)* — Installing NVDA, browse/focus mode and the basic shortcuts.

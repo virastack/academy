@@ -1,7 +1,7 @@
 ---
 title: "JavaScript"
 description: "The basics of the language, the DOM and asynchronous flow."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/javascript"
 quiz:
   - question: "What do these two lines return, in order?"

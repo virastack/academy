@@ -1,7 +1,7 @@
 ---
 title: "Çalışma yöntemleri"
 description: "Agile, Scrum ve Kanban nedir, takımlar hangisini neden seçer."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "glossary/working-methods"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "The AI SDK and streaming chat"
 description: "useChat, streamText, choosing a model provider and reflecting a streaming response in the UI."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/ai-sdk-and-streaming-chat"
 quiz:
   - question: "The user pressed Send and the request went out, but no part has arrived from the model yet. What is `useChat`'s `status`?"
@@ -42,7 +42,7 @@ Showing the AI's response piece by piece as the model produces it, instead of wa
 
 > [!NOTE]
 >
-> The code in this guide was run with `ai@7.0.173` and `@ai-sdk/react@4.0.177`; both were the `latest` version on npm on November 17, 2026.[^2] Fields from older tutorials such as `input`, `handleSubmit` and `append` no longer exist on the object `useChat` returns. Their equivalents are in the table at the end of the guide.
+> The code in this guide was run with `ai@7.0.173` and `@ai-sdk/react@4.0.177`.[^2] Fields from older tutorials such as `input`, `handleSubmit` and `append` no longer exist on the object `useChat` returns. Their equivalents are in the table at the end of the guide.
 
 | Part | Where | What it does |
 | --- | --- | --- |

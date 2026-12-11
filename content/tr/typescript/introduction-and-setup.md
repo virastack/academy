@@ -1,7 +1,7 @@
 ---
 title: "Giriş ve kurulum"
 description: "TypeScript nedir, neden kullanılır ve ilk projede tip kontrolü."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/introduction-and-setup"
 quiz:
   - question: "Vite geliştirme sunucusu açıkken bu satırı kaydediyorsunuz. Ne olur?"
@@ -56,7 +56,7 @@ JavaScript dinamik tiplidir: bir değişkenin tipi ancak kod çalışınca belli
 - **Editör sizi tanır.** Otomatik tamamlama, bir nesnede hangi alanların olduğunu, bir fonksiyonun hangi parametreleri beklediğini gösterir.
 - **Değişiklik yapmak güvenlidir.** Bir alanın adını değiştirdiğinizde onu kullanan her dosya hata verir; hiçbir yeri gözden kaçırmazsınız.
 
-Sektör de bu yöne gitti. State of JS 2025 anketinde katılımcıların %40'ı yalnızca TypeScript yazdığını söyledi *(2024'te %34)*; statik tip eksikliği hâlâ JavaScript'in en büyük sıkıntısı olarak gösteriliyor.[^3]
+Sektör de bu yöne gitti. State of JS 2025 anketinde katılımcıların %40'ı yalnızca TypeScript yazdığını söyledi *(2024'te %34)*; statik tip eksikliği hâlâ JavaScript'in en büyük sıkıntısı olarak gösteriliyor.[^3] GitHub'ın Octoverse 2026 raporuna göre TypeScript, katkı veren kişi sayısıyla GitHub'da en çok kullanılan dil olmayı 2026'da da sürdürdü.[^4]
 
 ### İlk örnek
 
@@ -111,13 +111,13 @@ function formatPrice(price) {
 
 ## Playground'da deneyin
 
-Kurulum yapmadan denemenin en kısa yolu TypeScript Playground'dur.[^4] Sol tarafa kod yazarsınız, hatalar anında altı çizili görünür, sağ tarafta tipleri silinmiş JavaScript çıktısını izlersiniz. Yazdığınız kodu bir link ile paylaşabilirsiniz; soru sorarken çok işe yarar.
+Kurulum yapmadan denemenin en kısa yolu TypeScript Playground'dur.[^5] Sol tarafa kod yazarsınız, hatalar anında altı çizili görünür, sağ tarafta tipleri silinmiş JavaScript çıktısını izlersiniz. Yazdığınız kodu bir link ile paylaşabilirsiniz; soru sorarken çok işe yarar.
 
 Yukarıdaki sepet örneğini Playground'a yapıştırıp `price: "249"` satırının üzerine gelmeyi deneyin.
 
 ## .ts ve .tsx
 
-TypeScript dosyaları `.ts` uzantısını kullanır. İçinde JSX olan her dosya ise `.tsx` olmalıdır; bu uzantı TypeScript'e dosyada JSX olduğunu söyler.[^5]
+TypeScript dosyaları `.ts` uzantısını kullanır. İçinde JSX olan her dosya ise `.tsx` olmalıdır; bu uzantı TypeScript'e dosyada JSX olduğunu söyler.[^6]
 
 | Dosya | Uzantı |
 | :-- | :-- |
@@ -126,7 +126,7 @@ TypeScript dosyaları `.ts` uzantısını kullanır. İçinde JSX olan her dosya
 
 ## Yeni proje: Vite ile React ve TypeScript
 
-[!react] ile TypeScript projesi başlatmanın en kolay yolu [!vite]'ın `react-ts` şablonudur.[^6]
+[!react] ile TypeScript projesi başlatmanın en kolay yolu [!vite]'ın `react-ts` şablonudur.[^7]
 
 ```command
 npm create vite@latest my-store -- --template react-ts
@@ -136,7 +136,7 @@ npm create vite@latest my-store -- --template react-ts
 
 > [!NOTE]
 >
-> Kasım 2026 itibarıyla `create-vite` 9.3 şablonu `typescript` paketini `~7.0.2` olarak kurar; yeni proje doğrudan TypeScript 7 ile başlar. Bu sürümün getirdiklerini aşağıdaki TypeScript 7 bölümünde göreceksiniz.
+> Aralık 2026 itibarıyla `create-vite` 9.4 şablonu `typescript` paketini `~7.0.2` olarak kurar; yeni proje doğrudan TypeScript 7 ile başlar. Bu sürümün getirdiklerini aşağıdaki TypeScript 7 bölümünde göreceksiniz.
 
 tsconfig dosyaları derleyiciye hangi dosyaları hangi kurallarla kontrol edeceğini söyler; ayrıntısını [tsconfig ve strict mod](/academy/typescript/tsconfig-and-strict-mode) dersinde göreceksiniz.
 
@@ -154,7 +154,7 @@ Ardından bir `tsconfig.json` oluşturun:
 npx tsc --init
 ```
 
-TypeScript 7'de bu komut `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax` gibi önerilen ayarların açık olduğu bir dosya üretir. React projesinde ayrıca `@types/react` ve `@types/react-dom` paketlerini kurmanız gerekir.[^5] Sonra dosyaları birer birer `.ts` / `.tsx` yapmaya başlayabilirsiniz; JavaScript dosyaları çalışmaya devam eder.
+TypeScript 7'de bu komut `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax` gibi önerilen ayarların açık olduğu bir dosya üretir. React projesinde ayrıca `@types/react` ve `@types/react-dom` paketlerini kurmanız gerekir.[^6] Sonra dosyaları birer birer `.ts` / `.tsx` yapmaya başlayabilirsiniz; JavaScript dosyaları çalışmaya devam eder.
 
 ## Tip kontrolünü kim yapar?
 
@@ -165,7 +165,7 @@ Bu, TypeScript'e yeni başlayanların en sık atladığı noktadır. Bir projede
 | Tipleri silip JavaScript üretmek | Vite *(Oxc)*, Next.js *(SWC)*, esbuild, Node.js |
 | Tiplerin doğru olup olmadığını kontrol etmek | `tsc` ve editör |
 
-Vite `.ts` dosyalarında yalnızca dönüştürme yapar ve **tip kontrolü yapmaz**; dokümantasyonu bu işi editöre ve build sürecine bırakır.[^7] Yani geliştirme sunucusu, tip hatası olan kodu da çalıştırır. Next.js de geliştirme sırasında kodu SWC ile derler; `next build` ise varsayılan olarak tip kontrolü yapar ve hata varsa build'i durdurur.[^8]
+Vite `.ts` dosyalarında yalnızca dönüştürme yapar ve **tip kontrolü yapmaz**; dokümantasyonu bu işi editöre ve build sürecine bırakır.[^8] Yani geliştirme sunucusu, tip hatası olan kodu da çalıştırır. Next.js de geliştirme sırasında kodu SWC ile derler; `next build` ise varsayılan olarak tip kontrolü yapar ve hata varsa build'i durdurur.[^9]
 
 Bu yüzden tip kontrolünü ayrıca çalıştırırsınız:
 
@@ -183,13 +183,13 @@ Pratikte tip hatalarını üç yerde görürsünüz: yazarken editörde, build s
 
 ## Node.js ile doğrudan çalıştırmak
 
-[!nodejs] 22.18 ve 23.6 sürümlerinden itibaren `.ts` dosyalarını ek araç olmadan çalıştırabilir; özellik 24.12 ve 25.2'de kararlı *(stable)* oldu.[^9] Node tip yazımını boşlukla değiştirip kodu çalıştırır, buna **type stripping** denir.
+[!nodejs] 22.18 ve 23.6 sürümlerinden itibaren `.ts` dosyalarını ek araç olmadan çalıştırabilir; özellik 24.12 ve 25.2'de kararlı *(stable)* oldu.[^10] Node tip yazımını boşlukla değiştirip kodu çalıştırır, buna **type stripping** denir.
 
 ```command
 node price.ts
 ```
 
-Bu yöntemin iki sınırı vardır:[^9]
+Bu yöntemin iki sınırı vardır:[^10]
 
 - **Tip kontrolü yapılmaz.** Hatalı tipli kod da çalışır; kontrol için yine `tsc` gerekir.
 - **Yalnızca silinebilir söz dizimi desteklenir.** `enum`, çalışma anı kodu olan `namespace` ve class parameter property'leri dönüştürme gerektirdiği için desteklenmez. `.tsx` dosyaları da çalışmaz ve `tsconfig.json` okunmaz.
@@ -198,11 +198,11 @@ Script'ler ve küçük araçlar için idealdir. React uygulamasında ise bu işi
 
 ## TypeScript 7
 
-8 Temmuz 2026'da yayımlanan TypeScript 7, derleyicinin Go diline taşınmış **native** sürümüdür. Tam build'lerde tipik olarak 8–12 kat hız sağlar; kurulumu ve `tsc` komutu aynı kalır.[^10] `strict` artık varsayılan olarak açıktır.
+8 Temmuz 2026'da yayımlanan TypeScript 7, derleyicinin Go diline taşınmış **native** sürümüdür. Tam build'lerde tipik olarak 8–12 kat hız sağlar; kurulumu ve `tsc` komutu aynı kalır.[^11] `strict` artık varsayılan olarak açıktır.
 
-Kararlı TypeScript 7.0 bir JavaScript API'si sunmuyor; yeni API 7.1 beta ile gelmeye başladı.[^10][^11] TypeScript'i kütüphane olarak kullanan araçlar *(typescript-eslint, Vue, Svelte gibi)* şimdilik 6.0 ile çalışır; bunun için `@typescript/typescript6` paketi yayımlandı.[^10] Vite şablonu lint için TypeScript API'sine dayanmayan `oxlint`'i kullanır ve doğrudan 7.0 kurar. Next.js ise `next build` sırasında projedeki `tsc` komutunu kullandığı için TypeScript 7 ile doğrudan çalışır.[^8]
+Kararlı TypeScript 7.0 bir JavaScript API'si sunmuyor; yeni API 7.1 ile geliyor.[^11] 7.1, 4 Aralık 2026'da RC *(sürüm adayı)* aşamasına geçti; kararlı sürüm henüz yayımlanmadı.[^12] TypeScript'i kütüphane olarak kullanan araçlar *(typescript-eslint, Vue, Svelte gibi)* şimdilik 6.0 ile çalışır; bunun için `@typescript/typescript6` paketi yayımlandı.[^11] Vite şablonu lint için TypeScript API'sine dayanmayan `oxlint`'i kullanır ve doğrudan 7.0 kurar. Next.js ise `next build` sırasında projedeki `tsc` komutunu kullandığı için TypeScript 7 ile doğrudan çalışır.[^9]
 
-Yeni başlıyorsanız bu ayrım sizi çok etkilemez: 6.0'da temiz derlenen kod 7.0'da da aynı şekilde derlenir.[^10]
+Yeni başlıyorsanız bu ayrım sizi çok etkilemez: 6.0'da temiz derlenen kod 7.0'da da aynı şekilde derlenir.[^11]
 
 ## Kendin dene
 
@@ -214,24 +214,25 @@ Yeni başlıyorsanız bu ayrım sizi çok etkilemez: 6.0'da temiz derlenen kod 7
 ## Detaylı öğrenmek için
 
 - **Resmi doküman:** TypeScript Handbook'un "The Basics" bölümü; statik tip kontrolü, `tsc` ve tiplerin silinmesi.[^2]
-- **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un çevrimiçi okunabilen Total TypeScript Essentials kitabının "TypeScript In The Development Pipeline" bölümü.[^12]
-- **Kitap:** [Dan Vanderkam](https://danvk.org/)'ın Effective TypeScript kitabı *(2. baskı, 2024, 83 madde)*.[^13]
-- **Konuşma:** Anders Hejlsberg'in TypeScript'in Go'ya taşınmasını anlattığı "A 10x faster TypeScript" videosu *(Microsoft Developer, 2025, 14 dk)*.[^14]
-- **Alıştırma:** Bu derste denediğiniz her örnek TypeScript Playground'da çalışır.[^4]
+- **Kitap:** [Matt Pocock](https://www.mattpocock.com/)'un çevrimiçi okunabilen Total TypeScript Essentials kitabının "TypeScript In The Development Pipeline" bölümü.[^13]
+- **Kitap:** [Dan Vanderkam](https://danvk.org/)'ın Effective TypeScript kitabı *(2. baskı, 2024, 83 madde)*.[^14]
+- **Konuşma:** Anders Hejlsberg'in TypeScript'in Go'ya taşınmasını anlattığı "A 10x faster TypeScript" videosu *(Microsoft Developer, 2025, 14 dk)*.[^15]
+- **Alıştırma:** Bu derste denediğiniz her örnek TypeScript Playground'da çalışır.[^5]
 
 ## Kaynaklar
 
 1. [TypeScript Handbook: TypeScript for JavaScript Programmers](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html) *(doc)* — Mevcut JavaScript kodunun aynı zamanda TypeScript olması ve tip çıkarımı.
 2. [TypeScript Handbook: The Basics](https://www.typescriptlang.org/docs/handbook/2/basic-types.html) *(doc)* — Statik tip kontrolü, `tsc` kurulumu, "Erased Types" ve strict ayarları.
 3. [InfoQ: State of JavaScript 2025](https://www.infoq.com/news/2026/03/state-of-js-survey-2025) *(research)* — Katılımcıların %40'ının yalnızca TypeScript yazması; statik tip eksikliğinin en büyük sıkıntı olması.
-4. [TypeScript Playground](https://www.typescriptlang.org/play/) *(doc)* — Tarayıcıda TypeScript yazma, çıktı ve paylaşılabilir link.
-5. [react.dev: Using TypeScript](https://react.dev/learn/typescript) *(doc)* — JSX içeren dosyaların `.tsx` olması ve var olan projeye `@types/react` eklemek.
-6. [Vite: Getting Started](https://vite.dev/guide/) *(doc)* — `npm create vite@latest` komutu, `--template` bayrağı ve Node.js sürüm gereksinimi.
-7. [Vite: Features — TypeScript](https://vite.dev/guide/features#typescript) *(doc)* — Vite'ın yalnızca dönüştürme yapıp tip kontrolü yapmaması ve `tsc --noEmit` önerisi.
-8. [Next.js: TypeScript](https://nextjs.org/docs/app/api-reference/config/typescript) *(doc)* — `next build` sırasında tip kontrolü, `ignoreBuildErrors` ve TypeScript 7 ile kullanım.
-9. [Node.js: Modules — TypeScript](https://nodejs.org/api/typescript.html) *(doc)* — Type stripping'in varsayılan olduğu sürümler, desteklenmeyen söz dizimi ve tip kontrolü yapılmaması.
-10. [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) *(article)* — Native derleyici, 8–12 kat hız, yeni varsayılanlar ve `@typescript/typescript6` ile araç uyumluluğu.
-11. [Announcing TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) *(article)* — 20 Ekim 2026. `typescript/sync` ve `typescript/async` gibi giriş noktalarıyla gelen yeni API.
-12. [Matt Pocock](https://www.mattpocock.com/): [TypeScript In The Development Pipeline](https://www.totaltypescript.com/books/total-typescript-essentials/typescript-in-the-development-pipeline) *(article)* — Tarayıcının TypeScript'i çalıştıramaması, Vite'ın tip kontrolü yapmaması ve CI'da `tsc --noEmit`.
-13. [Dan Vanderkam](https://danvk.org/): [Effective TypeScript](https://effectivetypescript.com/) *(article)* — 83 maddelik kitap ve TypeScript yazılarının yer aldığı blog.
-14. [Anders Hejlsberg: A 10x faster TypeScript](https://www.youtube.com/watch?v=pNlq-EVld70) *(video)* — Yaklaşık 14 dakika. Derleyicinin Go ile native'e taşınma kararı ve ilk ölçümler.
+4. [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) *(research)* — 28 Ekim 2026. Aylık katkı veren sayısına göre TypeScript'in birinci, Python'ın ikinci, JavaScript'in üçüncü olması.
+5. [TypeScript Playground](https://www.typescriptlang.org/play/) *(doc)* — Tarayıcıda TypeScript yazma, çıktı ve paylaşılabilir link.
+6. [react.dev: Using TypeScript](https://react.dev/learn/typescript) *(doc)* — JSX içeren dosyaların `.tsx` olması ve var olan projeye `@types/react` eklemek.
+7. [Vite: Getting Started](https://vite.dev/guide/) *(doc)* — `npm create vite@latest` komutu, `--template` bayrağı ve Node.js sürüm gereksinimi.
+8. [Vite: Features — TypeScript](https://vite.dev/guide/features#typescript) *(doc)* — Vite'ın yalnızca dönüştürme yapıp tip kontrolü yapmaması ve `tsc --noEmit` önerisi.
+9. [Next.js: TypeScript](https://nextjs.org/docs/app/api-reference/config/typescript) *(doc)* — `next build` sırasında tip kontrolü, `ignoreBuildErrors` ve TypeScript 7 ile kullanım.
+10. [Node.js: Modules — TypeScript](https://nodejs.org/api/typescript.html) *(doc)* — Type stripping'in varsayılan olduğu sürümler, desteklenmeyen söz dizimi ve tip kontrolü yapılmaması.
+11. [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) *(article)* — Native derleyici, 8–12 kat hız, yeni varsayılanlar ve `@typescript/typescript6` ile araç uyumluluğu.
+12. [Announcing TypeScript 7.1 RC](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/) *(article)* — 4 Aralık 2026. 7.1'in RC aşaması ve `typescript/sync`, `typescript/async` gibi giriş noktalarıyla gelen yeni API.
+13. [Matt Pocock](https://www.mattpocock.com/): [TypeScript In The Development Pipeline](https://www.totaltypescript.com/books/total-typescript-essentials/typescript-in-the-development-pipeline) *(article)* — Tarayıcının TypeScript'i çalıştıramaması, Vite'ın tip kontrolü yapmaması ve CI'da `tsc --noEmit`.
+14. [Dan Vanderkam](https://danvk.org/): [Effective TypeScript](https://effectivetypescript.com/) *(article)* — 83 maddelik kitap ve TypeScript yazılarının yer aldığı blog.
+15. [Anders Hejlsberg: A 10x faster TypeScript](https://www.youtube.com/watch?v=pNlq-EVld70) *(video)* — Yaklaşık 14 dakika. Derleyicinin Go ile native'e taşınma kararı ve ilk ölçümler.

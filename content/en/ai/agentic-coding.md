@@ -1,7 +1,7 @@
 ---
 title: "Agentic coding"
 description: "The plan, code, test loop and subagents in tools like Claude Code and Cursor."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/agentic-coding"
 quiz:
   - question: "The result the agent built from the plan is not what you expected. What does the Cursor team suggest?"
@@ -17,7 +17,7 @@ quiz:
       - "They do not write commit messages"
       - "They only cover the last hour"
       - "They only work in plan mode"
-      - "They only cover changes made with the agent's file-editing tools; terminal commands and remote actions such as deploys are not covered"
+      - "They only cover files the agent edited with its own file tools; files changed only by a terminal command and remote actions such as deploys are not covered"
     answer: 3
     explanation: "So commit small and often; each commit is a save point you can return to when the agent next goes wrong."
   - question: "What do you gain by giving \"look at every `fetch` call in the project and report those without error handling\" to a subagent?"
@@ -78,7 +78,7 @@ In frontend work this means giving the agent the component tests you wrote in th
 
 Commit small and often. Every commit is a checkpoint you can return to the next time the agent gets something wrong. [Addy Osmani](https://addyosmani.com)'s rule is clear: do not commit code you cannot explain.[^6]
 
-`/rewind` rolls the code, the conversation or both back to an earlier request, which makes the bolder approach cheap to try.[^5] [!claudeCode]'s checkpoints still don't replace git, though. They cover only the changes the agent made with its file-editing tools, not terminal commands or operations on remote systems *(a deploy, a database)*.[^1][^5]
+`/rewind` rolls the code, the conversation or both back to an earlier request, which makes the bolder approach cheap to try.[^5] [!claudeCode]'s checkpoints still don't replace git, though. They cover only the files the agent edited with its own file tools. They do not roll back a file that only a terminal command changed, or operations on remote systems *(a deploy, a database)*.[^1][^5]
 
 > [!TIP]
 >
@@ -122,7 +122,7 @@ In [!claudeCode] you restrict the tools with `tools`. In [!cursor] the equivalen
 
 > [!TIP]
 >
-> **Keep the writer and the checker separate.** One session writes the code, and another session or a subagent reviews it in a clean context, with no attachment to what was just written.[^5] In the terminal, `/code-review` reviews the diff in a fresh subagent that never saw the conversation.[^5] [!cursor]'s `verifier` example is the same idea: it tests the work the agent called "done" with suspicion instead of taking the claim at face value.[^8]
+> **Keep the writer and the checker separate.** One session writes the code, and another session or a subagent reviews it in a clean context, with no attachment to what was just written.[^5] In the terminal, `/code-review` reviews the diff in a fresh subagent that never saw the conversation.[^5] Put your team's review rules in a `REVIEW.md` at the repository root on the default branch and `/code-review` follows them too.[^9] [!cursor]'s `verifier` example is the same idea: it tests the work the agent called "done" with suspicion instead of taking the claim at face value.[^8]
 
 > [!WARNING]
 >
@@ -141,13 +141,17 @@ Running several agents at once is in [Parallel agents](/academy/ai/parallel-agen
 
 > [!TIP]
 >
-> You can watch Cat Wu and [Boris Cherny](https://borischerny.com), who build [!claudeCode], talk about how they use plan mode and subagents in their own workflows.[^9]
+> You can watch Cat Wu and [Boris Cherny](https://borischerny.com), who build [!claudeCode], talk about how they use plan mode and subagents in their own workflows.[^10]
 
 ## Try it yourself
 
 1. Pick a small feature that touches a few files (sorting the product list by price, say). Ask for it in plan mode, read the plan, then delete or add a step and have it implemented.
 2. For the same feature, have the tests written first, watch them fail, then have code written until they pass. Note how many rounds it took.
 3. Have a subagent answer *"are there accessibility problems in this change? only report them"*. If you are in [!claudeCode], use `/context` to see how much the main conversation's context moved.
+
+## Going deeper
+
+- **Full course:** Claude Academy, "Claude Code 101" and "Introduction to subagents"; your first tasks with Claude Code and handing work to subagents.[^11][^12]
 
 ## Sources
 
@@ -158,5 +162,8 @@ Running several agents at once is in [Parallel agents](/academy/ai/parallel-agen
 5. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Asking for proof, `/rewind`, `/code-review`, what subagents cost, and independent review.
 6. [Addy Osmani: My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/) *(article)* — Frequent commits, not committing code you cannot explain, and using the agent under supervision.
 7. [Claude Code: Subagents](https://code.claude.com/docs/en/sub-agents) *(doc)* — What a subagent is, when to use one, how to write one.
-8. [Cursor: Subagents](https://cursor.com/docs/subagents) *(doc)* — Subagents in Cursor, running them in parallel and their cost.
-9. [Every: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/how-to-use-claude-code-like-the-people-who-built-it) *(video)* — How Claude Code's own developers use plan mode, subagents and code review.
+8. [Grok Build (Cursor): Subagents](https://docs.grok.com/build/agents-window/subagents) *(doc)* — Subagents in Cursor, running them in parallel and their cost.
+9. [Claude Code: Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) *(doc)* — How `/code-review` runs in a subagent and follows `CLAUDE.md` and `REVIEW.md` rules.
+10. [Every: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/how-to-use-claude-code-like-the-people-who-built-it) *(video)* — How Claude Code's own developers use plan mode, subagents and code review.
+11. [Claude Academy: Claude Code 101](https://academy.claude.com/courses/claude-code-101) *(doc)* — 12 lessons, about 1.5 hours. An introduction to using Claude Code on your own codebase.
+12. [Claude Academy: Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents) *(doc)* — 4 lessons, about 45 minutes. Handing work to subagents that run in their own context window and return a summary.

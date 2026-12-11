@@ -1,7 +1,7 @@
 ---
 title: "tsconfig ve strict mod"
 description: "Derleyici ayarları, strict bayrakları ve CI'da tip kontrolü."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/tsconfig-and-strict-mode"
 quiz:
   - question: "`first`'in tipi nedir?"
@@ -154,7 +154,7 @@ import { formatPrice, type CartItem } from "./cart";
 
 ## Vite şablonundaki üç dosya
 
-`npm create vite@latest -- --template react-ts` *(create-vite 9.3)* üç dosya üretir:
+`npm create vite@latest -- --template react-ts` *(create-vite 9.4)* üç dosya üretir:
 
 | Dosya | Kapsam |
 | :-- | :-- |

@@ -1,7 +1,7 @@
 ---
 title: "Tool calling ve structured output"
 description: "Modelin fonksiyon çağırması, Zod şemasıyla yapılandırılmış çıktı ve kullanıcı onayı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/tool-calling-and-structured-output"
 quiz:
   - question: "Araç kullanan bir route'ta `stopWhen` verilmezse ne olur?"
@@ -448,6 +448,11 @@ Model seçerken araç çağırma doğruluğunu Berkeley Function Calling Leaderb
 3. `execute` içinden bir hata fırlatın ve Ağ sekmesinde `errorText` alanında neyin geldiğine bakın. Sonra hatayı loglayıp genel mesajla yeniden fırlatın.
 4. Serbest metinden form alanlarını çıkaran bir `Output.object` yazın. Şemaya uymayan bir çıktıyı bilerek üretip `NoObjectGeneratedError`'ı yakalayın ve `error.text`'i loglayın.
 
+## Detaylı öğrenmek için
+
+- **Resmi doküman:** AI SDK "Tool Calling"; `tool()`, `stopWhen`, araç hataları ve `toolApproval` ayrıntıları.[^1]
+- **Kurs:** [!anthropic] Claude Academy, "Tool use with the Messages API"; araç açıklamaları, strict tool use, paralel ve akan araç çağrıları, prompt caching ile maliyeti düşürme. Örnekler AI SDK ile değil, Python SDK ile doğrudan Claude Messages API üzerinden yazılmış.[^9]
+
 ## Kaynaklar
 
 1. [AI SDK: Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) *(doc)* — `tool()`, `inputSchema`, `stopWhen`, hata davranışı ve `toolApproval`.
@@ -458,3 +463,4 @@ Model seçerken araç çağırma doğruluğunu Berkeley Function Calling Leaderb
 6. [Geng ve ark.: JSONSchemaBench](https://arxiv.org/abs/2501.10868) *(research)* — 10.000 gerçek JSON şemasında kısıtlı çözümleme çerçevelerinin ve sağlayıcıların kapsaması.
 7. [Tam ve ark.: Let Me Speak Freely?](https://arxiv.org/abs/2408.02442) *(research)* — Format kısıtlarının LLM akıl yürütme performansına etkisi.
 8. [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) *(research)* — Araç çağırma doğruluğunu ölçen sıralama, V4.
+9. [Claude Academy: Tool use with the Messages API](https://academy.claude.com/courses/tool-use-with-the-messages-api) *(doc)* — 9 ders, yaklaşık 1,5 saat. Araç açıklamaları, strict tool use, paralel ve akan araç çağrıları, prompt caching; örnekler Python SDK ile.

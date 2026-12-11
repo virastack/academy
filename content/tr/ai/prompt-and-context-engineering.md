@@ -1,7 +1,7 @@
 ---
 title: "Prompt ve context engineering"
 description: "İyi istek yazma, doğru bağlam verme, CLAUDE.md/AGENTS.md ve proje kural dosyaları."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/prompt-and-context-engineering"
 quiz:
   - question: "20.000 token'ı aşan bir log yapıştırıp onunla ilgili soru soracaksınız. Hangi sıralama önerilir?"
@@ -221,7 +221,7 @@ Next.js'e özel kurulum *(paketle gelen doküman, `AGENTS.md` içeriği)* [AI ag
 5. [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory) *(doc)* — CLAUDE.md konumları, `CLAUDE.local.md`, AGENTS.md okuma kuralları, `.claude/rules/` ve `/doctor prompt-audit`.
 6. [Claude Code: How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works) *(doc)* — Bağlam dolunca özetleme ve `Compact Instructions`.
 7. [AGENTS.md](https://agents.md) *(doc)* — Açık format, desteklenen araçlar ve iç içe dosyalar.
-8. [Cursor: Rules](https://cursor.com/docs/rules) *(doc)* — `.mdc` kural türleri, `globs` ve yazım önerileri.
+8. [Grok Build (Cursor): Rules](https://docs.grok.com/build/agents-window/rules) *(doc)* — `.mdc` kural türleri, `globs` ve yazım önerileri.
 9. [ETH Zürih: Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) *(research)* — Bağlam dosyalarının başarı ve maliyete etkisi.
 10. [Addy Osmani: Stop Using /init for AGENTS.md](https://addyosmani.com/blog/agents-md/) *(article)* — Üretilen dosyaların neden zarar verebileceği ve iki çalışmanın özeti.
 11. [GitHub: How to write a great agents.md](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/) *(article)* — 2.500+ repodan çıkan altı alan ve üç kademeli sınırlar.

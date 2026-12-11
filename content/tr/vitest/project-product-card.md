@@ -1,7 +1,7 @@
 ---
 title: "Ürün kartı"
 description: "E-ticaret ürün kartı için adım adım test."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/project-product-card"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Showing errors and accessibility"
 description: "Attaching the error to the field, focus and timing."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/errors-and-accessibility"
 quiz:
   - question: "The form has an error summary at the top that takes focus on submit. Why are the field messages not given `role=\"alert\"` as well?"
@@ -248,5 +248,5 @@ Write a separate message per rule: empty, too short, too long and the wrong form
 8. [GOV.UK Design System: Validation](https://design-system.service.gov.uk/patterns/validation/) *(doc)* — Validating on submit, and not validating while the user types.
 9. [GOV.UK Design System: Error summary](https://design-system.service.gov.uk/components/error-summary/) *(doc)* — Where the summary goes, focus, links to the fields, and the "Error:" title prefix.
 10. [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/) *(doc)* — Where the message goes and how to write it.
-11. [Adrian Roselli](https://adrianroselli.com/): [Avoid Default Field Validation](https://adrianroselli.com/2019/02/avoid-default-field-validation.html) *(article)* — February 2019, updated August 2023. Stating that a field is required in the visible label, and passing states to assistive technology.
+11. [Adrian Roselli](https://adrianroselli.com/): [Avoid Default Field Validation](https://adrianroselli.com/2019/02/avoid-default-field-validation.html) *(article)* — February 2019, updated October 2025. Stating that a field is required in the visible label, and passing states to assistive technology.
 12. [W3C: Understanding SC 1.3.5 Identify Input Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) *(doc)* — Identifying the input's purpose with `autocomplete`.

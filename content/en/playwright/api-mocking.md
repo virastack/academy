@@ -1,7 +1,7 @@
 ---
 title: "API mocking"
 description: "page.route, changing the response and the request fixture."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/api-mocking"
 quiz:
   - question: "Why might the empty-list message not show?"

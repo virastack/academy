@@ -1,7 +1,7 @@
 ---
 title: "Spec-driven development"
 description: "Having the agent write a spec and a task list first, then implementing task by task and keeping the spec current."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/spec-driven-development"
 quiz:
   - question: "What is the main difference between plan mode and a spec file?"

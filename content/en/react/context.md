@@ -1,7 +1,7 @@
 ---
 title: "Context"
 description: "Sharing without prop drilling, using it with a reducer, and its limits."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/context"
 quiz:
   - question: "There is no `ThemeContext` provider in the tree. What does `PriceTag` read?"

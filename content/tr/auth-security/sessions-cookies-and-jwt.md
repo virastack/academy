@@ -1,7 +1,7 @@
 ---
 title: "Oturum, cookie ve JWT"
 description: "Sunucu oturumu ile JWT farkı, cookie bayrakları ve token'ın nerede saklanacağı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/sessions-cookies-and-jwt"
 quiz:
   - question: "Bu token'ı ele geçiren ama `secret`'ı bilmeyen biri ne yapabilir?"

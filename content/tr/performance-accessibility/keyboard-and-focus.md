@@ -1,7 +1,7 @@
 ---
 title: "Klavye ve odak yönetimi"
 description: "Klavye ile gezinme ve görünür odak."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/keyboard-and-focus"
 quiz:
   - question: "`tabindex=\"-1\"` ne yapar?"

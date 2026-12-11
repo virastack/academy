@@ -1,10 +1,10 @@
 ---
 title: "AI agent'larla Next.js"
 description: "Paketle gelen doküman, AGENTS.md, MCP, hata prompt'ları ve Next.js skill'leri."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/ai-agents"
 quiz:
-  - question: "Bir AI agent'ın önerilerinden hangisi Next.js 16.4'e uygun güncel kalıptır?"
+  - question: "Bir AI agent'ın önerilerinden hangisi Next.js 16.5'e uygun güncel kalıptır?"
     options:
       - "`import { useRouter } from \"next/router\"`"
       - "`export const revalidate = 60`"
@@ -34,7 +34,7 @@ quiz:
 
 Next.js son iki yılda hızlı değişti. Bir modelin eğitim verisi çoğu zaman kurulu sürümden eskidir ve eski kalıpları önerir.[^1] Bu rehberde gördüğünüz değişikliklerin AI çıktısında sık görülen eski hâlleri:
 
-| Eski öneri | Next.js 16.4'te |
+| Eski öneri | Next.js 16.5'te |
 | :-- | :-- |
 | `middleware.ts` | `proxy.ts` |
 | `export const revalidate = 60`, `dynamic = "force-static"` | `"use cache"` ve `cacheLife` |
@@ -57,12 +57,17 @@ Next.js 16.2'den beri doküman paketin içinde, `node_modules/next/dist/docs/` a
 
 This version has breaking changes — APIs, conventions, and file structure may all differ
 from your training data. Read the relevant guide in `node_modules/next/dist/docs/`
-before writing any code. Heed deprecation notices.
+(resolved from this file's directory; in monorepos the `next` package may not be visible
+from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at
+`node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only
+re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
 ```
 
-Next.js yalnızca işaretler arasındaki kısmı yönetir; dosyanın geri kalanına kendi kurallarınızı yazabilirsiniz. Kapatmak için `next.config.ts`'te `agentRules: false`.[^4]
+Next.js yalnızca işaretler arasındaki kısmı yönetir; dosyanın geri kalanına kendi kurallarınızı yazabilirsiniz. `next dev` bu bloğu her başlangıçta yeniden yazar; silerseniz geri gelir, o yüzden commit'leyin. Kapatmak için `next.config.ts`'te `agentRules: false`.[^4]
 
 Neden skill değil de `AGENTS.md`? Vercel'in Next.js 16 değerlendirmesinde `AGENTS.md`'ye gömülü sıkıştırılmış bir doküman dizini testlerin %100'ünü geçti; skill tabanlı yaklaşım en iyi ihtimalle %79'da kaldı. Vakaların %56'sında agent skill'i hiç çağırmamıştı.[^5] Sonuç: her zaman bağlamda duran bilgi, agent'ın gerektiğinde araması gereken bilgiyi yener.
 
@@ -99,7 +104,7 @@ Agent'ın değişikliğini doğrulaması için hem framework'ün hem tarayıcın
 
 ## Next.js skill'leri
 
-Doküman bilgiyi verir, skill'ler ise **çok adımlı işleri** sıralar. Next.js ekibinin kendi skill'leri:[^1][^7]
+Doküman bilgiyi verir, skill'ler ise **çok adımlı işleri** sıralar. Next.js ekibinin kendi skill'leri:[^1][^7][^8]
 
 | Skill | Ne yapar |
 | :-- | :-- |
@@ -108,6 +113,7 @@ Doküman bilgiyi verir, skill'ler ise **çok adımlı işleri** sıralar. Next.j
 | `next-cache-components-optimizer` | Bir sayfanın statik kabuğunu büyütür; önce başarısız bir `instant()` testi yazar |
 | `next-partial-prefetching-adoption` | Uygulamayı Partial Prefetching'e taşır |
 | `next-bundle-optimizer` | Turbopack'in bundle analizine bakıp client paketini küçültür *(16.4)* |
+| `next-performance` | Yavaşlığın sunucu isteğinden mi tarayıcıdaki JavaScript'ten mi geldiğini teşhis eder *(16.5)* |
 
 ```command
 npx skills add vercel/next.js --skill next-dev-loop
@@ -119,11 +125,13 @@ npx skills add vercel/next.js --skill next-dev-loop
 
 ## Agent ile sürüm güncellemek
 
-`next upgrade --agent`, yeni sürümün geçiş rehberlerini toplar ve işi agent'a devreder; agent değişikliği yapar ve uygulamayı doğrular. 16.4'te deneysel ve `canary` sürümüyle çalışıyor:[^8]
+`next upgrade --agent`, yeni sürümün geçiş rehberlerini toplar ve işi agent'a devreder; agent değişikliği yapar ve uygulamayı doğrular. Hâlâ deneysel; en güncel güncelleme aracını kullanmak için `canary` sürümüyle çalıştırılır:[^9]
 
 ```bash
 npx next@canary upgrade --agent=latest
 ```
+
+16.5 ile gelen `next upgrade --ci` aynı işi GitHub Actions'a taşır: her gün yeni sürüm olup olmadığına bakan bir iş akışı kurar; uygun sürüm çıkınca agent uygulamayı günceller ve bir pull request açar.[^8][^9]
 
 > [!DO]
 >
@@ -152,4 +160,5 @@ npx next@canary upgrade --agent=latest
 5. [Vercel: AGENTS.md outperforms skills in our agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) *(article)* — Ocak 2026. `AGENTS.md`'de doküman dizini %100, skill'ler en fazla %79; skill'in vakaların %56'sında çağrılmaması.
 6. [Next.js: Next.js MCP Server](https://nextjs.org/docs/app/guides/mcp) *(doc)* — `/_next/mcp`, `next-devtools-mcp` ve çalışma zamanı araçları.
 7. [Next.js: skills](https://github.com/vercel/next.js/tree/canary/skills) *(repo)* — Next.js ekibinin skill'lerinin kaynağı.
-8. [Next.js: Upgrade with a coding agent](https://nextjs.org/docs/app/guides/upgrading/agent-upgrade) *(doc)* — `next upgrade --agent` ve güncelleme politikaları.
+8. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — 2 Aralık 2026. `next-performance` skill'i ve `next upgrade --ci`.
+9. [Next.js: Upgrade with a coding agent](https://nextjs.org/docs/app/guides/upgrading/agent-upgrade) *(doc)* — `next upgrade --agent`, güncelleme politikaları ve `--ci` ile zamanlanmış güncelleme.

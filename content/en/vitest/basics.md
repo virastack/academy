@@ -1,7 +1,7 @@
 ---
 title: "Basics"
 description: "The first test, render, expect and matchers."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/basics"
 quiz:
   - question: "Why can this test fail?"

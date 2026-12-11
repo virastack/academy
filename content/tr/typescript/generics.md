@@ -1,7 +1,7 @@
 ---
 title: "Generic'ler"
 description: "Tipe göre çalışan, yeniden kullanılabilir fonksiyon ve tipler."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/generics"
 quiz:
   - question: "`firstName`'in tipi nedir?"

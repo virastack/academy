@@ -1,7 +1,7 @@
 ---
 title: "Server Actions"
 description: "Forms and mutations, useActionState, updating the cache and security."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/server-actions"
 quiz:
   - question: "You use a Server Action only in a form on the admin page. Which is true?"

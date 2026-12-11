@@ -1,7 +1,7 @@
 ---
 title: "Product card"
 description: "A step-by-step test for an e-commerce product card."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/project-product-card"
 ---
 

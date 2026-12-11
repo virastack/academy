@@ -1,7 +1,7 @@
 ---
 title: "Zod ile şema ve doğrulama"
 description: "Şema, tip çıkarımı, hata mesajları ve dönüşüm."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/zod-schema-and-validation"
 quiz:
   - question: "Kullanıcı planı seçmedi ve iki şifre farklı. Hangi hatalar görünür?"

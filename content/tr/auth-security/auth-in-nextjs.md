@@ -1,7 +1,7 @@
 ---
 title: "Next.js'te auth"
 description: "Auth kütüphanesi seçimi, giriş, oturum okuma ve proxy ile yönlendirme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/auth-in-nextjs"
 quiz:
   - question: "Tarayıcıya elle `better-auth.session_token=forged` cookie'si eklenip `/dashboard` açılırsa ne olur?"

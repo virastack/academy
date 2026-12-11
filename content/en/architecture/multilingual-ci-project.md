@@ -1,7 +1,7 @@
 ---
 title: "A multilingual page and a CI pipeline"
 description: "Translating an existing page into two languages and tying the lint, type and test checks to CI."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/multilingual-ci-project"
 ---
 
@@ -195,9 +195,9 @@ Finally, make the `quality` and `e2e` jobs *required status checks* on GitHub. T
 
 ## Sources
 
-1. [next-intl: App Router with i18n routing](https://next-intl.dev/docs/getting-started/app-router/with-i18n-routing) *(doc)* — `routing.ts`, `proxy.ts`, `navigation.ts`, `request.ts` and the `[locale]` segment.
+1. [next-intl: Setup locale-based routing](https://next-intl.dev/docs/routing/setup) *(doc)* — `routing.ts`, `proxy.ts`, `navigation.ts`, `request.ts` and the `[locale]` segment.
 2. [next-intl: Configuration](https://next-intl.dev/docs/usage/configuration) *(doc)* — `timeZone`, `messages` and `formats` inside `getRequestConfig`.
-3. [next-intl: Messages](https://next-intl.dev/docs/usage/messages) *(doc)* — The ICU argument syntax, the `plural` categories and exact matches.
+3. [next-intl: Rendering translations](https://next-intl.dev/docs/usage/translations) *(doc)* — The ICU argument syntax, the `plural` categories and exact matches.
 4. [MDN: Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat) *(doc)* — The `currency` and `currencyDisplay` options.
 5. [Next.js: Preserving UI state](https://nextjs.org/docs/app/guides/preserving-ui-state) *(doc)* — Previous pages being hidden with `<Activity>` and kept in the DOM under `cacheComponents`.
 6. [pnpm: Continuous Integration](https://pnpm.io/continuous-integration) *(doc)* — GitHub Actions with `pnpm/setup`, caching and the `packageManager` field.

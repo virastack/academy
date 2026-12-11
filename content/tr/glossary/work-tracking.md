@@ -1,7 +1,7 @@
 ---
 title: "İş takibi"
 description: "Jira, ticket yazma, backlog, önceliklendirme ve estimation."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "glossary/work-tracking"
 ---
 
@@ -54,7 +54,7 @@ Takımlar genellikle kendi eşik değerini belirler, örneğin 13 ya da 21 puan.
 2. [Atlassian: Jira work items overview](https://www.atlassian.com/software/jira/guides/issues/overview) *(doc)* — Issue'ların artık work item adını taşıdığı ve varsayılan türler: epic, story, task, bug, sub-task.
 3. [Bugzilla: Bug Writing Guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html) *(doc)* — Yeniden üretme adımlarının hata kaydının en önemli parçası olması, beklenen ve gerçekleşen sonucun ayrı yazılması, kısa ve tekil başlık.
 4. [The Scrum Guide (2020)](https://scrumguides.org/scrum-guide.html) *(doc)* — Resmi Scrum tanımı: sorumluluklar, sprint, olaylar, süreler ve backlog. Ken Schwaber ve Jeff Sutherland, 2020.
-5. [Mountain Goat Software: What Are Agile Story Points?](https://www.mountaingoatsoftware.com/blog/what-are-story-points) *(article)* — Story point'in efor, karmaşıklık, risk ve belirsizliği birlikte ölçtüğü, önemli olanın oranlar olduğu. Mike Cohn.
-6. [Mountain Goat Software: Planning Poker](https://www.mountaingoatsoftware.com/agile/planning-poker) *(article)* — Gizli oylama, en yüksek ve en düşük tahmini verenlerin gerekçesini anlatması ve 0, 1, 2, 3, 5, 8, 13, 20, 40, 100 destesi.
+5. [Mountain Goat Software: What Are Agile Story Points?](https://www.mountaingoatsoftware.com/agile/what-are-story-points) *(article)* — Story point'in efor, karmaşıklık, risk ve belirsizliği birlikte ölçtüğü, önemli olanın oranlar olduğu. Mike Cohn.
+6. [Mountain Goat Software: Planning Poker](https://www.mountaingoatsoftware.com/agile/story-points/planning-poker) *(article)* — Gizli oylama, en yüksek ve en düşük tahmini verenlerin gerekçesini anlatması ve 0, 1, 2, 3, 5, 8, 13, 20, 40, 100 destesi.
 7. [Agile Alliance: Velocity](https://www.agilealliance.org/glossary/velocity/) *(article)* — Velocity'nin bir iterasyonda tamamlanan story'lerin toplam tahmini olması.
-8. [Mountain Goat Software: Five Simple but Powerful Ways to Split User Stories](https://www.mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories) *(article)* — SPIDR: Spike, Path, Interfaces, Data, Rules ile story bölme teknikleri.
+8. [Mountain Goat Software: Five Simple but Powerful Ways to Split User Stories](https://www.mountaingoatsoftware.com/agile/five-simple-but-powerful-ways-to-split-user-stories) *(article)* — SPIDR: Spike, Path, Interfaces, Data, Rules ile story bölme teknikleri.

@@ -1,7 +1,7 @@
 ---
 title: "CSS"
 description: "Seçiciler, kutu modeli ve sayfa düzeni."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/css"
 quiz:
   - question: "Paragraf hangi renkte görünür?"

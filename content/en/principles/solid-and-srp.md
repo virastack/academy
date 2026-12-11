@@ -1,7 +1,7 @@
 ---
 title: "SOLID and SRP"
 description: "Separating responsibilities and managing dependencies, with React examples."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "principles/solid-and-srp"
 quiz:
   - question: "According to Robert C. Martin, what does the Single Responsibility Principle mean?"

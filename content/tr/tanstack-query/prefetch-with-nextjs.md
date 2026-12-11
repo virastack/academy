@@ -1,7 +1,7 @@
 ---
 title: "Next.js ile prefetch"
 description: "Server Component'te başlatıp akıtmak, HydrationBoundary ve veri sahipliği."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/prefetch-with-nextjs"
 quiz:
   - question: "Sunucuda neden her istek için yeni bir `QueryClient` oluşturuluyor?"

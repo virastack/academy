@@ -1,7 +1,7 @@
 ---
 title: "Dynamic fields and multi-step forms"
 description: "useFieldArray, Controller and validating step by step."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/dynamic-and-multi-step-forms"
 quiz:
   - question: "What is the right key in a `useFieldArray` list?"

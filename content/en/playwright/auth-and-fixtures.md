@@ -1,7 +1,7 @@
 ---
 title: "Auth and fixtures"
 description: "Writing fixtures, storageState, roles and isolation."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/auth-and-fixtures"
 quiz:
   - question: "Why does the `toHaveURL` line before `storageState` matter?"
@@ -222,7 +222,7 @@ The setup project gives **the same account** to all the tests. The documentation
 [Martin Fowler](https://martinfowler.com/) describes this as a lack of isolation: every test should start from a known initial state and pass whatever order it runs in.[^4] The options:
 
 1. **The test that changes data opens its own session.** In this guide's project the demo server gives every session its own copy of the orders; the cancel test signs in itself and the other tests are unaffected.
-2. **An account per worker.** A worker-scoped fixture opens its own account for every worker with `workerInfo.workerIndex`.[^2]
+2. **An account per worker.** A worker-scoped fixture opens its own account for every worker with `test.info().parallelIndex`.[^2]
 3. **The test creates its own data.** Create a new order through the API before the test and cancel that one; do not touch anyone else's data.
 
 ```ts

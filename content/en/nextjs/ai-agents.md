@@ -1,10 +1,10 @@
 ---
 title: "Next.js with AI agents"
 description: "The bundled documentation, AGENTS.md, MCP, error prompts and the Next.js skills."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/ai-agents"
 quiz:
-  - question: "Which of an AI agent's suggestions is the current pattern for Next.js 16.4?"
+  - question: "Which of an AI agent's suggestions is the current pattern for Next.js 16.5?"
     options:
       - "`import { useRouter } from \"next/router\"`"
       - "`export const revalidate = 60`"
@@ -34,7 +34,7 @@ quiz:
 
 Next.js has changed quickly over the last two years. A model's training data is usually older than the installed version, and it suggests the old patterns.[^1] The older forms of the changes in this guide, as they commonly turn up in AI output:
 
-| Old advice | In Next.js 16.4 |
+| Old advice | In Next.js 16.5 |
 | :-- | :-- |
 | `middleware.ts` | `proxy.ts` |
 | `export const revalidate = 60`, `dynamic = "force-static"` | `"use cache"` and `cacheLife` |
@@ -57,12 +57,17 @@ Since Next.js 16.2 the documentation ships inside the package, under `node_modul
 
 This version has breaking changes — APIs, conventions, and file structure may all differ
 from your training data. Read the relevant guide in `node_modules/next/dist/docs/`
-before writing any code. Heed deprecation notices.
+(resolved from this file's directory; in monorepos the `next` package may not be visible
+from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at
+`node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only
+re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
 ```
 
-Next.js only manages the part between the markers; you can write your own rules in the rest of the file. To turn it off, set `agentRules: false` in `next.config.ts`.[^4]
+Next.js only manages the part between the markers; you can write your own rules in the rest of the file. `next dev` rewrites this block on every startup; if you delete it, it comes back, so commit it. To turn it off, set `agentRules: false` in `next.config.ts`.[^4]
 
 Why `AGENTS.md` rather than a skill? In Vercel's evaluation for Next.js 16, a compressed documentation index embedded in `AGENTS.md` passed 100% of the tests, while the skill-based approach reached 79% at best. In 56% of the cases the agent never called the skill at all.[^5] The conclusion: information that is always in the context beats information the agent has to go looking for.
 
@@ -99,7 +104,7 @@ For an agent to verify its change, it needs to know what both the framework and 
 
 ## The Next.js skills
 
-The documentation provides knowledge; skills sequence **multi-step jobs**. The Next.js team's own skills:[^1][^7]
+The documentation provides knowledge; skills sequence **multi-step jobs**. The Next.js team's own skills:[^1][^7][^8]
 
 | Skill | What it does |
 | :-- | :-- |
@@ -108,6 +113,7 @@ The documentation provides knowledge; skills sequence **multi-step jobs**. The N
 | `next-cache-components-optimizer` | Grows a page's static shell; it writes a failing `instant()` test first |
 | `next-partial-prefetching-adoption` | Migrates the application to Partial Prefetching |
 | `next-bundle-optimizer` | Looks at Turbopack's bundle analysis and shrinks the client bundle *(16.4)* |
+| `next-performance` | Diagnoses whether a slowdown comes from a server request or from JavaScript in the browser *(16.5)* |
 
 ```command
 npx skills add vercel/next.js --skill next-dev-loop
@@ -119,11 +125,13 @@ The method of the `optimizer` skills is a good habit: describe the behaviour you
 
 ## Upgrading with an agent
 
-`next upgrade --agent` gathers the new version's migration guides and hands the work to the agent; the agent makes the change and verifies the application. In 16.4 it is experimental and works with the `canary` release:[^8]
+`next upgrade --agent` gathers the new version's migration guides and hands the work to the agent; the agent makes the change and verifies the application. It is still experimental and runs with the `canary` release so that you get the newest upgrade tooling:[^9]
 
 ```bash
 npx next@canary upgrade --agent=latest
 ```
+
+`next upgrade --ci`, new in 16.5, moves the same job to GitHub Actions: it sets up a workflow that checks for a new release every day; when a matching release ships, the agent upgrades the app and opens a pull request.[^8][^9]
 
 > [!DO]
 >
@@ -152,4 +160,5 @@ npx next@canary upgrade --agent=latest
 5. [Vercel: AGENTS.md outperforms skills in our agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) *(article)* — January 2026. A documentation index in `AGENTS.md` at 100%, skills at 79% at best, and the skill not being called in 56% of the cases.
 6. [Next.js: Next.js MCP Server](https://nextjs.org/docs/app/guides/mcp) *(doc)* — `/_next/mcp`, `next-devtools-mcp` and the runtime tools.
 7. [Next.js: skills](https://github.com/vercel/next.js/tree/canary/skills) *(repo)* — The source of the Next.js team's skills.
-8. [Next.js: Upgrade with a coding agent](https://nextjs.org/docs/app/guides/upgrading/agent-upgrade) *(doc)* — `next upgrade --agent` and the upgrade policies.
+8. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — December 2, 2026. The `next-performance` skill and `next upgrade --ci`.
+9. [Next.js: Upgrade with a coding agent](https://nextjs.org/docs/app/guides/upgrading/agent-upgrade) *(doc)* — `next upgrade --agent`, the upgrade policies and scheduled upgrades with `--ci`.

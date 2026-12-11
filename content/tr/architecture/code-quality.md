@@ -1,7 +1,7 @@
 ---
 title: "Kod kalitesi ve ekip standartları"
 description: "ESLint, Prettier, commit kuralları ve CI ile otomatik kontrol."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/code-quality"
 quiz:
   - question: "Husky ve lint-staged kurulu olduğu hâlde aynı kontroller neden CI'da da çalışmalıdır?"
@@ -57,8 +57,8 @@ Bu bir görüş meselesi. Önemli olan ekibin tek bir araç setinde ve tek bir a
 | --- | --- | --- |
 | **ESLint** + **Prettier** | ESLint kod kalitesini, Prettier biçimi denetler. `eslint-config-prettier` çakışan kuralları kapatır[^4] | `eslint-plugin-prettier` önerilmiyor: editörde çok sayıda kırmızı çizgi çıkarıyor, Prettier'ı doğrudan çalıştırmaktan yavaş ve araya fazladan bir katman ekliyor[^4] |
 | Yalnızca ESLint | Biçimlendirmeyi de ESLint kuralları ve eklentileriyle yapar, kaydederken otomatik düzeltir[^2] | [Anthony Fu](https://antfu.me)'nun hazır ESLint ayar kütüphanesi gibi görüş sahibi bir ayara bağlanırsınız[^2] |
-| **Biome** | Formatter, linter ve import düzenlemeyi tek araçta yapar, `biome check` hepsini tek geçişte çalıştırır[^5] | ESLint eklenti kuralları otomatik taşınmaz, elle yazılır[^6] |
-| **Oxlint** | Rust tabanlı linter. Dokümana göre ESLint'ten 50-100 kat hızlı, 870'ten fazla kural içeriyor[^7] | Hız iddiası dokümanın kendi ölçümü. Tip bilgili lint için tsgo kullanıyor, JS eklentileri alpha aşamasında[^7] |
+| **Biome** | Formatter, linter ve import düzenlemeyi tek araçta yapar, `biome check` hepsini tek geçişte çalıştırır[^5] | Taşınan kurallar ESLint'teki gibi birebir davranmayabilir: bazı seçenekler yok, bazı kurallar bilerek farklı[^6] |
+| **Oxlint** | Rust tabanlı linter. Dokümana göre ESLint'ten 50-100 kat hızlı, 885'ten fazla kural içeriyor[^7] | Hız iddiası dokümanın kendi ölçümü. Tip bilgili lint TypeScript 7 tabanlı iki backend'den biriyle çalışıyor *(`tsgolint`, `tsrs`)*, JS eklentileri alpha aşamasında[^7] |
 
 Prettier'ın yaklaşımı bilinçli kısıtlamaya dayanıyor: yalnızca kodu *yazdırıyor*, dönüştürmüyor ve önceliği davranışı aynı tutmak.[^8] Biome'a geçiş gerekçesini Web Dev Simplified'ın videosu da hız ve tek ayar üzerinden anlatıyor.[^9]
 
@@ -132,7 +132,7 @@ pnpm exec biome check --write   # güvenli düzeltmeleri uygular
 pnpm exec biome ci              # CI için
 ```
 
-Mevcut projeyi taşıyorsanız `biome migrate eslint --write` ve `biome migrate prettier --write` komutları kuralları ve ayarları çevirir. Taşıma yalnızca birebir aynı kuralları alır, `--include-inspired` ile Biome'un ilham aldığı kuralları da ekleyebilirsiniz. Eklenti kuralları elle taşınır ve Prettier çıktısı birebir aynı olmayabilir.[^6] Sonra ESLint, Prettier ve eklentilerini kaldırın.[^6]
+Mevcut projeyi taşıyorsanız `biome migrate eslint --write` ve `biome migrate prettier --write` komutları kuralları ve ayarları çevirir. Taşıma yalnızca birebir aynı kuralları alır, `--include-inspired` ile Biome'un ilham aldığı kuralları da ekleyebilirsiniz. Taşınan kurallar ESLint'teki gibi birebir davranmayabilir, Prettier çıktısında da farklar kalabilir.[^6] Sonra ESLint, Prettier ve eklentilerini kaldırın.[^6]
 
 ## Commit öncesi kontrol: Husky ve lint-staged
 
@@ -227,7 +227,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install pnpm and Node.js
-        uses: pnpm/setup@c9883cc79df532ad1a7b81bf9ab944ceb090d65c # v2.0.0
+        uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
         with:
           runtime: node@24
           cache: true
@@ -238,7 +238,7 @@ jobs:
 
 - `pnpm/setup` pnpm'i, Node.js'i kurar ve bağımlılıkları yükler. `cache: true` pnpm store'unu önbelleğe alır. pnpm CI ortamında kilit dosyasını otomatik dondurur, ayrıca bayrak vermeniz gerekmez.[^19]
 - pnpm sürümü `package.json`'daki `packageManager` alanından okunur, workflow'u güncellemeniz gerekmez.[^19]
-- Pinlenmiş `pnpm/setup` satırı ve diğer sürümler pnpm dokümanındaki örnekten alındı.[^19] Siz de eylemleri bir commit SHA'sına sabitleyebilirsiniz.
+- Pinlenmiş `pnpm/setup` satırı pnpm dokümanındaki örnekten alındı.[^19] Siz de eylemleri bir commit SHA'sına sabitleyebilirsiniz.
 
 Lint ve tip kontrolünün ötesinde test, imaj ve deploy aşamalarını içeren tam hat [CI/CD (GitHub Actions)](/academy/production/cicd) dersinde.
 
@@ -289,9 +289,9 @@ Otomasyon biçimi çözdükten sonra insan incelemesi tasarıma bakar. Google'ı
 2. [Lint Like a Senior Developer w/ eslint + husky + lint staged + github actions](https://www.youtube.com/watch?v=Kr4VxMbF3LY) *(video)* — Anthony Fu'nun ESLint ayarıyla React/Vite projesinde lint on save, Husky ile pre-commit, lint-staged ve GitHub Actions'ta PR başına lint. Mart 2025.
 3. [GitHub: About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) *(doc)* — Zorunlu durum kontrolleri, sıkı mod ve benzersiz iş adı uyarısı.
 4. [Prettier: Integrating with Linters](https://prettier.io/docs/integrating-with-linters) *(doc)* — `eslint-config-prettier` önerisi ve `eslint-plugin-prettier` uyarısı.
-5. [Biome: Getting Started](https://biomejs.dev/guides/getting-started/) *(doc)* — Kurulum, `biome init`, `biome check` ve `--write`.
-6. [Biome: Migrate from ESLint and Prettier](https://biomejs.dev/guides/migrate-eslint-prettier/) *(doc)* — `biome migrate` komutları, kapsam ve sınırlamalar.
-7. [Oxc: Linter](https://oxc.rs/docs/guide/usage/linter.html) *(doc)* — Oxlint'in hız iddiası, kural sayısı, tip bilgili lint ve JS eklentileri.
+5. [Biome: Quick start](https://biomejs.dev/installation/quick-start/) *(doc)* — Kurulum, `biome init`, `biome check` ve `--write`.
+6. [Biome: Migrate from other tools](https://biomejs.dev/installation/migrate-from-other-tools/) *(doc)* — `biome migrate` komutları, kapsam ve sınırlamalar.
+7. [Oxc: Linter](https://oxc.rs/docs/guide/usage/linter) *(doc)* — Oxlint'in hız iddiası, kural sayısı, tip bilgili lint ve JS eklentileri.
 8. [Prettier: Rationale](https://prettier.io/docs/rationale) *(doc)* — Prettier'ın yalnızca kodu yazdırması ve davranışı koruma önceliği.
 9. [I Will Never Use Prettier or ESLint Again](https://www.youtube.com/watch?v=x5kwmIaPty8) *(video)* — Web Dev Simplified'dan ESLint + Prettier yerine Biome. Ekim 2025.
 10. [ESLint vs Biome vs Oxlint 2026](https://www.youtube.com/watch?v=vx1MK52weHo) *(video)* — Elite Dev News'ten ESLint, Biome ve Oxlint'in hız ve kullanım senaryosu karşılaştırması. Eylül 2026.

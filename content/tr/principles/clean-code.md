@@ -1,7 +1,7 @@
 ---
 title: "Clean Code ve temel prensipler"
 description: "DRY, KISS ve YAGNI: ne zaman işe yarar, ne zaman abartılır."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "principles/clean-code"
 quiz:
   - question: "“The Pragmatic Programmer” kitabındaki tanıma göre DRY'ın asıl konusu nedir?"
@@ -111,7 +111,7 @@ YAGNI "kodu değiştirmeyi kolaylaştırma" demek değil. Fowler açıkça belir
 
 ## Kaynaklar
 
-1. [Clean Code: A Handbook of Agile Software Craftsmanship](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780132350884) *(book)* — Robert C. Martin, 2008. Temiz olmayan kodun ekibi yavaşlatması, anlaşılır isim ve fonksiyon yazma.
+1. [Clean Code: A Handbook of Agile Software Craftsmanship](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780132350884) *(article)* — Robert C. Martin, 2008. Temiz olmayan kodun ekibi yavaşlatması, anlaşılır isim ve fonksiyon yazma.
 2. [The Pragmatic Programmer: Tips](https://pragprog.com/tips/) *(doc)* — DRY tanımı (bilginin tek ve yetkili temsili) ve sade kodun hata alanını daraltması.
 3. [Kent C. Dodds: AHA Programming](https://kentcdodds.com/blog/aha-programming) *(article)* — Aceleci soyutlamadan kaçınma: tekrar anlaşılana kadar bekleme. 22 Haziran 2020.
 4. [Martin Fowler: Beck Design Rules](https://martinfowler.com/bliki/BeckDesignRules.html) *(article)* — Kent Beck'in dört basit tasarım kuralı, öncelik sırası ve "Once and Only Once". 2 Mart 2015.

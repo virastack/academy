@@ -1,7 +1,7 @@
 ---
 title: "Props and composition"
 description: "Passing data, children and slots, and not copying props into state."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/props-and-composition"
 quiz:
   - question: "The parent selects another user and passes a new `email`. What happens to `value`?"

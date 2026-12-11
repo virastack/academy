@@ -1,7 +1,7 @@
 ---
 title: "Persist ve devtools"
 description: "Kalıcı state, migration, hydration ve Redux DevTools."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/persist-and-devtools"
 quiz:
   - question: "Sayfa yenilenince sepetteki ürünler kalsın ama çekmecenin açık olup olmadığı saklanmasın. Hangisi?"
@@ -192,7 +192,7 @@ export const useCartStore = create<CartState>()(
 Üç ayrıntı:
 
 - **Action adı.** `set`'in üçüncü argümanı panelde görünen addır. Vermezseniz her değişiklik `anonymous` görünür. İkinci argümanı `undefined` bırakın; `true` state'i birleştirmek yerine değiştirir.[^5]
-- **Sıra.** `devtools`'u en dışa koyun. Diğer middleware'ler `setState`'i değiştirdiği için `devtools` içte kalırsa action adı tipi kaybolabilir.[^4]
+- **Sıra.** `devtools`'u en dışa koyun; doküman bu sırayı önerir. Zustand'ın kendi middleware'leri action adını iletir, bu yüzden v5'te iki sıra da derlenir. `setState`'i değiştiren ve ek argümanları iletmeyen bir middleware ise action adını kaybettirir.[^4]
 - **Production.** Varsayılan olarak geliştirmede açık, production'da kapalıdır. Bu karar `import.meta.env.MODE`'a bakar; bu değişkeni tanımlamayan bir ortamda emin olmak için `enabled` seçeneğini açıkça verin *(ör. Vite'ta `enabled: import.meta.env.DEV`)*.[^5][^6]
 
 Panelde varsayılan olarak tek bir store görünür; diğerleri için üstteki seçiciyi kullanın.[^5]
@@ -215,6 +215,6 @@ Panelde varsayılan olarak tek bir store görünür; diğerleri için üstteki s
 1. [Zustand: persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist) *(doc)* — Middleware'in imzası, kısmi saklama, özel depolama ve sürümleme örnekleri.
 2. [Zustand: Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data) *(doc)* — `name`, `storage`, `partialize`, `version`, `migrate`, `merge`, `skipHydration`, hydration ve Next.js.
 3. [Zustand: How to Migrate to v5 from v4](https://zustand.docs.pmnd.rs/reference/migrations/migrating-to-v5) *(doc)* — `persist`'in ilk state'i artık oluşturulurken yazmaması.
-4. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middlewares) *(doc)* — Middleware'leri tiplerle kullanmak ve `devtools`'u en dışa koymak.
+4. [Zustand: Advanced TypeScript Guide](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript#using-middleware) *(doc)* — Middleware'leri tiplerle kullanmak ve `devtools`'u en dışa koymak.
 5. [Zustand: devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools) *(doc)* — Redux DevTools bağlantısı, seçenekler, action adları ve tek store görünmesi.
 6. [Vite: Env Variables and Modes](https://vite.dev/guide/env-and-mode) *(doc)* — `import.meta.env.MODE` ve `import.meta.env.DEV`.

@@ -1,7 +1,7 @@
 ---
 title: "Generics"
 description: "Reusable functions and types that work with whatever type they are given."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/generics"
 quiz:
   - question: "What is the type of `firstName`?"

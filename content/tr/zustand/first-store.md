@@ -1,7 +1,7 @@
 ---
 title: "İlk store"
 description: "create, set, get ve store'a React dışından erişmek."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "zustand/first-store"
 quiz:
   - question: "`setSort(\"price\")` çağrıldıktan sonra `filters` ne olur?"

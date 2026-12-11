@@ -1,7 +1,7 @@
 ---
 title: "Satıcı başvuru formu"
 description: "Çok adımlı, maskeli ve sunucuda doğrulanan form."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/project"
 ---
 

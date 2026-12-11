@@ -1,7 +1,7 @@
 ---
 title: "Cache and the rendering model"
 description: "Cache Components, use cache, cacheLife, cacheTag and the static shell."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/caching-and-rendering"
 quiz:
   - question: "What is wrong with this code, and what is the fix?"
@@ -152,20 +152,20 @@ The documentation recommends preferring tag-based revalidation; it is more preci
 | A `"use cache"` runtime entry | In the server instance's memory. On serverless it may not survive between requests |
 | The browser | A result received during navigation is not requested again for the `stale` period |
 
-When you need a persistent cache shared between servers, there is `"use cache: remote"`. Every request means a network round trip, so it only pays off when the hit rate is high.[^2] No cache survives a new deploy; the key includes the build id.[^5]
+When you need a persistent cache shared between servers, there is `"use cache: remote"`. Every request means a network round trip, so it only pays off when the hit rate is high.[^2] In-memory entries are lost on every deploy. Since 16.5, in production builds with Turbopack, `"use cache: remote"` entries stored by a durable cache handler are reused by a new deploy, as long as the function's code, its dependencies, the Next.js version and the environment variables it reads have not changed.[^2][^5][^8]
 
 ## Try it yourself
 
-- Delete `"use cache"` from `getProduct` and read the warning in `next dev`. Try both of the suggested fixes in turn.
+- Delete `"use cache"` from `getProduct` and read the warning in `next dev`. Try the suggested fixes in turn.
 - Compare the `○`, `◐` and `ƒ` marks next to the pages in the `next build` output.
 - Call `cookies()` inside `"use cache"`. What does the error message say?
 - Give it `cacheLife("seconds")` and look at the change in the build output.
 
 ## Going deeper
 
-- **Article:** [Aurora Scharff](https://aurorascharff.no/), "Cache Components in Next.js"; it walks through the model step by step on a single shop page, from the first cache to revalidating by tag.[^8]
-- **Video:** Aurora Scharff's Next.js Conf 2025 talk "Composition, Caching, and Architecture in Modern Next.js".[^9]
-- **Video:** the Next.js team's "Why Partial Prerendering and how it works" *(10 min)*.[^10]
+- **Article:** [Aurora Scharff](https://aurorascharff.no/), "Cache Components in Next.js"; it walks through the model step by step on a single shop page, from the first cache to revalidating by tag.[^9]
+- **Video:** Aurora Scharff's Next.js Conf 2025 talk "Composition, Caching, and Architecture in Modern Next.js".[^10]
+- **Video:** the Next.js team's "Why Partial Prerendering and how it works" *(10 min)*.[^11]
 - **Official docs:** the "Migrating to Cache Components" guide; the counterparts of old settings such as `dynamic`, `revalidate` and `unstable_cache`.[^4]
 
 ## Sources
@@ -177,6 +177,7 @@ When you need a persistent cache shared between servers, there is `"use cache: r
 5. [Next.js: use cache](https://nextjs.org/docs/app/api-reference/directives/use-cache) *(doc)* — The cache key, serialisation, the runtime API restriction, composition with `children`, and the behaviour across deploys.
 6. [Next.js: cacheLife](https://nextjs.org/docs/app/api-reference/functions/cacheLife) *(doc)* — The profiles, `stale`/`revalidate`/`expire`, and how a short-lived cache behaves during prerendering.
 7. [Next.js: Revalidating](https://nextjs.org/docs/app/getting-started/revalidating) *(doc)* — `cacheTag`, `updateTag`, `revalidateTag`, `revalidatePath` and what to cache.
-8. [Aurora Scharff](https://aurorascharff.no/): [Cache Components in Next.js](https://certificates.dev/blog/cache-components-in-nextjs) *(article)* — July 9, 2026, certificates.dev. `use cache`, `cacheLife`, `cacheTag` and on-demand revalidation.
-9. [Aurora Scharff](https://aurorascharff.no/): [Composition, Caching, and Architecture in Modern Next.js](https://nextjs.org/conf/session/modern-nextjs-development-composition-caching-and-architecture) *(video)* — A Next.js Conf 2025 session.
-10. [Next.js: Why Partial Prerendering and how it works](https://www.youtube.com/watch?v=MTcPrTIBkpA) *(video)* — The 10-minute explanation of PPR recommended in the Next.js documentation.
+8. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — December 2, 2026. `"use cache: remote"` entries being reused across deploys.
+9. [Aurora Scharff](https://aurorascharff.no/): [Cache Components in Next.js](https://certificates.dev/blog/cache-components-in-nextjs) *(article)* — July 9, 2026, certificates.dev. `use cache`, `cacheLife`, `cacheTag` and on-demand revalidation.
+10. [Aurora Scharff](https://aurorascharff.no/): [Composition, Caching, and Architecture in Modern Next.js](https://nextjs.org/conf/session/modern-nextjs-development-composition-caching-and-architecture) *(video)* — A Next.js Conf 2025 session.
+11. [Next.js: Why Partial Prerendering and how it works](https://www.youtube.com/watch?v=MTcPrTIBkpA) *(video)* — The 10-minute explanation of PPR recommended in the Next.js documentation.

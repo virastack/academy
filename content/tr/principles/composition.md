@@ -1,7 +1,7 @@
 ---
 title: "Composition over Inheritance"
 description: "React'te neden kalıtım değil composition kullanılır."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "principles/composition"
 quiz:
   - question: "React'te kırmızı bir `DangerButton` yapmanın önerilen yolu hangisi?"
@@ -114,7 +114,7 @@ function subscribe(callback: () => void) {
 export function useOnlineStatus() {
   return useSyncExternalStore(
     subscribe,
-    () => navigator.onLine, // istemcideki değer
+    () => navigator.onLine, // client'taki değer
     () => true, // sunucudaki değer
   )
 }

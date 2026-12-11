@@ -1,7 +1,7 @@
 ---
 title: "Sprint ve ritüeller"
 description: "Sprint, daily, planning ve retro toplantıları ne işe yarar."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "glossary/sprints-and-rituals"
 ---
 

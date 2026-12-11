@@ -1,7 +1,7 @@
 ---
 title: "Server and Client Components"
 description: "The 'use client' boundary, composition, serialisation and server-only."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/server-and-client-components"
 quiz:
   - question: "Which prop cannot be passed from a Server Component to a Client Component?"

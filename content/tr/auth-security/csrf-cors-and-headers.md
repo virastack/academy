@@ -1,7 +1,7 @@
 ---
 title: "CSRF, CORS ve güvenlik başlıkları"
 description: "SameSite ile CSRF önlemi, CORS'un ne yaptığı ve temel HTTP güvenlik başlıkları."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/csrf-cors-and-headers"
 quiz:
   - question: "API'nizde CORS'u yalnızca `https://partner.example.com`'a açtınız. Saldırganın sitesindeki sıradan bir form `POST`'u ne olur?"
@@ -80,7 +80,7 @@ Uygulamanız bir ters vekil sunucu *(reverse proxy)* arkasındaysa ve adres çub
 
 > [!WARNING]
 >
-> `Origin` başlığı hiç gelmeyen istek reddedilmez, yalnızca uyarı yazılır.[^4] Modern tarayıcılar `POST`'ta bu başlığı gönderir; ama bu kontrolü tek savunmanız saymayın.
+> `Origin` başlığı hiç gelmeyen istek reddedilmez; bu karşılaştırmayı atlar.[^4] Modern tarayıcılar `POST`'ta bu başlığı gönderir; ama bu kontrolü tek savunmanız saymayın.
 
 ## Route Handler'ı korumak
 
@@ -206,7 +206,7 @@ export default nextConfig;
 
 > [!TIP]
 >
-> OWASP, başlıkları kontrol etmek için [Mozilla Observatory](https://observatory.mozilla.org/)'yi önerir.[^7]
+> OWASP, başlıkları kontrol etmek için [Mozilla Observatory](https://developer.mozilla.org/en-US/observatory)'yi önerir.[^7]
 
 ## Kendin dene
 
@@ -225,7 +225,7 @@ export default nextConfig;
 1. [MDN: Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF) *(doc)* — Saldırının işleyişi, `SameSite` değerleri, `Lax`'ın zayıf yanları ve site ile origin farkı.
 2. [OWASP: Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) *(doc)* — Fetch Metadata, `Sec-Fetch-Site` desteği, `Origin`'e düşme zorunluluğu, `GET` ile durum değiştirmeme ve `SameSite`'ın sınırları.
 3. [Next.js: How to think about data security — Allowed origins](https://nextjs.org/docs/app/guides/data-security#allowed-origins-advanced) *(doc)* — Server Action'ların `POST` ile sınırlanması ve `Origin`-`Host` karşılaştırması.
-4. [Next.js: serverActions](https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions) *(doc)* — `allowedOrigins`, ters vekil sunucu durumu ve `Origin`'siz isteğin uyarıyla geçmesi.
+4. [Next.js: serverActions](https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions) *(doc)* — `allowedOrigins`, ters vekil sunucu durumu ve `Origin`'siz isteğin karşılaştırmayı atlaması.
 5. [MDN: Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) *(doc)* — Same-origin policy, basit istekler, preflight ve cookie'li istekler.
 6. [Jake Archibald](https://jakearchibald.com/): [How to win at CORS](https://jakearchibald.com/2021/cors/) *(article)* — 12 Ekim 2021. CORS'un yanıtın okunmasını koruması, form benzeri isteklerin preflight'sız gitmesi, cookie'li isteklerde `*` yasağı ve `Vary`.
 7. [OWASP: HTTP Security Response Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) *(doc)* — HSTS, `nosniff`, `Referrer-Policy`, `X-Frame-Options` ve `frame-ancestors`, `Permissions-Policy`, `X-Powered-By`, CORS önerisi ve Mozilla Observatory.

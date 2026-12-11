@@ -1,7 +1,7 @@
 ---
 title: "Clean Code and the basic principles"
 description: "DRY, KISS and YAGNI: when they help and when they are overdone."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "principles/clean-code"
 quiz:
   - question: "According to “The Pragmatic Programmer”, what is DRY really about?"
@@ -111,7 +111,7 @@ YAGNI does not mean "do not make the code easier to change". Fowler says so expl
 
 ## Sources
 
-1. [Clean Code: A Handbook of Agile Software Craftsmanship](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780132350884) *(book)* — Robert C. Martin, 2008. Code that is not clean slowing a team down, and writing understandable names and functions.
+1. [Clean Code: A Handbook of Agile Software Craftsmanship](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780132350884) *(article)* — Robert C. Martin, 2008. Code that is not clean slowing a team down, and writing understandable names and functions.
 2. [The Pragmatic Programmer: Tips](https://pragprog.com/tips/) *(doc)* — The DRY definition (a single, authoritative representation of knowledge) and simple code narrowing the space for bugs.
 3. [Kent C. Dodds: AHA Programming](https://kentcdodds.com/blog/aha-programming) *(article)* — Avoiding a hasty abstraction: waiting until the duplication is understood. June 22, 2020.
 4. [Martin Fowler: Beck Design Rules](https://martinfowler.com/bliki/BeckDesignRules.html) *(article)* — Kent Beck's four simple design rules, their priority order and "Once and Only Once". March 2, 2015.

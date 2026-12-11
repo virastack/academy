@@ -1,7 +1,7 @@
 ---
 title: "Bundle size"
 description: "Shrinking the bundle and seeing what gets loaded."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/bundle-size"
 quiz:
   - question: "Why does tree shaking need ES modules (`import`/`export`) rather than `require()`?"
@@ -149,13 +149,13 @@ In Next.js 16.1 and later there is a built-in analysis tool that works with Turb
 npx next analyze
 ```
 
-In the interface you can filter by route, by client/server environment and by file type, and click a module to see which import chain brought it onto the page.[^1][^12] With `--output` the result is saved into the `.next/diagnostics/analyze` folder; that is handy for comparing before and after an optimisation.[^1] The tool was announced as `next experimental-analyze` in the first releases, so you may see that name in older articles.[^12]
+In the interface you can filter by route, by client/server environment and by file type, and click a module to see which import chain brought it onto the page.[^1][^12] With `--output` the result is saved into the `.next/diagnostics/analyze` folder; that is handy for comparing before and after an optimisation.[^1] Since Next.js 16.5, `next build --analyze` generates the report during the normal production build; no second compilation is needed and the report matches the production output exactly.[^13] The tool was announced as `next experimental-analyze` in the first releases, so you may see that name in older articles.[^12]
 
 If your project is built with `--webpack`, the `@next/bundle-analyzer` plugin and the `ANALYZE=true npm run build` command are used.[^1]
 
 ### Vite
 
-In Vite the common choice is `rollup-plugin-visualizer`; it produces an HTML report after the build.[^13]
+In Vite the common choice is `rollup-plugin-visualizer`; it produces an HTML report after the build.[^14]
 
 ```command
 npm install --save-dev rollup-plugin-visualizer
@@ -171,11 +171,11 @@ export default defineConfig({
 });
 ```
 
-If you want to look without adding any configuration, `npx vite-bundle-visualizer` runs the same plugin for you.[^14]
+If you want to look without adding any configuration, `npx vite-bundle-visualizer` runs the same plugin for you.[^15]
 
 ## Seeing a package's cost without installing it
 
-Before you add a new dependency, look at its size. **Bundlephobia** shows an npm package's size, what it is made of and its exports.[^15] **pkg-size.dev** actually installs and bundles the package in your browser; because it does a fresh install every time instead of using a cache, it also reflects changes in the nested dependencies.[^16]
+Before you add a new dependency, look at its size. **Bundlephobia** shows an npm package's size, what it is made of and its exports.[^16] **pkg-size.dev** actually installs and bundles the package in your browser; because it does a fresh install every time instead of using a cache, it also reflects changes in the nested dependencies.[^17]
 
 > [!DO]
 >
@@ -184,7 +184,7 @@ Before you add a new dependency, look at its size. **Bundlephobia** shows an npm
 
 ## Barrel files
 
-A **barrel file** is a file with no code of its own that only re-exports other modules (usually `index.ts`). When a barrel is put in every folder, a single import can load a large part of the project in a chain; that slows down the development server, the tests and the linter in particular.[^17]
+A **barrel file** is a file with no code of its own that only re-exports other modules (usually `index.ts`). When a barrel is put in every folder, a single import can load a large part of the project in a chain; that slows down the development server, the tests and the linter in particular.[^18]
 
 ```ts
 // components/index.ts (a barrel)
@@ -193,7 +193,7 @@ export * from "./Modal";
 export * from "./DataGrid"; // anyone who wants Button runs this too
 ```
 
-Icon and UI libraries come with large barrels too; some have close to 10,000 exports in their entry file.[^18] This is why Next.js offers the `optimizePackageImports` option: it analyses the barrel and points the import directly at the module you use.[^18] Popular libraries such as `lucide-react`, `date-fns`, `@mui/material` and `react-icons` are already optimised by default; for a package that is not on the list, you add it by hand:[^19]
+Icon and UI libraries come with large barrels too; some have close to 10,000 exports in their entry file.[^19] This is why Next.js offers the `optimizePackageImports` option: it analyses the barrel and points the import directly at the module you use.[^19] Popular libraries such as `lucide-react`, `date-fns`, `@mui/material` and `react-icons` are already optimised by default; for a package that is not on the list, you add it by hand:[^20]
 
 ```ts
 // next.config.ts
@@ -208,13 +208,13 @@ export default nextConfig;
 
 > [!DONT]
 >
-> - Do not put an `index.ts` barrel in every folder of your own project; import from the file directly: `import { Button } from "@/components/Button"`.[^17]
+> - Do not put an `index.ts` barrel in every folder of your own project; import from the file directly: `import { Button } from "@/components/Button"`.[^18]
 
 ## Third-party scripts
 
-Analytics, tag manager, chat and ad scripts do not appear in your bundle but use the same main thread. More than 90% of pages use at least one third-party resource; the median page makes 83 third-party requests on desktop and 79 on mobile.[^20] The general rule: if it is not needed on the critical rendering path, load the third-party script with `async` or `defer`.[^21]
+Analytics, tag manager, chat and ad scripts do not appear in your bundle but use the same main thread. More than 90% of pages use at least one third-party resource; the median page makes 83 third-party requests on desktop and 79 on mobile.[^21] The general rule: if it is not needed on the critical rendering path, load the third-party script with `async` or `defer`.[^22]
 
-In Next.js you do this with `next/script` and the `strategy` prop:[^22]
+In Next.js you do this with `next/script` and the `strategy` prop:[^23]
 
 | Strategy | When it loads | Example |
 | :-- | :-- | :-- |
@@ -230,7 +230,7 @@ export default function Page() {
 }
 ```
 
-The `worker` strategy is still experimental and does not work in the App Router. Event props such as `onLoad` can only be used in a Client Component.[^22]
+The `worker` strategy is still experimental and does not work in the App Router. Event props such as `onLoad` can only be used in a Client Component.[^23]
 
 ## Server Components and the client bundle
 
@@ -240,8 +240,8 @@ Libraries used in a Server Component are not sent to the client; only the produc
 
 - **Official guide:** Next.js's guide to bundle analysis and shrinking large bundles.[^1]
 - **Essential reading:** Addy Osmani and Mathias Bynens's V8 article on the cost of JavaScript.[^2]
-- **Talk:** Stephen Cooper's roughly 26-minute talk on tree shaking, `sideEffects`, barrel files and tracking bundle size in CI (WeAreDevelopers World Congress 2025).[^23]
-- **Talk:** Abhijeet Prasad's 17-minute talk on shrinking the JavaScript the build tools produce (JSNation US 2024).[^24]
+- **Talk:** Stephen Cooper's roughly 26-minute talk on tree shaking, `sideEffects`, barrel files and tracking bundle size in CI (WeAreDevelopers World Congress 2025).[^24]
+- **Talk:** Abhijeet Prasad's 17-minute talk on shrinking the JavaScript the build tools produce (JSNation US 2024).[^25]
 - **Tree shaking in practice:** Smashing Magazine's tree shaking reference guide.[^8]
 
 ## Sources
@@ -258,15 +258,16 @@ Libraries used in a Server Component are not sent to the client; only the produc
 10. [Next.js: Lazy Loading](https://nextjs.org/docs/app/guides/lazy-loading) *(doc)* — `next/dynamic`, `ssr: false`, named exports and loading a library with `import()`.
 11. [React: lazy](https://react.dev/reference/react/lazy) *(doc)* — The `lazy` signature, the default export requirement, `Suspense` and defining it at the top level.
 12. [Next.js 16.1](https://nextjs.org/blog/next-16-1) *(doc)* — The announcement of the experimental Bundle Analyzer and its features.
-13. [rollup-plugin-visualizer](https://unpkg.com/rollup-plugin-visualizer@7.1.1/README.md) *(repo)* — The Vite setup, the report templates and the gzip/Brotli options.
-14. [vite-bundle-visualizer](https://github.com/KusStar/vite-bundle-visualizer) *(repo)* — A bundle report for a Vite project in a single command.
-15. [Bundlephobia](https://bundlephobia.com/package/pino-http) *(doc)* — A tool that analyses npm packages' size, composition and exports.
-16. [pkg-size.dev](https://github.com/privatenumber/pkg-size.dev/blob/develop/README.md) *(repo)* — A size tool that installs and bundles packages in the browser.
-17. [Marvin Hagemeister: The barrel file debacle](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-7/) *(article)* — Why barrel files slow the tools down, and the cost of the module count.
-18. [Shu Ding: How we optimized package imports in Next.js](https://vercel.com/blog/how-we-optimized-package-imports-in-next-js) *(article)* — How `optimizePackageImports` works and the measured gains.
-19. [Next.js: optimizePackageImports](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports) *(doc)* — The setting and the list of libraries optimised by default.
-20. [Web Almanac 2025: Third Parties](https://almanac.httparchive.org/en/2025/third-parties) *(research)* — The third-party usage rate and the request count per page.
-21. [web.dev: Load Third-Party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript/) *(doc)* — `async`/`defer`, preconnect, lazy loading and self-hosting.
-22. [Next.js: Script Component](https://nextjs.org/docs/app/api-reference/components/script) *(doc)* — The `next/script` strategies and the event props.
-23. [Stephen Cooper: A Practical Guide to Reducing Bundle Size (WeAreDevelopers World Congress 2025)](https://www.wearedevelopers.com/videos/1439-a-practical-guide-to-reducing-bundle-size) *(video)* — Tree shaking, barrel files and bundle size regression testing.
-24. [Abhijeet Prasad: The Performance Impact of Generated JavaScript (JSNation US 2024)](https://gitnation.com/contents/the-performance-impact-of-generated-javascript) *(video)* — Minification, down-compilation and monitoring bundle size.
+13. [Next.js Blog: Next.js 16.5](https://nextjs.org/blog/next-16-5) *(doc)* — 2 December 2026. Generating the bundle report during the production build with `next build --analyze`.
+14. [rollup-plugin-visualizer](https://unpkg.com/rollup-plugin-visualizer@7.1.1/README.md) *(repo)* — The Vite setup, the report templates and the gzip/Brotli options.
+15. [vite-bundle-visualizer](https://github.com/KusStar/vite-bundle-visualizer) *(repo)* — A bundle report for a Vite project in a single command.
+16. [Bundlephobia](https://bundlephobia.com/package/pino-http) *(doc)* — A tool that analyses npm packages' size, composition and exports.
+17. [pkg-size.dev](https://github.com/privatenumber/pkg-size.dev/blob/develop/README.md) *(repo)* — A size tool that installs and bundles packages in the browser.
+18. [Marvin Hagemeister: The barrel file debacle](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-7/) *(article)* — Why barrel files slow the tools down, and the cost of the module count.
+19. [Shu Ding: How we optimized package imports in Next.js](https://vercel.com/blog/how-we-optimized-package-imports-in-next-js) *(article)* — How `optimizePackageImports` works and the measured gains.
+20. [Next.js: optimizePackageImports](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports) *(doc)* — The setting and the list of libraries optimised by default.
+21. [Web Almanac 2025: Third Parties](https://almanac.httparchive.org/en/2025/third-parties) *(research)* — The third-party usage rate and the request count per page.
+22. [web.dev: Load Third-Party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript/) *(doc)* — `async`/`defer`, preconnect, lazy loading and self-hosting.
+23. [Next.js: Script Component](https://nextjs.org/docs/app/api-reference/components/script) *(doc)* — The `next/script` strategies and the event props.
+24. [Stephen Cooper: A Practical Guide to Reducing Bundle Size (WeAreDevelopers World Congress 2025)](https://www.wearedevelopers.com/videos/1439-a-practical-guide-to-reducing-bundle-size) *(video)* — Tree shaking, barrel files and bundle size regression testing.
+25. [Abhijeet Prasad: The Performance Impact of Generated JavaScript (JSNation US 2024)](https://gitnation.com/contents/the-performance-impact-of-generated-javascript) *(video)* — Minification, down-compilation and monitoring bundle size.

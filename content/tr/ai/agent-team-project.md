@@ -1,7 +1,7 @@
 ---
 title: "AI ekibiyle özellik"
 description: "Spec, frontend, test ve inceleme agent'larından oluşan bir ekiple sepete kupon özelliği ekleme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/agent-team-project"
 ---
 

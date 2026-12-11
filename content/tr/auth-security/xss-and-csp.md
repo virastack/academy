@@ -1,7 +1,7 @@
 ---
 title: "XSS ve CSP"
 description: "dangerouslySetInnerHTML, güvenli olmayan URL'ler ve Content Security Policy."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/xss-and-csp"
 quiz:
   - question: "Bu bileşen sunucuda neden hata verir?"
@@ -217,7 +217,7 @@ CSP'yi canlıya doğrudan koymak bir analitik script'ini ya da üçüncü parti 
 4. [Philippe De Ryck](https://pragmaticwebsecurity.com/about): [Securing SPAs with Trusted Types](https://auth0.com/blog/securing-spa-with-trusted-types/) *(article)* — 15 Haziran 2021. React'in içeriği temizlememesi, DOMPurify ve Trusted Types politikaları.
 5. [DOMPurify](https://github.com/cure53/DOMPurify) *(repo)* — Kullanım, sunucuda DOM gereksinimi ve jsdom'u güncel tutma uyarısı.
 6. [isomorphic-dompurify](https://github.com/kkomelin/isomorphic-dompurify) *(repo)* — DOMPurify'ı server'da ve client'ta aynı şekilde kullanma; Next.js örneği.
-7. [Google: CSP Is Dead, Long Live CSP!](https://research.google.com/pubs/pub45542.html) *(research)* — Weichselbaum, Spagnuolo, Lekies ve Janc, ACM CCS 2016. 26.011 politikanın %94,72'sinin atlatılabilmesi ve nonce tabanlı yaklaşım.
+7. [Google: CSP Is Dead, Long Live CSP!](https://research.google/pubs/csp-is-dead-long-live-csp-on-the-insecurity-of-whitelists-and-the-future-of-content-security-policy/) *(research)* — Weichselbaum, Spagnuolo, Lekies ve Janc, ACM CCS 2016. 26.011 politikanın %94,72'sinin atlatılabilmesi ve nonce tabanlı yaklaşım.
 8. [Lukas Weichselbaum](https://research.google/people/lukasweichselbaum/): [Mitigate cross-site scripting (XSS) with a strict CSP](https://web.dev/articles/strict-csp) *(article)* — Son güncelleme 13 Eylül 2024. Nonce, `'strict-dynamic'`, `object-src` ve `base-uri`, Report-Only ile geçiş.
 9. [Next.js: Content Security Policy](https://nextjs.org/docs/app/guides/content-security-policy) *(doc)* — `proxy.ts` ile nonce, otomatik nonce ekleme, dinamik render zorunluluğu ve geliştirmede `'unsafe-eval'`.
 10. [MDN: Content-Security-Policy: require-trusted-types-for directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) *(doc)* — Direktifin engellediği atamalar ve tarayıcı desteği.

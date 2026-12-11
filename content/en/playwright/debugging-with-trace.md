@@ -1,7 +1,7 @@
 ---
 title: "Debugging with a trace"
 description: "UI Mode, the Inspector, traces and flaky tests."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/debugging-with-trace"
 quiz:
   - question: "Why is there no trace for a test that failed locally?"
@@ -28,7 +28,7 @@ quiz:
   - question: "What are the snapshots in the trace viewer?"
     options:
       - "A video recording of the test"
-      - "DOM copies that you can inspect with dev tools and try locators on"
+      - "Complete DOM copies from before, during and after the action"
       - "PNG screenshots of the page"
       - "Only a log of network requests"
     answer: 1
@@ -129,7 +129,7 @@ npx playwright show-trace test-results/orders-filters-by-status-chromium/trace.z
 | Console | The browser and test console |
 | Network | Every request, its status code and its response body |
 
-The snapshots are not screenshots but DOM copies. You can inspect them with the developer tools and try locators on them.[^5]
+The snapshots are not screenshots but complete DOM copies taken before, during and after each action.[^5]
 
 With Playwright 1.63 an aria snapshot and a screenshot can be added to the trace too. "Display Aria" mode shows the screenshot and the accessibility tree side by side:[^6]
 

@@ -1,7 +1,7 @@
 ---
 title: "Routing ve layout"
 description: "Sayfa, layout, dinamik segment, route group ve Link ile gezinme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/routing-and-layouts"
 quiz:
   - question: "Next.js 16'da bu sayfanın sorunu nedir?"

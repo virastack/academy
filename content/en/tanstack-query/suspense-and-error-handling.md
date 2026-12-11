@@ -1,7 +1,7 @@
 ---
 title: "Suspense and error handling"
 description: "A global toast, throwOnError, useSuspenseQuery and retrying after an error."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/suspense-and-error-handling"
 quiz:
   - question: "In v5, the same query is used in three components and you want a single toast for an error. Where should it be triggered?"

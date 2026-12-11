@@ -1,7 +1,7 @@
 ---
 title: "Temel tipler ve çıkarım"
 description: "Primitive tipler, array, fonksiyon tipleri, any, unknown ve tip çıkarımı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/basic-types-and-inference"
 quiz:
   - question: "TypeScript bu iki değişkene sırasıyla hangi tipi verir?"

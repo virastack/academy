@@ -1,7 +1,7 @@
 ---
 title: "Code and team"
 description: "The PR and code review culture, tech debt, releases and versioning."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "glossary/code-and-team"
 ---
 
@@ -31,7 +31,7 @@ So if a bug fix arrives for version `2.4.1` it becomes `2.4.2`, a new feature ma
 
 ## Sources
 
-1. [GitHub Docs: About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) *(doc)* — A PR being a proposal to merge code changes into a project, and reviewers commenting on it.
+1. [GitHub Docs: Pull requests](https://docs.github.com/en/pull-requests/reference/pull-requests) *(doc)* — A PR being a proposal to merge code changes into a project, and reviewers commenting on it.
 2. [Google Engineering Practices: Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) *(doc)* — Small changes being reviewed faster and more carefully.
 3. [Google Engineering Practices: How to write code review comments](https://google.github.io/eng-practices/review/reviewer/comments.html) *(doc)* — Aiming comments at the code rather than the person, and explaining the reasoning.
 4. [Google Engineering Practices: Speed of Code Reviews](https://google.github.io/eng-practices/review/reviewer/speed.html) *(doc)* — Slow reviews lowering the team's velocity.

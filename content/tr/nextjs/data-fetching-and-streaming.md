@@ -1,7 +1,7 @@
 ---
 title: "Veri çekme ve streaming"
 description: "Server'da veri okuma, Suspense ile akış, şelaleyi önleme ve client'ta veri."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/data-fetching-and-streaming"
 quiz:
   - question: "Bu kalıbın sorunu nedir?"
@@ -120,7 +120,7 @@ Dokümanın önerisi `<Suspense>`'i veriye yakın koymaktır. `loading.tsx` yaln
 
 > [!NOTE]
 >
-> Arama motoru botlarına sayfa akıtılmaz. Next.js veriyi bekleyip tamamlanmış HTML'i gönderir.[^5]
+> JavaScript çalıştırmayan botlar metadata'yı ilk HTML'in `<head>`'inde görmek ister. Next.js bu botları user agent'tan tanır ve sayfayı akıtmadan önce `generateMetadata`'nın bitmesini bekler. JavaScript çalıştıran tarayıcılar ve botlar akışı normal alır.[^5]
 
 ## Şelaleyi önlemek
 

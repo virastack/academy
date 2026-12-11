@@ -1,7 +1,7 @@
 ---
 title: "Monorepo"
 description: "Shared packages and a common UI library with a pnpm workspace and Turborepo."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/monorepo"
 quiz:
   - question: "What does the `workspace:*` protocol give you?"
@@ -51,7 +51,7 @@ A monorepo is more than one application and package living in a single repositor
 
 The hard part of the move is usually not technical but organisational: the teams have to accept working in the same repository.[^1]
 
-The extreme example is Google: it uses one enormous single repository as a single shared source of truth for tens of thousands of developers. The Communications of the ACM article describes this model's advantages and trade-offs, along with the systems and workflows that make it possible.[^3] The frontend equivalent of the trade-off is size: as the code grows, the build, the tests and version control slow down, and the editor gets heavy.[^4] This guide's measure is roughly this: if there are three or more deployable applications, a few shared packages and more than one team working in the code base, a monorepo makes sense. For a single application and a team of fewer than about 10 people, it is early. In [Fireship](https://fireship.io)'s words, a monorepo "might be overkill for your blog".[^4]
+The extreme example is Google: it uses one enormous single repository as a single shared source of truth for tens of thousands of developers. The Communications of the ACM article describes this model's advantages and trade-offs, along with the systems and workflows that make it possible.[^3] The frontend equivalent of the trade-off is size: as the code grows, the build, the tests and version control slow down, and the editor gets heavy.[^4] This guide's measure is roughly this: if there are three or more deployable applications, a few shared packages and more than one team working in the code base, a monorepo makes sense. For a single application and a team of fewer than about 10 people, it is early. In [Fireship](https://fireship.dev)'s words, a monorepo "might be overkill for your blog".[^4]
 
 For the cases where teams want independent release cycles, see the [Micro frontend](/academy/architecture/micro-frontend) guide.
 

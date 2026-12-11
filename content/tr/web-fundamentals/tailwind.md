@@ -1,7 +1,7 @@
 ---
 title: "Tailwind"
 description: "Utility sınıflarıyla stil ve responsive düzen."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/tailwind"
 quiz:
   - question: "375px genişliğindeki bir telefonda metin nasıl görünür?"
@@ -59,7 +59,7 @@ Neden bu kadar yaygın:[^1]
 
 İlk bakışta inline style'a benzer ama farkı büyüktür: değerler sabit bir tasarım ölçeğinden gelir (`p-4`, `p-6`; rastgele `13px` değil) ve `hover`, focus ya da ekran genişliği gibi inline style'ın yapamadığı durumlar desteklenir.[^1][^2] Fikrin nereden çıktığını Tailwind'in yaratıcısı [Adam Wathan](https://adamwathan.me/)'ın yazısı anlatır.[^3]
 
-[!tailwind] bugün en çok kullanılan CSS framework'ü: State of CSS 2025 anketinde bu soruyu yanıtlayan yaklaşık 4.000 kişinin yarısından fazlası Tailwind kullandığını söyledi.[^4]
+[!tailwind] bugün en çok kullanılan CSS framework'ü: State of CSS 2026 anketinde bu soruyu yanıtlayan yaklaşık 3.700 kişinin yarısından fazlası Tailwind kullandığını söyledi.[^4]
 
 ## Kurulum
 
@@ -246,7 +246,7 @@ cn("px-2 py-1", isLarge && "px-4"); // isLarge true ise "py-1 px-4"
 1. [Tailwind: Styling with utility classes](https://tailwindcss.com/docs/styling-with-utility-classes) *(doc)* — Utility-first yaklaşım, faydaları ve inline style'dan farkı.
 2. [Tailwind: Styling hover and focus states](https://tailwindcss.com/docs/styling-with-utility-classes#styling-hover-and-focus-states) *(doc)* — Variant ön eklerinin nasıl çalıştığı ve üretilen CSS.
 3. [Adam Wathan](https://adamwathan.me/): [CSS Utility Classes and "Separation of Concerns"](https://adamwathan.me/css-utility-classes-and-separation-of-concerns/) *(article)* — Semantic CSS'ten utility-first'e geçişin gerekçesi.
-4. [State of CSS 2025: Other tools](https://2025.stateofcss.com/en-US/other-tools/) *(research)* — CSS framework kullanımı; Tailwind 3.977 yanıtın 2.041'inde.
+4. [State of CSS 2026: Other tools](https://2026.stateofcss.com/en-US/other-tools/) *(research)* — CSS framework kullanımı; Tailwind 3.697 yanıtın 1.854'ünde.
 5. [Tailwind CSS v4.0](https://tailwindcss.com/blog/tailwindcss-v4) *(doc)* — v4 ile gelen CSS-first yapılandırma ve otomatik içerik tarama.
 6. [Tailwind: Install with Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs) *(doc)* — Next.js projesine kurulum adımları.
 7. [Tailwind: Installing with Vite](https://tailwindcss.com/docs/installation/using-vite) *(doc)* — Vite plugin'i ile kurulum.
@@ -259,7 +259,7 @@ cn("px-2 py-1", isLarge && "px-4"); // isLarge true ise "py-1 px-4"
 14. [Tailwind: Responsive design](https://tailwindcss.com/docs/responsive-design) *(doc)* — Breakpoint'ler, mobile-first kuralı ve container query.
 15. [Tailwind: Dark mode](https://tailwindcss.com/docs/dark-mode) *(doc)* — `dark:` variant'ı ve temayı elle kontrol etmek.
 16. [Tailwind: Theme variables](https://tailwindcss.com/docs/theme) *(doc)* — `@theme`, değişken önekleri ve `:root` ile farkı.
-17. [Tailwind: Reusing styles](https://tailwindcss.com/docs/reusing-styles) *(doc)* — Tekrarı döngü ve component ile yönetmek.
+17. [Tailwind: Styling with utility classes — Managing duplication](https://tailwindcss.com/docs/styling-with-utility-classes#managing-duplication) *(doc)* — Tekrarı döngü ve component ile yönetmek.
 18. [Tailwind: Functions and directives](https://tailwindcss.com/docs/functions-and-directives) *(doc)* — `@apply`, `@theme`, `@source` ve diğer direktifler.
 19. [Tailwind: Detecting classes in source files](https://tailwindcss.com/docs/detecting-classes-in-source-files) *(doc)* — Dinamik sınıf adlarının neden üretilmediği.
 20. [tailwind-merge](https://github.com/dcastil/tailwind-merge) *(doc)* — Çakışan Tailwind sınıflarını birleştiren kütüphane.

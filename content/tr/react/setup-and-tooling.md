@@ -1,7 +1,7 @@
 ---
 title: "Kurulum ve araçlar"
 description: "Framework mü Vite mi, Strict Mode, lint kuralları ve AI ile React yazmak."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/setup-and-tooling"
 quiz:
   - question: "Development'ta bir Effect'in iki kez çalıştığını görüyorsunuz. Doğru yaklaşım hangisi?"
@@ -194,7 +194,7 @@ Model'ler eski React kodunu çok gördüğü için eski kalıpları önerebilir.
 3. [React: Creating a React App](https://react.dev/learn/creating-a-react-app) *(doc)* — Next.js, React Router ve Expo önerisi; framework'lerin sunucusuz da yayınlanabilmesi.
 4. [React: Build a React App from Scratch](https://react.dev/learn/build-a-react-app-from-scratch) *(doc)* — Vite, Parcel ve Rsbuild ile kurulum; kendi framework'ünü yazmanın bedeli.
 5. [React Blog: Sunsetting Create React App](https://react.dev/blog/2025/02/14/sunsetting-create-react-app) *(doc)* — 14 Şubat 2025. CRA'nın yeni projeler için bırakılması ve geçiş yolları.
-6. [Vite: create-vite templates](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) *(repo)* — `react-ts` şablonu; Oxlint ayarı ve React Compiler'ın neden kapalı geldiği. create-vite 9.3 ile kontrol edildi.
+6. [Vite: create-vite templates](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) *(repo)* — `react-ts` şablonu; Oxlint ayarı ve React Compiler'ın neden kapalı geldiği. create-vite 9.4 ile kontrol edildi.
 7. [React: StrictMode](https://react.dev/reference/react/StrictMode) *(doc)* — Development'ta çift render, Effect ve ref callback'lerinin yeniden çalıştırılması.
 8. [Oxc: Configuring Oxlint](https://oxc.rs/docs/guide/usage/linter/config.html) *(doc)* — `correctness` kategorisinin varsayılan olarak açık olması ve `plugins` alanı.
 9. [React: eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks) *(doc)* — Recommended kurallar ve React Compiler destekli lint'ler.

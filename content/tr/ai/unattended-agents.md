@@ -1,7 +1,7 @@
 ---
 title: "Gözetimsiz agent"
 description: "Bulutta ve arka planda çalışan agent'lar, GitHub'da @claude ile iş verme, otomatik PR incelemesi ve sonucu doğrulama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/unattended-agents"
 quiz:
   - question: "Yerel commit'lerinizi push etmeden `claude --cloud` ile bir iş başlatırsanız ne olur?"
@@ -97,8 +97,8 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          plugin_marketplaces: "https://github.com/anthropics/claude-code.git"
-          plugins: "code-review@claude-code-plugins"
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
+          plugins: "code-review@claude-plugins-official"
           prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
           claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
 ```
@@ -164,7 +164,7 @@ Agent ne kadar uzun gözetimsiz çalışırsa, işi bitti saymadan önceki bağ�
 ## Kaynaklar
 
 1. [Claude Code: Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) *(doc)* — Bulut oturumu, `--cloud`, `--teleport`, auto-fix, limitler ve güvenlik.
-2. [Cursor: Cloud Agents](https://cursor.com/docs/cloud-agent) *(doc)* — Bulutta çalışan agent'lar, başlatma yolları ve PR olarak teslim.
+2. [Grok Build (Cursor): Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) *(doc)* — Bulutta çalışan agent'lar, başlatma yolları ve PR olarak teslim.
 3. [Claude Code: GitHub Actions](https://code.claude.com/docs/en/github-actions) *(doc)* — `/install-github-app`, `@claude`, otomatik inceleme workflow'u, secret'lar ve maliyet.
 4. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — Headless mod, `--allowedTools`, `dontAsk`, gözetimsiz çalışmadan önceki beş soru, `/goal` ve doğrulama.
 5. [Simon Willison](https://simonwillison.net): [Embracing the parallel coding agent lifestyle](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) *(article)* — 5 Ekim 2025. Riskli işler için asenkron bulut agent'ları.

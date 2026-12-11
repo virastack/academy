@@ -1,7 +1,7 @@
 ---
 title: "Parola, passkey ve 2FA"
 description: "Giriş formu, parolanın sunucuda saklanması, passkey ve iki adımlı doğrulama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/passwords-passkeys-and-mfa"
 quiz:
   - question: "Parolanın tek başına kullanıldığı bir sistemde NIST SP 800-63B-4'e uyan kural seti hangisidir?"

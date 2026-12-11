@@ -1,7 +1,7 @@
 ---
 title: "Route Handler ve proxy"
 description: "API uç noktası, webhook, proxy.ts ve hangisinin ne zaman kullanılacağı."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/route-handlers-and-proxy"
 quiz:
   - question: "CMS'te içerik değişince CMS'in çağıracağı bir adres gerekiyor. Hangisi doğru araç?"

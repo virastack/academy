@@ -1,7 +1,7 @@
 ---
 title: "Temeller"
 description: "İlk test, render, expect ve matcher'lar."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/basics"
 quiz:
   - question: "Bu test neden başarısız olabilir?"

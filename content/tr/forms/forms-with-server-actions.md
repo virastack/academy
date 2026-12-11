@@ -1,7 +1,7 @@
 ---
 title: "Server Actions ile form"
 description: "useActionState, sunucuda Zod ve sunucu hatası."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/forms-with-server-actions"
 quiz:
   - question: "Action hata durumunda neden gönderilen `values`'ı da döndürüyor?"

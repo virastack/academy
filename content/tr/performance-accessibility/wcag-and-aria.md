@@ -1,7 +1,7 @@
 ---
 title: "WCAG ve ARIA"
 description: "Hedeflenen kurallar ve HTML'in yetmediği yerde ARIA."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/wcag-and-aria"
 quiz:
   - question: "Bu `aria-label` ne yapar?"

@@ -1,7 +1,7 @@
 ---
 title: "Code quality and team standards"
 description: "ESLint, Prettier, commit rules and automated checks in CI."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/code-quality"
 quiz:
   - question: "With Husky and lint-staged installed, why should the same checks also run in CI?"
@@ -57,8 +57,8 @@ This is a matter of opinion. What matters is the team agreeing on one tool set a
 | --- | --- | --- |
 | **ESLint** + **Prettier** | ESLint checks the code quality and Prettier the format. `eslint-config-prettier` turns the conflicting rules off[^4] | `eslint-plugin-prettier` is not recommended: it produces a lot of red squiggles in the editor, is slower than running Prettier directly, and adds an extra layer in between[^4] |
 | ESLint only | Does the formatting with ESLint rules and plugins too, fixing on save[^2] | You tie yourself to an opinionated configuration, such as [Anthony Fu](https://antfu.me)'s ready-made ESLint config library[^2] |
-| **Biome** | Does the formatting, the linting and the import sorting in one tool; `biome check` runs them all in a single pass[^5] | The ESLint plugin rules are not migrated automatically and are written by hand[^6] |
-| **Oxlint** | A Rust-based linter. According to the documentation it is 50-100 times faster than ESLint and holds more than 870 rules[^7] | The speed claim is the documentation's own measurement. It uses tsgo for type-aware linting, and the JS plugins are in alpha[^7] |
+| **Biome** | Does the formatting, the linting and the import sorting in one tool; `biome check` runs them all in a single pass[^5] | The migrated rules may not behave exactly as in ESLint: some options are missing and some rules differ on purpose[^6] |
+| **Oxlint** | A Rust-based linter. According to the documentation it is 50-100 times faster than ESLint and holds more than 885 rules[^7] | The speed claim is the documentation's own measurement. Type-aware linting runs on one of two TypeScript 7-based backends *(`tsgolint`, `tsrs`)*, and the JS plugins are in alpha[^7] |
 
 Prettier's approach rests on a deliberate constraint: it only *prints* the code, does not transform it, and its priority is keeping the behaviour the same.[^8] Web Dev Simplified's video explains the reason for moving to Biome through speed and a single configuration too.[^9]
 
@@ -132,7 +132,7 @@ pnpm exec biome check --write   # applies the safe fixes
 pnpm exec biome ci              # for CI
 ```
 
-If you are migrating an existing project, the `biome migrate eslint --write` and `biome migrate prettier --write` commands convert the rules and settings. The migration only takes the rules that are exactly the same; with `--include-inspired` you can add the rules Biome took inspiration from as well. The plugin rules are migrated by hand, and the Prettier output may not be identical.[^6] Afterwards, remove ESLint, Prettier and their plugins.[^6]
+If you are migrating an existing project, the `biome migrate eslint --write` and `biome migrate prettier --write` commands convert the rules and settings. The migration only takes the rules that are exactly the same; with `--include-inspired` you can add the rules Biome took inspiration from as well. The migrated rules may not behave exactly as in ESLint, and some differences from the Prettier output can remain.[^6] Afterwards, remove ESLint, Prettier and their plugins.[^6]
 
 ## The pre-commit check: Husky and lint-staged
 
@@ -227,7 +227,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install pnpm and Node.js
-        uses: pnpm/setup@c9883cc79df532ad1a7b81bf9ab944ceb090d65c # v2.0.0
+        uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
         with:
           runtime: node@24
           cache: true
@@ -238,7 +238,7 @@ jobs:
 
 - `pnpm/setup` installs pnpm and Node.js and installs the dependencies. `cache: true` caches the pnpm store. In a CI environment pnpm freezes the lock file automatically, so you do not have to pass a flag.[^19]
 - The pnpm version is read from the `packageManager` field in `package.json`, so you do not have to update the workflow.[^19]
-- The pinned `pnpm/setup` line and the other versions are taken from the example in the pnpm documentation.[^19] You can pin the actions to a commit SHA too.
+- The pinned `pnpm/setup` line is taken from the example in the pnpm documentation.[^19] You can pin the actions to a commit SHA too.
 
 The full pipeline, with the test, image and deploy stages beyond lint and type checking, is in the [CI/CD (GitHub Actions)](/academy/production/cicd) lesson.
 
@@ -289,9 +289,9 @@ Once automation has solved the format, human review looks at the design. Practic
 2. [Lint Like a Senior Developer w/ eslint + husky + lint staged + github actions](https://www.youtube.com/watch?v=Kr4VxMbF3LY) *(video)* — Lint on save with Anthony Fu's ESLint config in a React/Vite project, pre-commit with Husky, lint-staged and lint per PR in GitHub Actions. March 2025.
 3. [GitHub: About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) *(doc)* — Required status checks, strict mode and the unique job name warning.
 4. [Prettier: Integrating with Linters](https://prettier.io/docs/integrating-with-linters) *(doc)* — The `eslint-config-prettier` recommendation and the `eslint-plugin-prettier` warning.
-5. [Biome: Getting Started](https://biomejs.dev/guides/getting-started/) *(doc)* — The setup, `biome init`, `biome check` and `--write`.
-6. [Biome: Migrate from ESLint and Prettier](https://biomejs.dev/guides/migrate-eslint-prettier/) *(doc)* — The `biome migrate` commands, their scope and limitations.
-7. [Oxc: Linter](https://oxc.rs/docs/guide/usage/linter.html) *(doc)* — Oxlint's speed claim, the rule count, type-aware linting and the JS plugins.
+5. [Biome: Quick start](https://biomejs.dev/installation/quick-start/) *(doc)* — The setup, `biome init`, `biome check` and `--write`.
+6. [Biome: Migrate from other tools](https://biomejs.dev/installation/migrate-from-other-tools/) *(doc)* — The `biome migrate` commands, their scope and limitations.
+7. [Oxc: Linter](https://oxc.rs/docs/guide/usage/linter) *(doc)* — Oxlint's speed claim, the rule count, type-aware linting and the JS plugins.
 8. [Prettier: Rationale](https://prettier.io/docs/rationale) *(doc)* — Prettier only printing the code, and the priority of preserving the behaviour.
 9. [I Will Never Use Prettier or ESLint Again](https://www.youtube.com/watch?v=x5kwmIaPty8) *(video)* — Biome instead of ESLint + Prettier, from Web Dev Simplified. October 2025.
 10. [ESLint vs Biome vs Oxlint 2026](https://www.youtube.com/watch?v=vx1MK52weHo) *(video)* — A comparison of ESLint, Biome and Oxlint on speed and use case, from Elite Dev News. September 2026.

@@ -1,7 +1,7 @@
 ---
 title: "Feature-Sliced Design"
 description: "A frontend architecture with layers, slices and a one-way import rule."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/feature-sliced-design"
 quiz:
   - question: "In FSD, which import is allowed for the `features/add-to-cart` slice?"

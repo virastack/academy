@@ -1,7 +1,7 @@
 ---
 title: "JavaScript"
 description: "Dilin temelleri, DOM ve asenkron akış."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/javascript"
 quiz:
   - question: "Bu iki satırın sonucu sırasıyla nedir?"

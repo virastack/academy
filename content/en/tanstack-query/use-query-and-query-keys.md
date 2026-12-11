@@ -1,7 +1,7 @@
 ---
 title: "useQuery and query keys"
 description: "status against fetchStatus, building the key like a dependency array, and cancellation."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/use-query-and-query-keys"
 quiz:
   - question: "What happens to this query when there is no coupon?"

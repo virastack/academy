@@ -1,7 +1,7 @@
 ---
 title: "Dependent and parallel queries"
 description: "useQueries, enabled and skipToken, request waterfalls and prefetching on hover."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/dependent-and-parallel-queries"
 quiz:
   - question: "`user` has not arrived yet. Which flag is right for a loading indicator?"

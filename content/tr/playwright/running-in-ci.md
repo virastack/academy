@@ -1,7 +1,7 @@
 ---
 title: "CI'da çalıştırma"
 description: "GitHub Actions, sharding ve kırılgan testler."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/running-in-ci"
 quiz:
   - question: "`if: ${{ !cancelled() }}` neden var?"
@@ -87,7 +87,7 @@ Adım adım:
 
 ## CI için yapılandırma
 
-Oluşturulan yapılandırma `process.env.CI` ile CI'da farklı davranır. GitHub Actions bu değişkeni kendisi tanımlar.[^3]
+Oluşturulan yapılandırma `process.env.CI` ile CI'da farklı davranır.[^3] GitHub Actions bu değişkeni kendisi tanımlar.[^4]
 
 ```ts
 // playwright.config.ts
@@ -137,7 +137,7 @@ Akla gelen ilk optimizasyon tarayıcıları önbelleğe almaktır. Playwright do
 
 ## Sharding: Testleri makinelere bölmek
 
-Test paketi büyüyünce tek makine yetmez. `--shard` testleri parçalara böler; her parça ayrı bir işte çalışır:[^4]
+Test paketi büyüyünce tek makine yetmez. `--shard` testleri parçalara böler; her parça ayrı bir işte çalışır:[^5]
 
 ```yaml
 jobs:
@@ -159,7 +159,7 @@ jobs:
           retention-days: 1
 ```
 
-Her parça ayrı bir rapor üretir. Bunları tek bir HTML rapora birleştirmek için CI'da `blob` raporcusunu kullanın ve ayrı bir işte birleştirin:[^4]
+Her parça ayrı bir rapor üretir. Bunları tek bir HTML rapora birleştirmek için CI'da `blob` raporcusunu kullanın ve ayrı bir işte birleştirin:[^5]
 
 ```ts
 reporter: process.env.CI ? "blob" : "html",
@@ -169,11 +169,11 @@ reporter: process.env.CI ? "blob" : "html",
 npx playwright merge-reports --reporter html ./all-blob-reports
 ```
 
-Dokümandaki tam örnekte `merge-reports` işi `needs: [playwright-tests]` ile parçaları bekler, blob raporlarını `actions/download-artifact` ile tek klasöre indirir ve birleşik raporu yükler.[^4] `fail-fast: false` bir parça düşse de diğerlerinin bitmesini sağlar.
+Dokümandaki tam örnekte `merge-reports` işi `needs: [playwright-tests]` ile parçaları bekler, blob raporlarını `actions/download-artifact` ile tek klasöre indirir ve birleşik raporu yükler.[^5] `fail-fast: false` bir parça düşse de diğerlerinin bitmesini sağlar.
 
 ## Birden fazla tarayıcı
 
-Yerelde yalnızca Chromium, CI'da tüm tarayıcılar çalışsın istiyorsanız diğer projelere `default: false` verin ve CI'da hepsini seçin:[^5]
+Yerelde yalnızca Chromium, CI'da tüm tarayıcılar çalışsın istiyorsanız diğer projelere `default: false` verin ve CI'da hepsini seçin:[^6]
 
 ```yaml
 - run: npx playwright install --with-deps
@@ -182,15 +182,15 @@ Yerelde yalnızca Chromium, CI'da tüm tarayıcılar çalışsın istiyorsanız 
 
 ## Kırılgan testler
 
-Bir test bazen geçip bazen düşüyorsa kırılgandır. Google'ın test ekibi 2016'da paylaştığı verilerde test çalıştırmalarının yaklaşık yüzde 1,5'inin kırılgan sonuç verdiğini, testlerin yaklaşık yüzde 16'sında bir miktar kırılganlık olduğunu yazar. Gözlenen "geçiyordu, düştü" geçişlerinin yaklaşık yüzde 84'ü kırılgan bir testten kaynaklanır.[^6] Yani kırmızı bir CI'ın çoğu zaman gerçek bir hata olmaması, ekibin kırmızıya güvenmemeyi öğrenmesi demektir.
+Bir test bazen geçip bazen düşüyorsa kırılgandır. Google'ın test ekibi 2016'da paylaştığı verilerde test çalıştırmalarının yaklaşık yüzde 1,5'inin kırılgan sonuç verdiğini, testlerin yaklaşık yüzde 16'sında bir miktar kırılganlık olduğunu yazar. Gözlenen "geçiyordu, düştü" geçişlerinin yaklaşık yüzde 84'ü kırılgan bir testten kaynaklanır.[^7] Yani kırmızı bir CI'ın çoğu zaman gerçek bir hata olmaması, ekibin kırmızıya güvenmemeyi öğrenmesi demektir.
 
-`retries` kırılganlığı gizlemez, raporlar. Bir test ilk denemede düşüp tekrar denemede geçerse rapor onu **flaky** olarak işaretler.[^7] Bu işareti görmezden gelmeyin:
+`retries` kırılganlığı gizlemez, raporlar. Bir test ilk denemede düşüp tekrar denemede geçerse rapor onu **flaky** olarak işaretler.[^8] Bu işareti görmezden gelmeyin:
 
 - Trace'i açıp nedenini bulun. Çoğu zaman bir zamanlama varsayımı, paylaşılan veri ya da bir önceki testin bıraktığı durumdur *(bkz. [Assertion ve bekleme](/academy/playwright/assertions-and-waiting), [Auth ve fixture](/academy/playwright/auth-and-fixtures))*.
 - `--repeat-each` ve `--shuffle` ile yerelde yeniden üretin.
-- Kırılganlığa hiç tahammül etmek istemiyorsanız `--fail-on-flaky-tests` ile flaky testleri de başarısız sayın.[^8]
+- Kırılganlığa hiç tahammül etmek istemiyorsanız `--fail-on-flaky-tests` ile flaky testleri de başarısız sayın.[^9]
 
-[Martin Fowler](https://martinfowler.com/) kırılgan testleri bir **karantinaya** almayı önerir: ana hattan çıkarın ki sağlam testlere duyulan güven bozulmasın, ama karantinayı küçük tutun ve testleri hızla düzeltin; karantinadaki test hiçbir hatayı yakalamaz.[^9] Playwright'ta bunu bir etiket ve `--grep-invert` ile yapabilirsiniz:
+[Martin Fowler](https://martinfowler.com/) kırılgan testleri bir **karantinaya** almayı önerir: ana hattan çıkarın ki sağlam testlere duyulan güven bozulmasın, ama karantinayı küçük tutun ve testleri hızla düzeltin; karantinadaki test hiçbir hatayı yakalamaz.[^10] Playwright'ta bunu bir etiket ve `--grep-invert` ile yapabilirsiniz:
 
 ```ts
 test("an occasionally failing test", { tag: "@quarantine" }, async ({ page }) => {
@@ -216,18 +216,19 @@ npx playwright test --grep-invert @quarantine
 ## Detaylı öğrenmek için
 
 - **Resmi doküman:** Playwright, "Setting up CI"; GitHub Actions iş akışı ve raporu incelemek.[^1]
-- **Resmi doküman:** Playwright, "Sharding"; parçalara bölmek ve raporları birleştirmek.[^4]
-- **Yazı:** Google Testing Blog, "Flaky Tests at Google and How We Mitigate Them"; kırılgan testlerin ölçeği ve Google'ın önlemleri.[^6]
-- **Yazı:** [Martin Fowler](https://martinfowler.com/), "Eradicating Non-Determinism in Tests"; karantina ve kırılganlığın nedenleri.[^9]
+- **Resmi doküman:** Playwright, "Sharding"; parçalara bölmek ve raporları birleştirmek.[^5]
+- **Yazı:** Google Testing Blog, "Flaky Tests at Google and How We Mitigate Them"; kırılgan testlerin ölçeği ve Google'ın önlemleri.[^7]
+- **Yazı:** [Martin Fowler](https://martinfowler.com/), "Eradicating Non-Determinism in Tests"; karantina ve kırılganlığın nedenleri.[^10]
 
 ## Kaynaklar
 
 1. [Playwright: Setting up CI](https://playwright.dev/docs/ci-intro) *(doc)* — GitHub Actions iş akışı, raporu artifact olarak yüklemek ve incelemek.
 2. [Playwright: Browsers](https://playwright.dev/docs/browsers) *(doc)* — Tek tarayıcı kurmak ve `--with-deps` ile sistem bağımlılıkları.
-3. [Playwright: Continuous Integration](https://playwright.dev/docs/ci) *(doc)* — CI'da işçi sayısı, `CI` değişkeni ve tarayıcıları önbelleğe almamak.
-4. [Playwright: Sharding](https://playwright.dev/docs/test-sharding) *(doc)* — `--shard`, blob raporcusu, `merge-reports` ve GitHub Actions örneği.
-5. [Playwright: Release notes 1.64](https://playwright.dev/docs/release-notes#version-164) *(doc)* — `TestProject.default` ve `--project="*"`.
-6. [Google](https://testing.googleblog.com/): [Testing Blog: Flaky Tests at Google and How We Mitigate Them](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html) *(article)* — 27 Mayıs 2016, John Micco. Kırılgan testlerin oranı ve azaltma yöntemleri.
-7. [Playwright: Retries](https://playwright.dev/docs/test-retries) *(doc)* — Tekrar deneme ve flaky işareti.
-8. [Playwright: Command line](https://playwright.dev/docs/test-cli) *(doc)* — `--fail-on-flaky-tests`, `--grep-invert` ve `--shard`.
-9. [Martin Fowler](https://martinfowler.com/): [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) *(article)* — 14 Nisan 2011. Kırılgan testleri karantinaya almak ve nedenleri.
+3. [Playwright: Continuous Integration](https://playwright.dev/docs/ci) *(doc)* — CI'da işçi sayısı, `process.env.CI` ile yapılandırma ve tarayıcıları önbelleğe almamak.
+4. [GitHub Docs: Variables reference](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) *(doc)* — Varsayılan `CI` değişkeninin her zaman `true` olması.
+5. [Playwright: Sharding](https://playwright.dev/docs/test-sharding) *(doc)* — `--shard`, blob raporcusu, `merge-reports` ve GitHub Actions örneği.
+6. [Playwright: Release notes 1.64](https://playwright.dev/docs/release-notes#version-164) *(doc)* — `TestProject.default` ve `--project="*"`.
+7. [Google](https://testing.googleblog.com/): [Testing Blog: Flaky Tests at Google and How We Mitigate Them](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html) *(article)* — 27 Mayıs 2016, John Micco. Kırılgan testlerin oranı ve azaltma yöntemleri.
+8. [Playwright: Retries](https://playwright.dev/docs/test-retries) *(doc)* — Tekrar deneme ve flaky işareti.
+9. [Playwright: Command line](https://playwright.dev/docs/test-cli) *(doc)* — `--fail-on-flaky-tests`, `--grep-invert` ve `--shard`.
+10. [Martin Fowler](https://martinfowler.com/): [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) *(article)* — 14 Nisan 2011. Kırılgan testleri karantinaya almak ve nedenleri.

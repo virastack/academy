@@ -1,7 +1,7 @@
 ---
 title: "RAG ve embedding"
 description: "Kendi verinizi embedding ile arayıp modele bağlam olarak verme, parçalama, arama kalitesini ölçme ve güvenlik."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/rag-and-embeddings"
 quiz:
   - question: "İndeksi bir embedding modeliyle ürettiniz; şimdi soruları başka bir modelle vektöre çevirmek istiyorsunuz. Ne yapmalısınız?"
@@ -104,7 +104,7 @@ LIMIT 4;
 İki dikkat noktası:[^10]
 
 - **İndeks türü:** HNSW sorguda daha iyi, kurulumda daha yavaş ve bellek harcar. IVFFlat daha hızlı kurulur ama sorgu performansı düşüktür.
-- **Filtre ve yaklaşık indeks:** Filtre indeks taranınca uygulanır. HNSW'nin varsayılan `ef_search` değeri 40 iken satırların %10'una uyan bir filtre ortalama yaklaşık 4 sonuç döndürür. Yinelemeli indeks taraması (iterative scan) bunu düzeltir.
+- **Filtre ve yaklaşık indeks:** Filtre indeks taranınca uygulanır, bu yüzden filtreli sorgu istediğinizden az sonuç döndürebilir. Yinelemeli indeks taraması (iterative scan) bunu düzeltir. pgvector 1.0 *(8 Aralık 2026)* bunu HNSW'de varsayılan olarak açtı. IVFFlat'te ve eski sürümlerde `iterative_scan` ayarıyla siz açarsınız.
 
 ## Küçük bir RAG ve retrieval eval'i
 
@@ -244,5 +244,5 @@ Aranan parçalar modele giren güvenilmeyen veridir. OWASP'ın vektör ve embedd
 7. [Qu ve ark.: Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070) *(research)* — Anlama göre parçalamanın maliyetinin tutarlı kazançla karşılanmaması (Ekim 2024).
 8. [Eugene Yan: Patterns for Building LLM-based Systems & Products](https://eugeneyan.com/writing/llm-patterns/) *(article)* — RAG bölümü: hibrit arama, getirme kalitesinin önemi ve indeksi güncel tutma (30 Temmuz 2023).
 9. [Liu ve ark.: Lost in the Middle](https://arxiv.org/abs/2307.03172) *(research)* — İlgili bilgi uzun bağlamın ortasındayken başarının düşmesi (Temmuz 2023).
-10. [pgvector](https://github.com/pgvector/pgvector) *(repo)* — Mesafe operatörleri, HNSW ve IVFFlat, filtreleme ve yinelemeli indeks taraması.
+10. [pgvector](https://github.com/pgvector/pgvector) *(repo)* — Mesafe operatörleri, HNSW ve IVFFlat, filtreleme, yinelemeli indeks taraması ve 1.0 sürüm notları.
 11. [OWASP: LLM08 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) *(doc)* — Yetkisiz erişim, zehirleme, embedding'den metin geri kazanma ve önlemler.

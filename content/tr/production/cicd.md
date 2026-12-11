@@ -1,7 +1,7 @@
 ---
 title: "CI/CD (GitHub Actions)"
 description: "Lint, test ve Docker işleriyle deploy hattı, secret'lar ve ortamlar."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "production/cicd"
 quiz:
   - question: "Sürekli teslim (continuous delivery) ile sürekli deploy (continuous deployment) arasındaki fark nedir?"
@@ -30,7 +30,7 @@ quiz:
       - "Yalnızca `@latest` kullanmak"
       - "Sürüm yazmamak"
     answer: 1
-    explanation: "Eylemin sahibinin hesabı ele geçirilip etiket başka commit'e yönlendirilirse iş akışınız o kodu çalıştırır. Topluluk eylemlerini SHA'ya sabitleyip Dependabot ile güncel tutun."
+    explanation: "Eylemin sahibinin hesabı ele geçirilip etiket başka commit'e yönlendirilirse iş akışınız o kodu çalıştırır. Topluluk eylemlerini SHA'ya ya da bir kilit dosyasıyla commit'e sabitleyip Dependabot ile güncel tutun."
 ---
 
 ## Üç kavram
@@ -182,11 +182,11 @@ Secret'ların nereden sızdığı ve nasıl korunacağı [Secret ve bağımlıl�
 
 > [!WARNING]
 >
-> Fork'tan açılan pull request'ler varsayılan olarak secret'lara erişemez ve token'ları salt okunurdur.[^8] Bunu aşmak için `pull_request_target` kullanmayın; o tetikleyici fork'un kodunu deponuzun yetkileriyle çalıştırabilir.
+> Fork'tan açılan pull request'ler varsayılan olarak secret'lara erişemez ve token'ları salt okunurdur.[^8] Bunu aşmak için `pull_request_target` kullanmayın; o tetikleyici fork'un kodunu deponuzun yetkileriyle çalıştırabilir. GitHub da 2 Aralık 2026'dan beri etkilenen herkese açık depolarda bu tetikleyiciyi, bir olay politikası açıkça izin vermedikçe engelliyor.[^9]
 
 ## Ortamlar ve korunan deploy
 
-GitHub **ortamları** *(environments)* `preview`, `production` gibi deploy hedefleri tanımlar. Her ortamın kendi secret'ları ve koruma kuralları olur. Bir iş bir ortama bağlandığında, koruma kuralları geçmeden çalışmaya başlamaz ve ortamın secret'larını ancak çalışmaya başladıktan sonra görür.[^9] Örneğin `production` için "gerekli onaylayıcılar" tanımlarsanız, deploy bir ekip üyesi onaylayana kadar bekler. Sürekli teslimdeki "bir onayla yayın" adımı tam olarak budur.
+GitHub **ortamları** *(environments)* `preview`, `production` gibi deploy hedefleri tanımlar. Her ortamın kendi secret'ları ve koruma kuralları olur. Bir iş bir ortama bağlandığında, koruma kuralları geçmeden çalışmaya başlamaz ve ortamın secret'larını ancak çalışmaya başladıktan sonra görür.[^10] Örneğin `production` için "gerekli onaylayıcılar" tanımlarsanız, deploy bir ekip üyesi onaylayana kadar bekler. Sürekli teslimdeki "bir onayla yayın" adımı tam olarak budur.
 
 ```yaml
   deploy:
@@ -214,11 +214,11 @@ GitHub **ortamları** *(environments)* `preview`, `production` gibi deploy hedef
 
 ## Eylemleri sabitlemek
 
-`actions/checkout@v7` bir etikettir ve etiketler taşınabilir. Bir eylemin sahibinin hesabı ele geçirilip etiket başka bir commit'e yönlendirilirse, iş akışınız o kodu çalıştırır. GitHub bu yüzden üçüncü parti eylemleri tam commit SHA'sına sabitlemeyi önerir.[^6] GitHub şu anda önizleme aşamasında olan iş akışı kilit dosyalarını *(`.github/workflows/actions.lock`)* da bu sorunun daha kapsamlı çözümü olarak sunuyor.[^10]
+`actions/checkout@v7` bir etikettir ve etiketler taşınabilir. Bir eylemin sahibinin hesabı ele geçirilip etiket başka bir commit'e yönlendirilirse, iş akışınız o kodu çalıştırır. GitHub'ın güvenlik rehberine göre en güçlü koruma, 28 Ekim 2026'da genel kullanıma açılan iş akışı kilit dosyasıdır *(`.github/workflows/actions.lock`)*: her eylemin, dolaylı bağımlılıklar dahil, çalışacak commit'ini kaydeder; iş akışında okunaklı etiketler kalır. Kilit dosyası kullanamayan depolar için öneri, üçüncü parti eylemleri tam commit SHA'sına sabitlemektir.[^6][^11][^12]
 
 > [!TIP]
 >
-> GitHub'ın kendi eylemleri *(`actions/*`)* için etiket kullanmak yaygındır. Topluluk eylemleri için SHA'ya sabitleyin ve Dependabot ile güncel tutun.
+> GitHub'ın kendi eylemleri *(`actions/*`)* için etiket kullanmak yaygındır. Topluluk eylemlerini kilit dosyasıyla ya da SHA ile sabitleyin ve Dependabot ile güncel tutun.
 
 ## Kendin dene
 
@@ -240,8 +240,10 @@ GitHub **ortamları** *(environments)* `preview`, `production` gibi deploy hedef
 3. [Martin Fowler](https://martinfowler.com/): [Deployment Pipeline](https://martinfowler.com/bliki/DeploymentPipeline.html) *(article)* — 30 Mayıs 2013. Build'i hızlıdan yavaşa aşamalara bölmek.
 4. [Next.js: CI Build Caching](https://nextjs.org/docs/app/guides/ci-build-caching) *(doc)* — `.next/cache`'i CI'da korumak ve GitHub Actions örneği.
 5. [GitHub: Control the concurrency of workflows and jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency) *(doc)* — `concurrency` grupları ve `cancel-in-progress`.
-6. [GitHub: Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) *(doc)* — En az yetki, `GITHUB_TOKEN` izinleri, eylemleri commit SHA'sına sabitlemek.
+6. [GitHub: Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) *(doc)* — En az yetki, `GITHUB_TOKEN` izinleri, kilit dosyasının en güçlü koruma olması ve eylemleri commit SHA'sına sabitlemek.
 7. [GitHub: Secrets](https://docs.github.com/en/actions/concepts/security/secrets) *(doc)* — Secret'ların saklanması, iş akışında kullanılması ve otomatik maskeleme.
 8. [GitHub: Compromised runners](https://docs.github.com/en/actions/concepts/security/compromised-runners) *(doc)* — Fork'tan gelen pull request'lerin salt okunur yetkisi ve secret erişimi.
-9. [GitHub: Deployment environments](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) *(doc)* — Ortamlar, koruma kuralları ve ortam secret'ları.
-10. [GitHub: Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles) *(doc)* — Eylemleri kilit dosyasıyla commit'e sabitlemek *(önizleme)*.
+9. [GitHub Changelog: pull_request_target enforcement begins December 2](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) *(doc)* — 2 Aralık 2026. Etkilenen herkese açık depolarda `pull_request_target`'ın 2 Aralık 2026'dan itibaren varsayılan olarak engellenmesi.
+10. [GitHub: Deployment environments](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) *(doc)* — Ortamlar, koruma kuralları ve ortam secret'ları.
+11. [GitHub: Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles) *(doc)* — Eylemleri kilit dosyasıyla commit'e sabitlemek.
+12. [GitHub Changelog: GitHub Actions workflow lockfiles are generally available](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/) *(doc)* — 28 Ekim 2026. Kilit dosyalarının genel kullanıma açılması ve `gh actions-lock` eklentisi.

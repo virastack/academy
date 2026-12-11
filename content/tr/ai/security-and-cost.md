@@ -1,7 +1,7 @@
 ---
 title: "Güvenlik ve maliyet"
 description: "Prompt injection, API anahtarı koruma, rate limit ve token maliyeti."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/security-and-cost"
 quiz:
   - question: "Model çıktısındaki bu Markdown varsayılan ayarlı `react-markdown` ile render edilirse ne olur?"
@@ -44,7 +44,7 @@ AI özelliği olan bir uygulamada iki şey sizi yakar: saldırgan modeli yönlen
 
 > [!NOTE]
 >
-> Bu rehberdeki kodlar `ai@7.0.173`, `next@16.4.6` ve `react-markdown@10.1.0` ile Node 22'de çalıştırıldı. Fiyatlar 17 Kasım 2026 itibarıyla Anthropic fiyat sayfasından alındı. Fiyatlar değişir, kodunuza gömmeden önce sayfaya bakın.[^1]
+> Bu rehberdeki kodlar `ai@7.0.173`, `next@16.4.6` ve `react-markdown@10.1.0` ile Node 22'de çalıştırıldı. Fiyatlar Aralık 2026 itibarıyla Anthropic fiyat sayfasından alındı. Fiyatlar değişir, kodunuza gömmeden önce sayfaya bakın.[^1]
 
 ## Prompt injection
 
@@ -283,7 +283,7 @@ Yani varsayılanda bir kullanıcı isteği en fazla üç sağlayıcı çağrıs�
 
 ### Neye ödüyorsunuz
 
-Ücret üç kalemden oluşur: girdi token'ı, çıktı token'ı ve önbellek işlemleri. Çıktı genelde girdiden birkaç kat pahalı. Anthropic fiyat sayfasından 17 Kasım 2026 itibarıyla alınan 1 milyon token fiyatları:[^1]
+Ücret üç kalemden oluşur: girdi token'ı, çıktı token'ı ve önbellek işlemleri. Çıktı genelde girdiden birkaç kat pahalı. Anthropic fiyat sayfasından Aralık 2026 itibarıyla alınan 1 milyon token fiyatları:[^1]
 
 | Model | Girdi | Çıktı | Önbellekten okuma |
 | --- | --- | --- | --- |

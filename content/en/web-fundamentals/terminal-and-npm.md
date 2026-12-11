@@ -1,7 +1,7 @@
 ---
 title: "Terminal and npm"
 description: "The basic commands, installing Node and managing packages."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "web-fundamentals/terminal-and-npm"
 quiz:
   - question: "When `npm install` runs, which version does this range accept?"
@@ -82,7 +82,7 @@ MDN recommends installing WSL on Windows outright.[^1] The terminal built into V
 
 **Node.js** is an environment that runs JavaScript outside the browser, using Chrome's V8 engine.[^4] Your React code runs in the browser, but Vite, Next.js, ESLint and the test tools all run on Node. Installing Node gets you **npm** and **npx** as well.[^1]
 
-Even-numbered Node releases become **LTS** (long-term support) releases. The Node.js team recommends using only LTS releases for real projects. As of November 2026 the active LTS release is Node 26; Node 24 is in maintenance LTS and Node 27 is in development. From Node 27 on there will be one release a year, and every release will be an LTS.[^5]
+Even-numbered Node releases become **LTS** (long-term support) releases. The Node.js team recommends using only LTS releases for real projects. As of December 2026 the active LTS release is Node 26; Node 24 is in maintenance LTS and Node 27 is in development. From Node 27 on there will be one release a year, and every release will be an LTS.[^5]
 
 Installing Node through a **version manager** rather than directly is a good habit, because different projects may want different Node versions. On macOS, Linux and WSL the most common one is **nvm**:[^6]
 
@@ -232,7 +232,7 @@ Installing a package means running code somebody else wrote on your machine. Som
 1. [MDN: Command line crash course](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line) *(doc)* — Terminal versus shell, the terminal on each operating system, the WSL recommendation for Windows, the basic commands, Tab, `rm` being final, npm and npx arriving with Node.
 2. [Josh W. Comeau: The Front-End Developer's Guide to the Terminal](https://www.joshwcomeau.com/javascript/terminal-for-js-devs/) *(article)* — `pwd`, `cd`, `.`, `..`, `~`, flags, Tab, stopping a server with `Ctrl` + `C`; the VS Code terminal and WSL on Windows.
 3. [MIT Missing Semester 2026: Course Overview + Introduction to the Shell](https://missing.csail.mit.edu/2026/course-shell/) *(video)* — About an hour of lecture with notes: paths, `man` and `--help`, `$PATH`, pipes and redirection.
-4. [Node.js: Introduction to Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs) *(doc)* — Node as a JavaScript environment that runs the V8 engine outside the browser.
+4. [Node.js: Introduction to Node.js](https://nodejs.org/learn/getting-started/introduction-to-nodejs) *(doc)* — Node as a JavaScript environment that runs the V8 engine outside the browser.
 5. [Node.js: Node.js Releases](https://nodejs.org/en/about/previous-releases) *(doc)* — The release table, the recommendation to use only LTS releases in production, and the yearly release plan from Node 27 on.
 6. [nvm](https://github.com/nvm-sh/nvm) *(doc)* — The install command, `nvm install --lts`, `.nvmrc` and Windows support.
 7. [Node.js: Download](https://nodejs.org/en/download) *(doc)* — The official installers, with the LTS release preselected.

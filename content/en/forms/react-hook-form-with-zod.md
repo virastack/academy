@@ -1,7 +1,7 @@
 ---
 title: "React Hook Form with Zod"
 description: "The resolver, input and output types, and rules across fields."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/react-hook-form-with-zod"
 quiz:
   - question: "If the schema has no rule for `nickname`, what happens when the field is submitted empty?"

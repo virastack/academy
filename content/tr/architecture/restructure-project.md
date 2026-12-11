@@ -1,7 +1,7 @@
 ---
 title: "Proje yapısını düzenleme"
 description: "Dağınık bir e-ticaret projesini feature-based yapıya taşıma."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/restructure-project"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Images and fonts"
 description: "Image size, format and font loading."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "performance-accessibility/images-and-fonts"
 quiz:
   - question: "This image is the page's LCP element. Why is `loading=\"lazy\"` a problem?"
@@ -227,8 +227,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 6. [Andrea Verlicchi: How to cap image fidelity to 2x](https://www.andreaverlicchi.eu/en/blog/capping-image-fidelity-2x-minimize-loading-time/) *(article)* — A 45% saving from capping images at 2x on high-density phones.
 7. [web.dev: Optimize Cumulative Layout Shift](https://web.dev/optimize-cls/) *(doc)* — Giving images a size, `aspect-ratio`, why fonts cause shifts, and `size-adjust`.
 8. [web.dev: Browser-level image lazy loading](https://web.dev/articles/lazy-loading-images) *(doc)* — The `loading` values, the browser support and the warning against making first-screen images lazy.
-9. [web.dev: The performance effects of too much lazy loading](https://web.dev/articles/lcp-lazy-loading?authuser=8) *(research)* — Felix Arntz and Rick Viscomi. The effect of lazy loading on LCP, with WordPress data and a test.
-10. [web.dev: Optimize resource loading with the Fetch Priority API](https://web.dev/fetch-priority?hl=nl) *(doc)* — The `fetchpriority` values, its use on the LCP image and the Google Flights example.
+9. [web.dev: The performance effects of too much lazy loading](https://web.dev/articles/lcp-lazy-loading) *(research)* — Felix Arntz and Rick Viscomi. The effect of lazy loading on LCP, with WordPress data and a test.
+10. [web.dev: Optimize resource loading with the Fetch Priority API](https://web.dev/articles/fetch-priority) *(doc)* — The `fetchpriority` values, its use on the LCP image and the Google Flights example.
 11. [Adrian Bece: Boost Resource Loading With fetchpriority (Smashing Magazine)](https://www.smashingmagazine.com/2022/04/boost-resource-loading-new-priority-hint-fetchpriority/) *(article)* — The carousel example, using it together with lazy loading, and the warning to use it sparingly.
 12. [Chrome for Developers: LCP request discovery](https://developer.chrome.com/docs/performance/insights/lcp-discovery) *(doc)* — The three conditions the DevTools insight checks for the LCP image.
 13. [Next.js: Image Component](https://nextjs.org/docs/app/api-reference/components/image) *(doc)* — The `next/image` props, `sizes`, `preload`, `priority` being deprecated in Next.js 16, `formats` and `qualities`.
@@ -237,5 +237,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 16. [HTTP Archive: Web Almanac 2025, Fonts](https://almanac.httparchive.org/en/2025/fonts) *(research)* — The WOFF2 share, self-hosting, `font-display: swap`, preload and the variable font usage rates.
 17. [Next.js: Font Module](https://nextjs.org/docs/app/api-reference/components/font) *(doc)* — The `next/font` options, the defaults, subsets, a local font and using it with Tailwind.
 18. [Paul Calvano: Performance Mistakes, an HTTP Archive deep dive (Lazy Load '22)](https://conffab.com/presentation/performance-mistakes-an-http-archive-deep-dive/) *(video)* — Lazy-loaded LCP images, a missing `crossorigin` and unused preloads.
-19. [Andrea Verlicchi: Get speedy with responsive images automation (Lazy Load '22)](https://new-openai.conffab.com/presentations/get-speedy-with-responsive-images-automation) *(video)* — Responsive image practices and an open-source tool that automates them.
+19. [Andrea Verlicchi: Get speedy with responsive images automation (Lazy Load '22)](https://conffab.com/presentation/get-speedy-with-responsive-images-automation/) *(video)* — Responsive image practices and an open-source tool that automates them.
 20. [Addy Osmani: Use fetchpriority=high to load your LCP hero image sooner](https://addyosmani.com/blog/fetch-priority/) *(article)* — Giving the LCP image a high priority and unimportant scripts a low one.

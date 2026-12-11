@@ -1,7 +1,7 @@
 ---
 title: "Component-driven and Atomic Design"
 description: "Building an interface from the bottom up and classifying the shared UI parts."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/component-driven-and-atomic-design"
 quiz:
   - question: "In Atomic Design, which stage is a search form made of a label, an input and a button?"
@@ -74,4 +74,4 @@ This guide's advice: use Atomic Design's vocabulary to classify the shared UI ki
 ## Sources
 
 1. [Component Driven: Component-Driven Development](https://www.componentdriven.org/) *(doc)* — Bottom-up development, the four-step process and the claimed benefits. The site is run by Chromatic and the community.
-2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(book)* — The atom, molecule, organism, template and page stages, it being a mental model, and the stage names being changeable.
+2. [Brad Frost: Atomic Design, Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) *(article)* — The atom, molecule, organism, template and page stages, it being a mental model, and the stage names being changeable.

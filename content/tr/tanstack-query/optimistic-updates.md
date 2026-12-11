@@ -1,7 +1,7 @@
 ---
 title: "Optimistic update"
 description: "variables ve cache ile iyimser güncelleme, geri alma ve eşzamanlılık."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/optimistic-updates"
 quiz:
   - question: "Hangisi iyimser güncelleme için iyi bir adaydır?"

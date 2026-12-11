@@ -1,7 +1,7 @@
 ---
 title: "Yetkilendirme ve roller"
 description: "Rol ve izin kontrolü; sayfa, API ve Server Action koruması."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "auth-security/authorization-and-roles"
 quiz:
   - question: "Bu ayarla kayıt isteğine `\"role\": \"admin\"` eklenirse ne olur?"

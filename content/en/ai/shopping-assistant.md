@@ -1,7 +1,7 @@
 ---
 title: "AI shopping assistant"
 description: "A shopping assistant that works with tool calling, user approval, prompt injection protection and rate limiting."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/shopping-assistant"
 ---
 

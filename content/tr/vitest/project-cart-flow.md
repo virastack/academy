@@ -1,7 +1,7 @@
 ---
 title: "Sepet akışı"
 description: "Ürün listesinden sepete tam akış testi."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "vitest/project-cart-flow"
 ---
 

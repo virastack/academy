@@ -1,7 +1,7 @@
 ---
 title: "Sprints and rituals"
 description: "What the sprint, daily, planning and retro meetings are for."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "glossary/sprints-and-rituals"
 ---
 

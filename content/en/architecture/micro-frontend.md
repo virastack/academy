@@ -1,7 +1,7 @@
 ---
 title: "Micro frontend"
 description: "When you need it, when you don't, and a basic setup with Vite and Module Federation."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/micro-frontend"
 quiz:
   - question: "A single team only wants shorter build times. Are micro frontends the right tool?"
@@ -241,7 +241,7 @@ The `shared` section is a micro frontend's most fragile point. Three options are
 - **`requiredVersion`:** the version range wanted. If the available version is below it, a warning appears in the console. Its default is the application's own dependency version.[^12]
 - **`eager`:** loads the shared module immediately, but because it embeds it in the entry file it grows the size, so use it carefully.[^12]
 
-Share only what really has to be a single copy, the UI framework for example. A library that is not shared enters every application's bundle, while the shared ones have to be managed strictly.[^2] Keys ending with `/`, such as `'react/'`, share the subpaths such as `react/jsx-runtime` too.[^8]
+Share only what really has to be a single copy, the UI framework for example. A library that is not shared enters every application's bundle, while the shared ones have to be managed strictly.[^2] Keys ending with `/`, such as `'react/'`, share the subpaths such as `react/jsx-runtime` too.[^12]
 
 ## What to watch out for
 
@@ -285,7 +285,7 @@ If you have a large monolith, the route Mezzalira recommends is the *strangler* 
 ## Sources
 
 1. [Martin Fowler: Micro Frontends](https://martinfowler.com/articles/micro-frontends.html) *(article)* — The definition, the benefits, the integration approaches, dependency duplication and the cost of communication. The author is Cam Jackson, 2019.
-2. [Nx: Micro Frontend Architecture](https://nx.dev/concepts/module-federation/micro-frontend-architecture) *(doc)* — When it makes sense, version skew and the shared dependency risks.
+2. [Nx: Micro Frontend Architecture](https://nx.dev/docs/kb/micro-frontend-architecture) *(doc)* — When it makes sense, version skew and the shared dependency risks.
 3. [heise: Why many teams are better off with monoliths than with micro front ends](https://www.heise.de/en/background/Why-many-teams-are-better-off-with-monoliths-than-with-micro-front-ends-10639162.html) *(article)* — The modular monolith, the distributed monolith and the usage statistics.
 4. [Ruben Casas: Micro Frontends, the Evolution of Frontend Architecture (QCon London 2023)](https://www.infoq.com/presentations/evolution-micro-frontend) *(video)* — The spectrum from the monolith to micro frontends, the decision criteria and the distributed monolith example with 70 micro frontends. 43 min.
 5. [Syntax #860: Module Federation Microfrontends with ByteDance's Zack Jackson](https://syntax.fm/show/860/module-federation-microfrontends-with-bytedance-s-zack-jackson/transcript) *(podcast)* — From Module Federation's creator: when it adds value, starting with a monorepo, and type safety.
@@ -295,7 +295,7 @@ If you have a large monolith, the route Mezzalira recommends is the *strangler* 
 9. [module-federation/vite](https://github.com/module-federation/vite) *(repo)* — The host and remote configuration, `server.origin`, `type: 'module'`, the manifest and the chunk constraints.
 10. [freeCodeCamp: How to Build Micro Frontends in React with Vite and Module Federation](https://www.freecodecamp.org/news/how-to-build-micro-frontends-in-react-with-vite-and-module-federation/) *(article)* — The `React.lazy` and `Suspense` pattern. Because it uses `@originjs/vite-plugin-federation`, its configuration differs from this guide's.
 11. [Module Federation: Type Prompt](https://module-federation.io/guide/basic/type-prompt.html) *(doc)* — The automatic generation of the remote types, the `paths` setting and troubleshooting.
-12. [Module Federation: shared](https://module-federation.io/configure/shared.html) *(doc)* — The `singleton`, `requiredVersion` and `eager` options.
+12. [Module Federation: shared](https://module-federation.io/configure/shared.html) *(doc)* — The `singleton`, `requiredVersion` and `eager` options, and sharing subpaths with keys ending in `/`.
 13. [Luca Mezzalira: The Dark Side of Micro-Frontends (React Advanced 2025)](https://gitnation.com/contents/building-micro-frontends) *(video)* — Starting coarse, a thin shell, global state, the discovery schema and governance. 29 min.
 14. [Luca Mezzalira: Why Your Micro-Frontends are a Distributed Monolith](https://www.youtube.com/watch?v=CpBP4FInj0g) *(video)* — Starting coarse, first-level URL routing, canary and rollback with a discovery schema, avoiding global state, and governance with fitness functions.
 15. [Micro-Frontends Author Luca Mezzalira on What Most Teams Get Wrong](https://www.youtube.com/watch?v=PbSYWBx-gVw) *(video)* — Handling the organisation and the culture together with the architecture, a plain application shell, CSS isolation and automated governance.

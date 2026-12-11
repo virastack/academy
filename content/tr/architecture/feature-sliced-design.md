@@ -1,7 +1,7 @@
 ---
 title: "Feature-Sliced Design"
 description: "Katmanlar, dilimler ve tek yönlü import kuralıyla frontend mimarisi."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "architecture/feature-sliced-design"
 quiz:
   - question: "FSD'de `features/add-to-cart` dilimi için hangi import kurala uygundur?"

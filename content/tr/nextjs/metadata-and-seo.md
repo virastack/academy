@@ -1,7 +1,7 @@
 ---
 title: "Metadata ve SEO"
 description: "metadata, generateMetadata, OG görseli, sitemap, robots ve JSON-LD."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/metadata-and-seo"
 quiz:
   - question: "`/products` sayfasının başlığı nedir?"
@@ -47,7 +47,7 @@ quiz:
 
 ## SEO'da Next.js'in payı
 
-Google'ın başlangıç rehberine göre arama motorunun işi üç adımdır: sayfayı bulmak, taramak ve içeriği anlamak.[^1] Google JavaScript'i de çalıştırabilir ama bunu sonradan, ayrı bir sırada yapar; sunucuda render edilmiş HTML bu adımı kolaylaştırır.[^2] App Router sayfaları zaten sunucuda render eder ve botlara akış yerine tamamlanmış HTML gönderir.[^3]
+Google'ın başlangıç rehberine göre arama motorunun işi üç adımdır: sayfayı bulmak, taramak ve içeriği anlamak.[^1] Google JavaScript'i de çalıştırabilir ama bunu sonradan, ayrı bir sırada yapar; sunucuda render edilmiş HTML bu adımı kolaylaştırır.[^2] App Router sayfaları zaten sunucuda render eder; JavaScript çalıştırmayan botlar için de metadata'yı bekleyip ilk HTML'in `<head>`'ine koyar.[^3]
 
 Geriye sizin işiniz kalır: her sayfaya doğru başlık ve açıklama, paylaşım görseli, site haritası ve gerekiyorsa yapılandırılmış veri.
 
@@ -97,7 +97,7 @@ export async function generateMetadata({
 
 Sayfa ve `generateMetadata` aynı veriyi okuyor. `getProduct` `"use cache"` ile ya da `React.cache` ile sarılıysa sorgu bir kez çalışır.[^4]
 
-Dinamik sayfalarda Next.js metadata'yı **akıtır**: görsel içerik önce gelir, `<head>` etiketleri hazır olunca eklenir. `<head>`'de görmeyi bekleyen botlar *(Twitterbot, Slackbot, Bingbot gibi)* user agent'larından tanınır ve tamamlanmış sayfayı alır.[^4]
+Dinamik sayfalarda Next.js metadata'yı **akıtır**: görsel içerik önce gelir, `<head>` etiketleri hazır olunca eklenir. `<head>`'de görmeyi bekleyen botlar *(Twitterbot, Slackbot, Bingbot gibi)* user agent'larından tanınır; onlar için metadata akıtılmaz, ilk HTML'in `<head>`'ine hazır konur.[^4]
 
 ## Paylaşım görseli, sitemap ve robots
 
@@ -207,7 +207,7 @@ Sonucu Google'ın Rich Results Test aracıyla kontrol edin.[^8] Sayfa hızı da 
 
 1. [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) *(doc)* — Arama motorunun sayfayı bulması, taraması ve anlaması için temel uygulamalar.
 2. [Google Search Central: Understand JavaScript SEO Basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) *(doc)* — Googlebot'un tarama, render ve dizine ekleme aşamaları.
-3. [Next.js: Streaming, Bots and crawlers](https://nextjs.org/docs/app/guides/streaming#bots-and-crawlers) *(doc)* — Botlara tamamlanmış HTML gönderilmesi.
+3. [Next.js: Streaming, Bots and crawlers](https://nextjs.org/docs/app/guides/streaming#bots-and-crawlers) *(doc)* — JavaScript çalıştırmayan botlar için metadata'nın akıştan önce beklenmesi.
 4. [Next.js: Metadata and OG images](https://nextjs.org/docs/app/getting-started/metadata-and-og-images) *(doc)* — Statik ve üretilen metadata, akış, veri tekrarını önleme, dosya tabanlı metadata ve `ImageResponse`.
 5. [Next.js: generateMetadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) *(doc)* — Metadata alanları, `title.template`, `metadataBase` ve `alternates`.
 6. [Next.js: Metadata Files](https://nextjs.org/docs/app/api-reference/file-conventions/metadata) *(doc)* — `icon`, `opengraph-image`, `sitemap` ve `robots` dosya kuralları.

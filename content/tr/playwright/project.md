@@ -1,7 +1,7 @@
 ---
 title: "Sipariş paneli testleri"
 description: "Oturumlu ve rollere ayrılmış bir paneli uçtan uca test etmek."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/project"
 ---
 

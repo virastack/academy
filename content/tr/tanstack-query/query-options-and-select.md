@@ -1,7 +1,7 @@
 ---
 title: "queryOptions ve select"
 description: "Query factory, tipli cache okuma ve veriyi seçerek render'ı azaltmak."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "tanstack-query/query-options-and-select"
 quiz:
   - question: "TkDodo sorgu ayarlarını paylaşmak için neden custom hook yerine `queryOptions`'ı önerir?"

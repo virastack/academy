@@ -1,7 +1,7 @@
 ---
 title: "Data fetching and streaming"
 description: "Reading data on the server, streaming with Suspense, avoiding waterfalls and data on the client."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/data-fetching-and-streaming"
 quiz:
   - question: "What is wrong with this pattern?"
@@ -120,7 +120,7 @@ The documentation's advice is to put the `<Suspense>` close to the data. `loadin
 
 > [!NOTE]
 >
-> Pages are not streamed to search engine bots. Next.js waits for the data and sends completed HTML.[^5]
+> Bots that do not run JavaScript need the metadata in the `<head>` of the initial HTML. Next.js recognises these bots by their user agent and waits for `generateMetadata` to finish before streaming the page. Browsers and bots that do run JavaScript receive the stream as usual.[^5]
 
 ## Avoiding waterfalls
 

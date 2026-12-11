@@ -1,7 +1,7 @@
 ---
 title: "Props ve composition"
 description: "Veri aktarma, children ve slot'lar, props'u state'e kopyalamama."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "react/props-and-composition"
 quiz:
   - question: "Ebeveyn başka bir kullanıcı seçip yeni bir `email` gönderdiğinde `value` ne olur?"

@@ -1,7 +1,7 @@
 ---
 title: "Seller application form"
 description: "A multi-step, masked form validated on the server."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "forms/project"
 ---
 

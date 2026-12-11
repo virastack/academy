@@ -1,7 +1,7 @@
 ---
 title: "Navigasyon ve prefetch"
 description: "Partial Prefetching, anında navigasyon, korunan state ve useLinkStatus."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "nextjs/navigation-and-prefetching"
 quiz:
   - question: "Partial Prefetching açıkken hangisi URL verisi sayılır ve `<Suspense>` içinde okunmalıdır?"

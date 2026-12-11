@@ -1,7 +1,7 @@
 ---
 title: "Security and cost"
 description: "Prompt injection, protecting the API key, rate limiting and token cost."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/security-and-cost"
 quiz:
   - question: "If this Markdown from a model's output is rendered with `react-markdown` on default settings, what happens?"
@@ -44,7 +44,7 @@ In an application with an AI feature, two things burn you: an attacker steers th
 
 > [!NOTE]
 >
-> The code in this guide was run with `ai@7.0.173`, `next@16.4.6` and `react-markdown@10.1.0` on Node 22. The prices were taken from Anthropic's pricing page as of November 17, 2026. Prices change, so look at the page before you bake any into your code.[^1]
+> The code in this guide was run with `ai@7.0.173`, `next@16.4.6` and `react-markdown@10.1.0` on Node 22. The prices were taken from Anthropic's pricing page as of December 2026. Prices change, so look at the page before you bake any into your code.[^1]
 
 ## Prompt injection
 
@@ -283,7 +283,7 @@ So with the defaults, one user request can turn into up to three provider calls.
 
 ### What you are paying for
 
-The charge has three parts: input tokens, output tokens and cache operations. Output is usually several times more expensive than input. The prices per 1 million tokens, taken from Anthropic's pricing page as of November 17, 2026:[^1]
+The charge has three parts: input tokens, output tokens and cache operations. Output is usually several times more expensive than input. The prices per 1 million tokens, taken from Anthropic's pricing page as of December 2026:[^1]
 
 | Model | Input | Output | Cache read |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 ---
 title: "Generative UI"
 description: "Showing a tool result as a component, with its loading and error states."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "ai/generative-ui"
 quiz:
   - question: "In this lesson's generative UI approach, what does the model produce?"

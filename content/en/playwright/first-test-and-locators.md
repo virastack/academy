@@ -1,7 +1,7 @@
 ---
 title: "The first test and locators"
 description: "getByRole, strict mode, filtering and within()."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "playwright/first-test-and-locators"
 quiz:
   - question: "When this line runs, what happens on the page?"
@@ -203,19 +203,19 @@ await expect(statusCells).toHaveText(["Shipped", "Shipped"]);
 await page.getByText("Saved").visible().click();
 ```
 
+> [!NOTE]
+>
+> In a [!nextjs] app with Cache Components on, previous pages stay hidden in the DOM after a client-side navigation, and locators can match elements in the hidden route too. The [!nextjs] documentation recommends `getByRole`, which already skips hidden elements, or `filter({ visible: true })` for the other locators.[^8]
+
 ## Finding locators with codegen
 
-If you are not sure which locator to write, ask Playwright. `codegen` opens a browser; for every element you click it suggests a locator, preferring the role, the text and the test id, and it makes the locator unique if more than one element matches:[^4][^8]
+If you are not sure which locator to write, ask Playwright. `codegen` opens a browser; for every element you click it suggests a locator, preferring the role, the text and the test id, and it makes the locator unique if more than one element matches:[^4][^9]
 
 ```command
 npx playwright codegen localhost:3000
 ```
 
 With "Pick locator", hover over an element and copy the suggested locator. Do not use the recorded test as it is; make the steps readable and add assertions.
-
-> [!NOTE]
->
-> The example test in the [!nextjs] documentation uses `page.click("text=About")` and `page.locator("h1")`. Both work, but they are the old style. Write the same test with `page.getByRole("link", { name: "About" }).click()` and `page.getByRole("heading", { name: "About" })`.[^9]
 
 ## Try it yourself
 
@@ -238,5 +238,5 @@ With "Pick locator", hover over an element and copy the suggested locator. Do no
 5. [Playwright: Page.getByRole](https://playwright.dev/docs/api/class-page#page-get-by-role) *(doc)* — The `name` match, `exact` and the other options.
 6. [Playwright: Release notes 1.64](https://playwright.dev/docs/release-notes#version-164) *(doc)* — `Locator.within()` and `nth` being resolved inside the parent.
 7. [Playwright: Release notes 1.63](https://playwright.dev/docs/release-notes#version-163) *(doc)* — `Locator.visible()`.
-8. [Playwright: Generating tests](https://playwright.dev/docs/codegen-intro) *(doc)* — Recording a test with codegen, and picking locators.
-9. [Next.js: How to set up Playwright with Next.js](https://nextjs.org/docs/app/guides/testing/playwright) *(doc)* — A first Playwright test with Next.js.
+8. [Next.js: Preserving UI state](https://nextjs.org/docs/app/guides/preserving-ui-state#testing) *(doc)* — Routes kept hidden in the DOM with Cache Components, and visibility-aware locators.
+9. [Playwright: Generating tests](https://playwright.dev/docs/codegen-intro) *(doc)* — Recording a test with codegen, and picking locators.

@@ -1,7 +1,7 @@
 ---
 title: "Utility types"
 description: "keyof, typeof, Partial, Pick, Omit ve Record ile tip türetme."
-lastVerified: "2026-11-17"
+lastVerified: "2026-12-11"
 translationKey: "typescript/utility-types"
 quiz:
   - question: "Hangi çağrı derleme hatası verir?"
