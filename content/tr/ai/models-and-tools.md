@@ -111,7 +111,7 @@ Google'ın [!gemini] 3 ve 4 rehberi de benzer bir şey söylüyor: model zaten k
 
 ## Araç türleri
 
-Araçlar genelde çalıştıkları yere göre üçe ayrılır. Sınırlar bulanıklaşıyor: [!claudeCode] terminalin yanında IDE eklentisi, masaüstü ve web olarak da çalışır[^11]. [!anthropic]'in resmi kurs sitesi Claude Academy'deki kurslara giriş yapmadan göz atabilirsiniz. Claude hesabıyla girerseniz ilerlemeniz kaydedilir, rozetli kurslarda tamamlama rozeti kazanırsınız. Araca yeniyseniz "Claude Code 101" ile, API'yle uygulama geliştirecekseniz "Building with the Claude API" ile başlayın.[^12][^13]
+Araçlar genelde çalıştıkları yere göre üçe ayrılır. Sınırlar bulanıklaşıyor: [!claudeCode] terminalin yanında IDE eklentisi, masaüstü ve web olarak da çalışır[^11]. [!anthropic]'in resmi kurs sitesi Claude Academy'deki kurslar ücretsizdir ve giriş yapmadan göz atabilirsiniz.[^11] Claude hesabıyla girerseniz ilerlemeniz kaydedilir, rozetli kurslarda tamamlama rozeti kazanırsınız. Araca yeniyseniz "Claude Code 101" ile, API'yle uygulama geliştirecekseniz "Building with the Claude API" ile başlayın.[^12][^13]
 
 | Araç türü | Nasıl çalışır | Örnek | Ne zaman |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Model ne kadar güçlü olursa olsun dört sınırı vardır. Bunları bilmek, �
 8. [Anthropic: Choosing a Claude model and effort level in Claude Code](https://claude.com/blog/claude-model-and-effort-level-in-claude-code) *(article)* — Model ile effort'un neyi değiştirdiği, hangisine ne zaman dokunulacağı.
 9. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — `/effort` seviyeleri, ne zaman değiştirileceği ve `ultrathink`.
 10. [Google: Prompt design strategies](https://aistudio.google.com/docs/prompting-strategies) *(doc)* — Gemini 3 ve 4 serisinin düşünme davranışı ("Enhancing reasoning and planning" bölümü).
-11. [Anthropic: Claude Code Overview](https://code.claude.com/docs/en/overview) *(doc)* — Claude Code'un terminal, IDE, masaüstü ve web'de çalıştığı yerler.
+11. [Anthropic: Claude Code Overview](https://code.claude.com/docs/en/overview) *(doc)* — Claude Code'un terminal, IDE, masaüstü ve web'de çalıştığı yerler; Claude Academy'nin ücretsiz kursları.
 12. [Claude Academy: Claude Code 101](https://academy.claude.com/courses/claude-code-101) *(doc)* — 12 ders, yaklaşık 1,5 saat. Claude Code'u kendi kod tabanınızda kullanmaya giriş.
 13. [Claude Academy: Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) *(doc)* — 67 ders, yaklaşık 9 saat. Prompt, tool use, RAG, agent ve MCP ile Claude API.
 14. [USENIX Security: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen) *(research)* — Spracklen ve diğerleri, USENIX Security 2025. 16 modelde var olmayan paket önerme oranları.

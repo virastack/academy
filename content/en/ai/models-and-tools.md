@@ -111,7 +111,7 @@ Google's [!gemini] 3 and 4 guide says something similar: the model already think
 
 ## Tool types
 
-Tools are usually grouped by where they run. The lines are blurring: alongside the terminal, [!claudeCode] also runs as an IDE extension, on the desktop and on the web[^11]. You can browse the courses on Claude Academy, [!anthropic]'s official course site, without signing in. Sign in with a Claude account and your progress is saved, and courses that offer one give you a completion badge. If you are new to the tool, start with "Claude Code 101"; if you are building an app on the API, start with "Building with the Claude API".[^12][^13]
+Tools are usually grouped by where they run. The lines are blurring: alongside the terminal, [!claudeCode] also runs as an IDE extension, on the desktop and on the web[^11]. The courses on Claude Academy, [!anthropic]'s official course site, are free, and you can browse them without signing in.[^11] Sign in with a Claude account and your progress is saved, and courses that offer one give you a completion badge. If you are new to the tool, start with "Claude Code 101"; if you are building an app on the API, start with "Building with the Claude API".[^12][^13]
 
 | Tool type | How it works | Example | When |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ However strong a model is, it has four limits. Knowing them tells you how far to
 8. [Anthropic: Choosing a Claude model and effort level in Claude Code](https://claude.com/blog/claude-model-and-effort-level-in-claude-code) *(article)* — What the model and the effort level each change, and which one to reach for when.
 9. [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) *(doc)* — The `/effort` levels, when to change them, and `ultrathink`.
 10. [Google: Prompt design strategies](https://aistudio.google.com/docs/prompting-strategies) *(doc)* — The thinking behaviour of the Gemini 3 and 4 series (the "Enhancing reasoning and planning" section).
-11. [Anthropic: Claude Code Overview](https://code.claude.com/docs/en/overview) *(doc)* — The places Claude Code runs: terminal, IDE, desktop and web.
+11. [Anthropic: Claude Code Overview](https://code.claude.com/docs/en/overview) *(doc)* — The places Claude Code runs: terminal, IDE, desktop and web; Claude Academy's free courses.
 12. [Claude Academy: Claude Code 101](https://academy.claude.com/courses/claude-code-101) *(doc)* — 12 lessons, about 1.5 hours. An introduction to using Claude Code on your own codebase.
 13. [Claude Academy: Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) *(doc)* — 67 lessons, about 9 hours. The Claude API with prompting, tool use, RAG, agents and MCP.
 14. [USENIX Security: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen) *(research)* — Spracklen et al., USENIX Security 2025. Rates of non-existent package suggestions across 16 models.
