@@ -188,3 +188,4 @@ The English lesson is a rewrite, not a translation. `TRANSLATION.md` fixes what 
 - [ ] English counterpart written; `node scripts/check-translation.mjs <track>` passes.
 - [ ] `node scripts/sync-curriculum.mjs --check` shows the expected status.
 - [ ] Show the diff and get approval. Commit and push only when asked.
+- [ ] After pushing `main`, run `pnpm content:pull` in `../virastack.com` so the local site shows the change.
